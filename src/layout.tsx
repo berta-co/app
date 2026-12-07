@@ -5,6 +5,7 @@ import { langs, LANGS } from "./i18n/langs";
 import { Languages, LayoutDashboard } from "lucide";
 import { Icon } from "./icons";
 import { SocialIcon, SOCIALS } from "./social-icons";
+import { REPO_URL } from "./github-stars";
 import { SITE_ORIGIN } from "./origin";
 import type { Lang } from "./i18n";
 import { FEED_PATH, alternates, isEnglishOnly, pageUrl } from "./seo";
@@ -101,13 +102,19 @@ export const Layout = ({
                                 <img src={asset("/logo.svg")} alt="" width="36" height="36" />
                                 berta.co
                             </a>
-                            <nav class="socials" aria-label={t.layout.social}>
-                                {SOCIALS.map((social) => (
-                                    <a href={social.url} target="_blank" rel="noopener" aria-label={social.name} title={social.name}>
-                                        <SocialIcon name={social.icon} />
-                                    </a>
-                                ))}
-                            </nav>
+                            <div class="social-row">
+                                <nav class="socials" aria-label={t.layout.social}>
+                                    {SOCIALS.map((social) => (
+                                        <a href={social.url} target="_blank" rel="noopener" aria-label={social.name} title={social.name}>
+                                            <SocialIcon name={social.icon} />
+                                        </a>
+                                    ))}
+                                </nav>
+                                <a class="gh-badge" href={REPO_URL} target="_blank" rel="noopener">
+                                    <span><SocialIcon name="github" />{t.layout.githubStars}</span>
+                                    <b data-stars hidden></b>
+                                </a>
+                            </div>
                         </div>
                         <div class="foot-cols">
                             <nav>
@@ -128,6 +135,7 @@ export const Layout = ({
                             </nav>
                         </div>
                     </footer>
+                    <script src={asset("/github-stars.js")} defer></script>
                 </>
             )}
         </body>

@@ -1,4 +1,4 @@
-// The repository's star count for the home page badge. The server asks GitHub, so visitors' browsers never do.
+// The repository's star count for the footer badge. The server asks GitHub, so visitors' browsers never do.
 import { Hono } from "hono"
 import { GITHUB_STARS_TIMEOUT_MS, GITHUB_STARS_TTL_MS } from "./limits"
 

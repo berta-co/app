@@ -1,4 +1,4 @@
-// Fills the home page's GitHub badge with the star count; without one the badge stays as it is.
+// Fills the footer's GitHub badge with the star count; without one the badge stays as it is.
 fetch("/github/stars")
     .then((res) => res.json())
     .then(({ stars }) => {

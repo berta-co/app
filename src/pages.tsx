@@ -1,5 +1,4 @@
 import { REPO_URL } from "./github-stars";
-import { SocialIcon } from "./social-icons";
 import { Animation, type AnimationName } from "./animations";
 import { Snippet } from "./snippet"
 import { asset } from "./assets";
@@ -88,7 +87,7 @@ const GiftArt = ({ lang }: { lang: Lang }) => (
     </svg>
 );
 
-/** Our logo and the open source keyhole in one: the bubble's clock face is the head of the keyhole. */
+/** Our logo's bubble with the open source keyhole. */
 const OpenSourceArt = ({ lang }: { lang: Lang }) => (
     <svg class="pic art" viewBox="0 0 240 96" role="img" aria-label={langs[lang].home.openSourceAlt}>
         <rect width="240" height="96" fill="#f1fdee" />
@@ -96,9 +95,6 @@ const OpenSourceArt = ({ lang }: { lang: Lang }) => (
             <circle cx="52" cy="48" r="42" fill="#25d366" />
             <path fill="#25d366" d="m12.5 62.4 25.1 25.1L8 92z" />
             <path fill="#fff" d="M42.5 60.5 32 88.5a42 42 0 0 0 40 0L61.5 60.5a16 16 0 1 0-19 0Z" />
-            <path fill="none" stroke="#25d366" stroke-width="4" stroke-linecap="round" d="m52 48-3-11M52 48l8 5" />
-            <circle cx="52" cy="48" r="3" fill="#25d366" />
-            <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M52 14v6M18 48h6M80 48h6M28 24l4 4M76 24l-4 4" /></g>
         </g>
     </svg>
 );
@@ -111,10 +107,6 @@ pages.get("/", staticHtml((lang) => {
     return (
         <Layout title={t.title} description={langs[lang].layout.description} path="/" lang={lang}>
             <main class="chat" id="chat">
-                <a class="gh-badge" href={REPO_URL} target="_blank" rel="noopener">
-                    <span><SocialIcon name="github" />{t.githubStars}</span>
-                    <b data-stars hidden></b>
-                </a>
                 <span class="day">{t.today}</span>
 
                 <section class="row in">
@@ -196,7 +188,6 @@ pages.get("/", staticHtml((lang) => {
                     </div>
                 </section>
             </main>
-            <script src={asset("/github-stars.js")} defer></script>
             <SiteData />
         </Layout>
     );

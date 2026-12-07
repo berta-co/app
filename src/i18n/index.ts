@@ -195,6 +195,7 @@ export interface Translation {
         product: string
         company: string
         social: string
+        githubStars: string
         legal: string
         dashboard: string
         pricing: string
@@ -223,7 +224,6 @@ export interface Translation {
         start: string
         ownNumberAlt: string
         giftAlt: string
-        githubStars: string
         openSourceAlt: string
         openSourceTitle: string
         openSource: string
