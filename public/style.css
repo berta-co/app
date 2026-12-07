@@ -116,7 +116,13 @@ main.chat > * { flex: none; }
 section.row:nth-of-type(1) .msg { animation-delay: 1s; } section.row:nth-of-type(2) .msg { animation-delay: 1.8s; }
 section.row:nth-of-type(3) .msg { animation-delay: 2.6s; } section.row:nth-of-type(4) .msg { animation-delay: 3.4s; }
 section.row:nth-of-type(5) .msg { animation-delay: 4.2s; } section.row:nth-of-type(6) .msg { animation-delay: 5s; }
-section.row:nth-of-type(7) .msg { animation-delay: 5.8s; }
+section.row:nth-of-type(7) .msg { animation-delay: 5.8s; } section.row:nth-of-type(8) .msg { animation-delay: 6.6s; }
+/* The repository badge above the chat. */
+.gh-badge { display: flex; align-items: stretch; overflow: hidden; border-radius: 8px; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / .15); color: inherit; text-decoration: none; font-size: max(13px, calc(2 * var(--u))); }
+.gh-badge span, .gh-badge b { display: flex; align-items: center; gap: .4em; padding: .3em .7em; }
+.gh-badge svg { width: 1.3em; height: 1.3em; }
+.gh-badge b { border-inline-start: 1px solid rgb(0 0 0 / .1); background: #f7f8f8; }
+.gh-badge b[hidden] { display: none; }
 /* call to action */
 .button.cta { background: #25d366; color: #06280f; border-color: #1ebe5a; font-weight: 700; box-shadow: 0 0 0 0 rgb(37 211 102 / .6); animation: cta-pulse 1.8s ease-out infinite; }
 .button.cta:hover { background: #1ebe5a; }

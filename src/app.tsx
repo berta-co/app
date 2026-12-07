@@ -21,6 +21,7 @@ import { notifyDiscord, reportError } from "./discord";
 import { grantFreeCredits } from "./credits";
 import { recordReferral, REF_COOKIE, verifyReferralToken } from "./referrals";
 import { health } from "./health";
+import { githubStars } from "./github-stars";
 import { activateNewUser } from "./waitlist";
 import { waitlistPage } from "./waitlist-page";
 import { createWelcomeTemplate, sendWelcomeEmail } from "./welcome";
@@ -323,6 +324,7 @@ app.onError((err, c) => {
 
 app.route("/", seo); // robots.txt and sitemap.xml
 app.route("/healthz", health);
+app.route("/github", githubStars); // the star count of the home page badge
 app.route("/stop", removalPage); // a message's removal link
 // A referral link (src/referrals.ts): remembers who sent the visitor (cookie `ref`, docs/cookies.md), then shows the home page.
 app.get("/r/:token", (c) => {

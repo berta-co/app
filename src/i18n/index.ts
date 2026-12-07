@@ -223,6 +223,11 @@ export interface Translation {
         start: string
         ownNumberAlt: string
         giftAlt: string
+        githubStars: string
+        openSourceAlt: string
+        openSourceTitle: string
+        openSource: string
+        starOnGithub: string
         /** Below the first screen: three short messages about what the service does, and their links. */
         repeatTitle: string
         repeat: string

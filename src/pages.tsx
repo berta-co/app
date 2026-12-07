@@ -1,3 +1,5 @@
+import { REPO_URL } from "./github-stars";
+import { SocialIcon } from "./social-icons";
 import { Animation, type AnimationName } from "./animations";
 import { Snippet } from "./snippet"
 import { asset } from "./assets";
@@ -13,7 +15,7 @@ import { WALKTHROUGHS, type WalkthroughId } from "./walkthroughs";
 import { LINK_VIDEO_URL } from "./link-video";
 import { LANGS, langs } from "./i18n/langs";
 import type { GuideSectionId, Lang } from "./i18n";
-import { Bot, CirclePlay, Rocket, type IconNode } from "lucide";
+import { Bot, CirclePlay, Rocket, type IconNode, Star } from "lucide";
 import { Icon } from "./icons";
 import { TAB_ICONS, TAB_IDS } from "./tabs";
 import { CONNECT_APPS, claudeCodeCommand } from "./connect";
@@ -86,6 +88,21 @@ const GiftArt = ({ lang }: { lang: Lang }) => (
     </svg>
 );
 
+/** Our logo and the open source keyhole in one: the bubble's clock face is the head of the keyhole. */
+const OpenSourceArt = ({ lang }: { lang: Lang }) => (
+    <svg class="pic art" viewBox="0 0 240 96" role="img" aria-label={langs[lang].home.openSourceAlt}>
+        <rect width="240" height="96" fill="#f1fdee" />
+        <g transform="translate(76 4) scale(.88)">
+            <circle cx="52" cy="48" r="42" fill="#25d366" />
+            <path fill="#25d366" d="m12.5 62.4 25.1 25.1L8 92z" />
+            <path fill="#fff" d="M42.5 60.5 32 88.5a42 42 0 0 0 40 0L61.5 60.5a16 16 0 1 0-19 0Z" />
+            <path fill="none" stroke="#25d366" stroke-width="4" stroke-linecap="round" d="m52 48-3-11M52 48l8 5" />
+            <circle cx="52" cy="48" r="3" fill="#25d366" />
+            <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M52 14v6M18 48h6M80 48h6M28 24l4 4M76 24l-4 4" /></g>
+        </g>
+    </svg>
+);
+
 /** The post the home page sends people comparing schedulers to (blog/<slug>/). */
 const COMPARISON_POST = "best-ways-to-schedule-whatsapp-messages";
 
@@ -94,6 +111,10 @@ pages.get("/", staticHtml((lang) => {
     return (
         <Layout title={t.title} description={langs[lang].layout.description} path="/" lang={lang}>
             <main class="chat" id="chat">
+                <a class="gh-badge" href={REPO_URL} target="_blank" rel="noopener">
+                    <span><SocialIcon name="github" />{t.githubStars}</span>
+                    <b data-stars hidden></b>
+                </a>
                 <span class="day">{t.today}</span>
 
                 <section class="row in">
@@ -134,34 +155,48 @@ pages.get("/", staticHtml((lang) => {
                     </div>
                 </section>
 
-                {/* Below the first screen: more about what it does, with the ways further in. */}
                 <section class="row in">
                     <div class="msg w-info">
-                        <h2>{t.repeatTitle}</h2>
-                        <p>{t.repeat}</p>
+                        <OpenSourceArt lang={lang} />
+                        <h2>{t.openSourceTitle}</h2>
+                        <p>{t.openSource}</p>
+                        <a class="button" href={REPO_URL} target="_blank" rel="noopener">
+                            <Icon icon={Star} size={18} />
+                            {t.starOnGithub}
+                        </a>
                         <span class="meta">9:02</span>
                     </div>
                 </section>
 
+                {/* Below the first screen: more about what it does, with the ways further in. */}
                 <section class="row out">
                     <div class="msg w-info">
-                        <h2>{t.reachTitle}</h2>
-                        <p>{t.reach}</p>
-                        <p><a href={`/${lang}/guide`}>{t.guideLink}</a></p>
+                        <h2>{t.repeatTitle}</h2>
+                        <p>{t.repeat}</p>
                         <span class="meta ticks">9:02</span>
                     </div>
                 </section>
 
                 <section class="row in">
                     <div class="msg w-info">
+                        <h2>{t.reachTitle}</h2>
+                        <p>{t.reach}</p>
+                        <p><a href={`/${lang}/guide`}>{t.guideLink}</a></p>
+                        <span class="meta">9:02</span>
+                    </div>
+                </section>
+
+                <section class="row out">
+                    <div class="msg w-info">
                         <h2>{t.priceTitle}</h2>
                         <p>{t.price}</p>
                         <p><a href={`/${lang}/pricing`}>{t.pricingLink}</a></p>
                         <p><a href={`/${lang}/blog/${COMPARISON_POST}`}>{t.compareLink}</a></p>
-                        <span class="meta">9:03</span>
+                        <span class="meta ticks">9:03</span>
                     </div>
                 </section>
             </main>
+            <script src={asset("/github-stars.js")} defer></script>
             <SiteData />
         </Layout>
     );

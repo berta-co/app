@@ -8,7 +8,7 @@ import { CACHE_CONTROL, mediaHash } from "./media"
 /** Exact paths and folders (ending in "/") that are public. */
 export const ASSET_PATHS = [
     "/style.css", "/doodle.svg", "/logo.svg", "/logo.png", "/logo-64.png", "/logo-256.png", "/favicon.ico",
-    "/llms.txt", "/login.js", "/lang-menu.js", "/copy.js", "/guide-hash.js", "/slideshow.js", "/animation.js", "/animation.css",
+    "/llms.txt", "/login.js", "/lang-menu.js", "/copy.js", "/guide-hash.js", "/slideshow.js", "/github-stars.js", "/animation.js", "/animation.css",
     "/dodo-checkout.js", // vendored dodopayments-checkout@2.1.1 (UMD)
     "/qrcode.mjs", "/firebase-messaging.js", "/firebase-messaging-sw.js",
     "/build/", // the dashboard client bundle (bun run build:client)

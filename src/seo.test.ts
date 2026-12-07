@@ -182,7 +182,7 @@ test("the home page says what the service does and links further", async () => {
     for (const lang of ["en", "he", "es"]) {
         const page = await html(`/${lang}`)
         const main = page.slice(page.indexOf("<main"), page.indexOf("</main>"))
-        expect(main.match(/<h2/g)).toHaveLength(3)
+        expect(main.match(/<h2/g)).toHaveLength(4)
         for (const href of [`/${lang}/guide`, `/${lang}/pricing`, `/${lang}/blog/${post}`]) expect(main).toContain(`href="${href}"`)
         expect(await html(`/${lang}/guide`)).toContain(`href="/${lang}/blog/${post}"`)
     }

@@ -223,6 +223,12 @@ One image per template, and one per one-time message.
 | Meta funnel events (`job/meta.ts`) | every 15 minutes; steps older than 7 days less an hour are not sent; 5 tries, an hour apart | `META_FUNNEL_MAX_AGE_MS`, `META_FUNNEL_TRIES`, `META_FUNNEL_RETRY_MS` |
 | Meta test events (admin panel) | a code of at most 40 letters, digits, `_` or `-`; the browser that sent it marks its own events as tests for 1 hour | `META_TEST_CODE_MAX`, `META_TEST_TTL_S` |
 
+## Home page
+
+| Limit | Value | Where |
+|---|---|---|
+| GitHub star count | asked at most once an hour, 3 s timeout | `GITHUB_STARS_TTL_MS`, `GITHUB_STARS_TIMEOUT_MS` |
+
 ## Infrastructure (not in `src/limits.ts`)
 
 | Limit | Value | Where |

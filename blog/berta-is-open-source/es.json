@@ -1,0 +1,168 @@
+{
+    "title": "Berta es de código abierto: programa mensajes de WhatsApp",
+    "description": "El código de berta.co, nuestro programador de mensajes de WhatsApp, ya es público en GitHub con licencia AGPL-3.0. Qué incluye y qué puedes hacer con él.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "El código de berta.co, nuestro servicio para programar mensajes de WhatsApp, ya es público con licencia AGPL-3.0: ",
+                {
+                    "href": "https://github.com/berta-co/app",
+                    "text": "github.com/berta-co/app"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Por qué lo abrimos"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Para enviar tus mensajes, un programador necesita conectarse a tu cuenta de WhatsApp. Es mucho pedir, y \"confía en nosotros\" no es una gran respuesta."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Ahora puedes leer cómo funcionan la vinculación, la programación y el envío, y avisarnos cuando algo esté mal. El código público no demuestra qué ejecuta un servidor concreto, pero permite revisar cómo está construido el servicio."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Qué hay en el repositorio"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Aplicación web."
+                    },
+                    " ",
+                    "El sitio y el panel en inglés, hebreo y español, escritos en TypeScript con Hono y ejecutados con Bun."
+                ],
+                [
+                    {
+                        "b": "Proceso de WhatsApp."
+                    },
+                    " ",
+                    "Vincula tu número y envía los mensajes, en ",
+                    {
+                        "code": "worker/"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Tareas programadas."
+                    },
+                    " ",
+                    "Planifican envíos y correos, en ",
+                    {
+                        "code": "job/"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Servidor MCP."
+                    },
+                    " ",
+                    "Permite que un asistente de IA administre contactos y programaciones, en ",
+                    {
+                        "code": "src/mcp.ts"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Base de datos."
+                    },
+                    " ",
+                    "Un esquema de PostgreSQL en un solo archivo, ",
+                    {
+                        "code": "db.sql"
+                    },
+                    "."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Qué permite la licencia"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Puedes usar, estudiar, modificar y compartir el código según la licencia ",
+                {
+                    "href": "https://www.gnu.org/licenses/agpl-3.0.html",
+                    "text": "AGPL-3.0"
+                },
+                ". Hay una condición importante para un servicio web: si lo modificas y dejas que otras personas usen tu versión por una red, tienes que ofrecerles tu código fuente. Lo que vale es el texto de la licencia, no este resumen."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "¿Puedes tener tu propia copia?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Sí, pero no se instala con un clic. Necesitas tu propia base de datos, un cliente de inicio de sesión con Google y algunos servicios más, y parte de la configuración todavía apunta a berta.co. El ",
+                {
+                    "href": "https://github.com/berta-co/app#readme",
+                    "text": "README"
+                },
+                " indica qué cambiar."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "No es un producto oficial de WhatsApp"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Berta se conecta con ",
+                {
+                    "href": "https://github.com/WhiskeySockets/Baileys",
+                    "text": "Baileys"
+                },
+                ", una biblioteca de código abierto, y no con una API oficial de WhatsApp. No está afiliada a WhatsApp ni a Meta ni cuenta con su respaldo, y ejecutar el código por tu cuenta no cambia eso. No podemos prometer que una cuenta nunca sea restringida o bloqueada."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "¿Solo quieres programar mensajes?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "El servicio alojado no requiere instalar nada, y una cuenta nueva empieza con ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos gratis, uno por mensaje. Mira ",
+                {
+                    "href": "/es/guide",
+                    "text": "la guía"
+                },
+                " o lee sobre ",
+                {
+                    "href": "/es/blog/rrule-js-server-freeze",
+                    "text": "un error que encontramos en nuestras reglas de repetición"
+                },
+                "."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,168 @@
+{
+    "title": "Berta is now open source: a WhatsApp message scheduler",
+    "description": "The code of berta.co, our WhatsApp message scheduler, is now public on GitHub under the AGPL-3.0 license. What is in it and what you can do with it.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "The code of berta.co, our service for scheduling WhatsApp messages, is now public under the AGPL-3.0 license: ",
+                {
+                    "href": "https://github.com/berta-co/app",
+                    "text": "github.com/berta-co/app"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Why we opened it"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "To send your messages, a scheduler needs a link to your WhatsApp account. That is a lot to ask, and \"trust us\" is not much of an answer."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Now you can read how pairing, scheduling and sending work, and tell us when something is wrong. Public code cannot prove what a particular server is running, but it lets you check how the service is built."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "What is in the repository"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Web app."
+                    },
+                    " ",
+                    "The site and dashboard in English, Hebrew and Spanish, written in TypeScript with Hono and run by Bun."
+                ],
+                [
+                    {
+                        "b": "WhatsApp worker."
+                    },
+                    " ",
+                    "Pairs your number and sends the messages, in ",
+                    {
+                        "code": "worker/"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Scheduled jobs."
+                    },
+                    " ",
+                    "Plan sends and emails, in ",
+                    {
+                        "code": "job/"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "MCP server."
+                    },
+                    " ",
+                    "Lets an AI assistant manage contacts and schedules, in ",
+                    {
+                        "code": "src/mcp.ts"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Database."
+                    },
+                    " ",
+                    "A PostgreSQL schema in one file, ",
+                    {
+                        "code": "db.sql"
+                    },
+                    "."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "What the license allows"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "You may use, study, change and share the code under the ",
+                {
+                    "href": "https://www.gnu.org/licenses/agpl-3.0.html",
+                    "text": "AGPL-3.0"
+                },
+                ". One condition matters for a web service: if you change it and let other people use your version over a network, you must offer them your source code. The license text is what counts, not this summary."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Can you run your own?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Yes, but it is not a one-click install. You need your own database, a Google sign-in client and a few other services, and some settings still name berta.co. The ",
+                {
+                    "href": "https://github.com/berta-co/app#readme",
+                    "text": "README"
+                },
+                " lists what to change."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Not an official WhatsApp product"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Berta connects through ",
+                {
+                    "href": "https://github.com/WhiskeySockets/Baileys",
+                    "text": "Baileys"
+                },
+                ", an open source library, and not through an official WhatsApp API. It is not affiliated with or endorsed by WhatsApp or Meta, and running the code yourself does not change that. We cannot promise that an account will never be restricted or banned."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Just want to schedule messages?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "The hosted service needs no setup, and a new account starts with ",
+                {
+                    "var": "free_credits"
+                },
+                " free credits, one per message. See ",
+                {
+                    "href": "/en/guide",
+                    "text": "the guide"
+                },
+                ", or read about ",
+                {
+                    "href": "/en/blog/rrule-js-server-freeze",
+                    "text": "a bug we found in our recurrence rules"
+                },
+                "."
+            ]
+        }
+    ]
+}

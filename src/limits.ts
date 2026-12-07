@@ -310,3 +310,7 @@ export const META_FUNNEL_TRIES = 5
 /** The admin panel's Meta test events: the longest "Test events" code, and how long a browser keeps using it. */
 export const META_TEST_CODE_MAX = 40
 export const META_TEST_TTL_S = 3600
+
+/** How long the repository's GitHub star count is remembered, and how long GitHub may take (src/github-stars.ts). */
+export const GITHUB_STARS_TTL_MS = 60 * 60_000
+export const GITHUB_STARS_TIMEOUT_MS = 3_000
