@@ -1,0 +1,371 @@
+{
+  "title": "Connect berta to ChatGPT",
+  "slides": [
+    {
+      "id": "plugins",
+      "image": "F54DgHADR3ujE2JC.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "In ChatGPT, click Plugins in the sidebar, then click Add at the top right.",
+      "caption": "In ChatGPT, click <b>Plugins</b> in the sidebar, then click <b>Add</b> at the top right.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.041,
+            0.2337
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.013,
+            0.224,
+            0.056,
+            0.0193
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.958,
+            0.0271
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 4650,
+          "duration": 800,
+          "box": [
+            0.929,
+            0.0087,
+            0.058,
+            0.0367
+          ],
+          "seed": 8
+        }
+      ]
+    },
+    {
+      "id": "add-menu",
+      "image": "MEuTqzbODwNEIp2B.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "Choose Add custom MCP server.",
+      "caption": "Choose <b>Add custom MCP server</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.9035,
+            0.1543
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.834,
+            0.142,
+            0.139,
+            0.0247
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "dialog",
+      "image": "PsXlfhyNRES0F6RD.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "Name it berta and enter the server URL https://berta.co/mcp under Connection. Leave Authentication on OAuth. Tick I understand and want to continue, then click Create as a plugin.",
+      "caption": "Name it <b>berta</b> and enter the server URL <code>https://berta.co/mcp</code> under <b>Connection</b>. Leave Authentication on <b>OAuth</b>. Tick <b>I understand and want to continue</b>, then click <b>Create as a plugin</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.496,
+            0.2687
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2815,
+            0.2507,
+            0.429,
+            0.036
+          ],
+          "seed": 21
+        },
+        {
+          "type": "type",
+          "at": 3050,
+          "duration": 400,
+          "text": "berta",
+          "size": 0.01094,
+          "inset": 0.00859,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, system-ui, Ubuntu, sans-serif",
+          "weight": "400",
+          "box": [
+            0.2815,
+            0.2507,
+            0.429,
+            0.036
+          ]
+        },
+        {
+          "type": "view",
+          "at": 3800,
+          "duration": 1400,
+          "center": [
+            0.496,
+            0.4417
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 5400,
+          "duration": 800,
+          "box": [
+            0.2815,
+            0.4233,
+            0.429,
+            0.0367
+          ],
+          "seed": 22
+        },
+        {
+          "type": "type",
+          "at": 6550,
+          "duration": 1400,
+          "text": "https://berta.co/mcp",
+          "size": 0.01094,
+          "inset": 0.00859,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, system-ui, Ubuntu, sans-serif",
+          "weight": "400",
+          "box": [
+            0.2815,
+            0.4233,
+            0.429,
+            0.0367
+          ]
+        },
+        {
+          "type": "view",
+          "at": 8300,
+          "duration": 1400,
+          "center": [
+            0.3007,
+            0.7824
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 9900,
+          "duration": 800,
+          "box": [
+            0.2945,
+            0.774,
+            0.0125,
+            0.0167
+          ],
+          "seed": 23
+        },
+        {
+          "type": "view",
+          "at": 11050,
+          "duration": 1400,
+          "center": [
+            0.653,
+            0.8687
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 12650,
+          "duration": 800,
+          "box": [
+            0.5955,
+            0.85,
+            0.115,
+            0.0373
+          ],
+          "seed": 24
+        }
+      ]
+    },
+    {
+      "id": "continue",
+      "image": "iLZqGNrvYGxFnB7c.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "ChatGPT creates the plugin and asks you to sign in. Click Continue to berta.",
+      "caption": "ChatGPT creates the plugin and asks you to sign in. Click <b>Continue to berta</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5803
+          ],
+          "zoom": 1.8987
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3875,
+            0.5573,
+            0.225,
+            0.046
+          ],
+          "seed": 28
+        }
+      ]
+    },
+    {
+      "id": "allow",
+      "image": "VAFJ1sjKhe4FAE3i.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "Sign in with Google if asked. berta.co asks whether ChatGPT may manage your contacts, templates and schedules and send messages. Check that access is sent to chatgpt.com, then click Allow. You can disconnect any time in Settings.",
+      "caption": "Sign in with Google if asked. berta.co asks whether ChatGPT may manage your contacts, templates and schedules and send messages. Check that access is sent to <b>chatgpt.com</b>, then click <b>Allow</b>. You can disconnect any time in Settings.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.609,
+            0.6902
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.5774,
+            0.6683,
+            0.0632,
+            0.0438
+          ],
+          "seed": 35
+        }
+      ]
+    },
+    {
+      "id": "installed",
+      "image": "hHBSIZNMvh3yucYm.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "berta now shows under Installed on the Plugins page.",
+      "caption": "berta now shows under <b>Installed</b> on the Plugins page.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.3052,
+            0.254
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2915,
+            0.236,
+            0.0275,
+            0.036
+          ],
+          "seed": 42
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "image": "j6qzYa1RvYmJwdF6.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "To use it, start a new chat and type @berta to reference the plugin, then write your message and send it.",
+      "caption": "To use it, start a new chat and type <b>@berta</b> to reference the plugin, then write your message and send it.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.4105,
+            0.4987
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3715,
+            0.4893,
+            0.078,
+            0.0187
+          ],
+          "seed": 49
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "image": "0f5fI7oHVjlXfdaZ.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "ChatGPT answers through berta. You're connected.",
+      "caption": "ChatGPT answers through berta. You're connected.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.4965,
+            0.3317
+          ],
+          "zoom": 2.4
+        }
+      ]
+    }
+  ]
+}

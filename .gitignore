@@ -1,0 +1,24 @@
+node_modules
+
+.env
+.vscode
+.superpowers
+
+# Old raw captures of the ChatGPT tutorial (the screenshots now live in walkthrough/assets/chatgpt/)
+tutorial/chatgpt/raw/
+
+# Client bundle (bun run build:client)
+public/build
+firebase.json
+# Walkthrough output (bun walkthrough/run.ts)
+walkthrough/out/
+public/walkthrough/**/*.tmp/
+public/tutorial/**/*.tmp/
+
+
+assets/*.mp3
+assets/*.ttf
+
+# The private repository (secrets, notes), cloned inside this one
+/private
+

@@ -1,0 +1,84 @@
+{
+    "title": "עזרו לנו להבין: למה נרשמתם ל-Berta?",
+    "intro": "שלוש שאלות קצרות (פחות מדקה). התשובות עוזרות לנו לשפר את Berta.",
+    "credits": 10,
+    "questions": [
+        {
+            "id": "why_signed_up",
+            "type": "single",
+            "text": "מה גרם לכם להירשם?",
+            "required": true,
+            "options": [
+                {
+                    "id": "birthdays",
+                    "text": "ברכות יומולדת ואירועים שחוזרים כל שנה"
+                },
+                {
+                    "id": "family",
+                    "text": "תזכורות למשפחה ולחברים"
+                },
+                {
+                    "id": "business",
+                    "text": "הודעות ללקוחות או לעסק"
+                },
+                {
+                    "id": "groups",
+                    "text": "הודעות לקבוצות וואטסאפ"
+                },
+                {
+                    "id": "curious",
+                    "text": "סתם הסתקרנתי"
+                },
+                {
+                    "id": "other",
+                    "text": "אחר",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "why_not_paired",
+            "type": "multi",
+            "text": "מה עצר אתכם מלחבר את הוואטסאפ?",
+            "required": true,
+            "options": [
+                {
+                    "id": "no_time",
+                    "text": "עוד לא הספקתי"
+                },
+                {
+                    "id": "trust",
+                    "text": "חשש לחבר את הוואטסאפ שלי"
+                },
+                {
+                    "id": "qr_confusing",
+                    "text": "לא הבנתי איך לסרוק את הקוד"
+                },
+                {
+                    "id": "qr_failed",
+                    "text": "הסריקה לא הצליחה"
+                },
+                {
+                    "id": "not_expected",
+                    "text": "זה לא מה שציפיתי"
+                },
+                {
+                    "id": "no_computer",
+                    "text": "אין לי מחשב נייד/נייח"
+                },
+                {
+                    "id": "other",
+                    "text": "אחר",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "what_would_help",
+            "type": "text",
+            "text": "מה היה גורם לכם לנסות?",
+            "required": false
+        }
+    ],
+    "lang": "he"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "berta.co",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "devDependencies": {
+    "@hono/vite-dev-server": "^0.26.1",
+    "@types/bun": "^1.4.5",
+    "@types/cookie-signature": "^1.1.2",
+    "age-encryption": "^0.3.1",
+    "playwright-core": "^1.65.1",
+    "vite": "^8.3.8"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@hono/bun": "^1.0.1",
+    "@hono/zod-validator": "^0.9.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "cookie-signature": "^1.2.2",
+    "hono": "^4.13.20",
+    "kysely": "^0.29.9",
+    "lucide": "^1.80.0",
+    "p-queue": "^10.0.0",
+    "posthog-js": "^1.455.4",
+    "rrule": "^2.8.1",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "dev": "bun scripts/dev.ts",
+    "build:client": "bun build src/client/main.tsx src/client/record.ts --outdir public/build --target browser --minify",
+    "start": "NODE_ENV=production bun src/server.ts",
+    "typecheck": "tsc --noEmit -p src/client && tsc --noEmit"
+  }
+}

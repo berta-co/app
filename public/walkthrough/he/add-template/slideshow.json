@@ -1,0 +1,205 @@
+{
+  "title": "יצירת תבנית הודעה",
+  "slides": [
+    {
+      "id": "fill",
+      "image": "0MaSGa0LjtNTYPjM.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "בלשונית תבניות נותנים לתבנית שם, כותבים את ההודעה ולוחצים על הוספה. מציינים כמו {{first_name}} מתמלאים לכל איש קשר.",
+      "caption": "בלשונית <b>תבניות</b> נותנים לתבנית <b>שם</b>, כותבים את <b>ההודעה</b> ולוחצים על <b>הוספה</b>. <b>מציינים</b> כמו <code>{{first_name}}</code> מתמלאים לכל איש קשר.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.9005,
+            0.266
+          ],
+          "zoom": 2.3377
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.8102,
+            0.2419,
+            0.1805,
+            0.0481
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.1912,
+            0.3813
+          ],
+          "zoom": 1.505
+        },
+        {
+          "type": "circle",
+          "at": 4650,
+          "duration": 800,
+          "box": [
+            0.0477,
+            0.2822,
+            0.287,
+            0.1981
+          ],
+          "seed": 8
+        },
+        {
+          "type": "view",
+          "at": 5800,
+          "duration": 1400,
+          "center": [
+            0.5529,
+            0.3075
+          ],
+          "zoom": 2.005
+        },
+        {
+          "type": "type",
+          "at": 7400,
+          "duration": 630,
+          "text": "יום הולדת",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "rtl": true,
+          "box": [
+            0.3534,
+            0.2822,
+            0.399,
+            0.0506
+          ]
+        },
+        {
+          "type": "view",
+          "at": 8380,
+          "duration": 1400,
+          "center": [
+            0.5529,
+            0.4142
+          ],
+          "zoom": 2.005
+        },
+        {
+          "type": "type",
+          "at": 9980,
+          "duration": 1610,
+          "text": "מזל טוב {{first_name}}!",
+          "size": 0.0125,
+          "color": "rgb(0, 0, 0)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01016,
+          "rtl": true,
+          "box": [
+            0.3534,
+            0.3541,
+            0.399,
+            0.03
+          ]
+        },
+        {
+          "type": "view",
+          "at": 11940,
+          "duration": 1400,
+          "center": [
+            0.7238,
+            0.601
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 13540,
+          "duration": 800,
+          "from": [
+            0.8423,
+            0.4766
+          ],
+          "to": [
+            0.7523,
+            0.5766
+          ],
+          "seed": 11
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "image": "7zYfUtAuam9DTK22.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "כדי לצרף תמונה להודעה, לוחצים על הוספת תמונה ובוחרים קובץ (JPEG, PNG או WebP, עד 1MB ועד 1024 פיקסלים בכל צד).",
+      "caption": "כדי לצרף תמונה להודעה, לוחצים על <b>הוספת תמונה</b> ובוחרים קובץ (JPEG, PNG או WebP, עד 1MB ועד 1024 פיקסלים בכל צד).",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.7047,
+            0.7871
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.8322,
+            0.6671
+          ],
+          "to": [
+            0.7422,
+            0.7671
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "0tGO7GHDTeYO7n43.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "התמונה נשלחת עם הטקסט ככיתוב שלה. אפשר להחליף או למחוק אותה.",
+      "caption": "התמונה נשלחת עם הטקסט ככיתוב שלה. אפשר <b>להחליף</b> או למחוק אותה.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5801,
+            0.6023
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.4078,
+            0.3529,
+            0.3445,
+            0.4989
+          ],
+          "seed": 21
+        }
+      ]
+    }
+  ]
+}

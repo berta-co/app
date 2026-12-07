@@ -1,0 +1,196 @@
+{
+  "title": "Vincular tu WhatsApp",
+  "slides": [
+    {
+      "id": "add",
+      "image": "j4WzJeCkc2dxul9v.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "En la pestaña Configuración, ponle un nombre al dispositivo y presiona Agregar.",
+      "caption": "En la pestaña <b>Configuración</b>, ponle un <b>nombre</b> al dispositivo y presiona <b>Agregar</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.0997,
+            0.1141
+          ],
+          "zoom": 2.3377
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0094,
+            0.09,
+            0.1805,
+            0.0481
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.3852,
+            0.425
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 770,
+          "text": "Mi teléfono",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "box": [
+            0.2477,
+            0.3997,
+            0.2749,
+            0.0506
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5770,
+          "duration": 1400,
+          "center": [
+            0.5633,
+            0.425
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 7370,
+          "duration": 800,
+          "from": [
+            0.4388,
+            0.2997
+          ],
+          "to": [
+            0.5288,
+            0.3997
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "image": "XXZluwTyt098yi4I.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "Presiona Vincular junto al nuevo dispositivo.",
+      "caption": "Presiona <b>Vincular</b> junto al nuevo dispositivo.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5989,
+            0.5155
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.4795,
+            0.3955
+          ],
+          "to": [
+            0.5695,
+            0.4955
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "image": "H83Xn4bjAKSuQJnD.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "En WhatsApp, en tu teléfono, abre Dispositivos vinculados, toca Vincular un dispositivo y escanea el código QR. La app Cámara no sirve para esto.",
+      "caption": "En <b>WhatsApp</b>, en tu teléfono, abre <b>Dispositivos vinculados</b>, toca <b>Vincular un dispositivo</b> y escanea el <b>código QR</b>. La app Cámara no sirve para esto.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5001,
+            0.2575
+          ],
+          "zoom": 2.0045
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3938,
+            0.0875,
+            0.2125,
+            0.34
+          ],
+          "seed": 21
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6429
+          ],
+          "zoom": 2.0731
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "T4EmyNUh0U0nzAkg.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "Listo. El dispositivo está vinculado y puede enviar tus mensajes.",
+      "caption": "Listo. El dispositivo está <b>vinculado</b> y puede enviar tus mensajes.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.503,
+            0.4096
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2477,
+            0.3856,
+            0.5105,
+            0.048
+          ],
+          "seed": 28
+        }
+      ]
+    }
+  ]
+}

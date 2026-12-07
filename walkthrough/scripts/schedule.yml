@@ -1,0 +1,58 @@
+id: schedule
+title: Schedule a message
+steps:
+  - id: who
+    caption: In the <b>Scheduling</b> tab give the schedule a <b>title</b> and choose the <b>template</b>, the <b>contact</b> (or switch to a <b>group</b>) and the paired <b>device</b> that sends it.
+    url: "/{lang}/dash"
+    wait: "nav a[data-tab=setup]"
+    # A new account has nothing to schedule yet: a paired device, a contact and a template are added first.
+    before:
+      - { action: click, el: "nav a[data-tab=setup]" }
+      - { action: type, el: "form.add input[name=name]", value: My phone }
+      - { action: click, el: "form.add button[type=submit]" }
+      - { action: click, el: "li.device .actions button" }
+      - { action: pair, el: "#pair-qr svg", value: "972501234567" }
+      - { action: scroll, el: "li.device:has-text('+972501234567')" }
+      - { action: click, el: "nav a[data-tab=contacts]" }
+      - { action: type, el: "form.add input[name=first_name]", value: Dana }
+      - { action: type, el: "form.add input[name=last_name]", value: Levi }
+      - { action: type, el: "form.add input[name=phone]", value: "+972501234567" }
+      - { action: click, el: "form.add button[type=submit]" }
+      - { action: scroll, el: "li.contact" }
+      - { action: click, el: "nav a[data-tab=templates]" }
+      - { action: type, el: "form.tpl-form input[name=name]", value: Birthday }
+      - { action: type, el: "form.tpl-form textarea[name=body]", value: "Happy birthday {{first_name}}!" }
+      - { action: click, el: "form.tpl-form button[type=submit]" }
+      - { action: scroll, el: "article.tpl" }
+      - { action: click, el: "nav a[data-tab=scheduling]" }
+      - { action: scroll, el: "form.sched-form" }
+    targets:
+      - "nav a[data-tab=scheduling]"
+      - { el: "form.sched-form > .f input", type: "Dana's birthday" }
+      - "form.sched-form > .f-row:not(.f-when)"
+
+  - id: when
+    caption: Choose <b>how often</b> to send (once, or every few days, weeks, months or years) and <b>when</b>. A birthday is sent <b>every year</b> on its date. Set a <b>count</b> to stop after that many messages, or leave it empty to keep going.
+    before:
+      - { action: select, el: "select[name=freq]", value: yearly }
+      - { action: select, el: "select[name=month]", value: "3" }
+      - { action: select, el: "select[name=day]", value: "3" }
+    targets:
+      - ".f-repeat"
+      - "form.sched-form .f-when > .f:nth-child(2)"
+      - "form.sched-form .f-when > label.f"
+
+  - id: add
+    caption: The form shows when the <b>first message</b> goes out, in your timezone. Click <b>Add</b>.
+    targets:
+      - ".sched-preview strong"
+      - { el: "form.sched-form button[type=submit]", mark: arrow }
+    action: click
+    el: "form.sched-form button[type=submit]"
+
+  - id: done
+    caption: The schedule appears below with a preview of its message, colored by how often it repeats. You can <b>pause</b>, edit or delete it.
+    wait: "article.sched-card"
+    before:
+      - { action: scroll, el: "article.sched-card" }
+    targets: ["article.sched-card"]

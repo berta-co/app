@@ -1,0 +1,578 @@
+{
+    "title": "Cómo programar mensajes de WhatsApp: 6 formas (2026)",
+    "description": "Programa mensajes de WhatsApp con la nueva función integrada o con una app. Compara 6 opciones: mensajes recurrentes, límites y precios.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "Ya puedes programar un mensaje en el propio WhatsApp: ",
+                {
+                    "b": "mantén presionado el botón de enviar"
+                },
+                " y elige una fecha y una hora, hasta 14 días después. Si necesitas que un mensaje ",
+                {
+                    "b": "se repita"
+                },
+                ", como una felicitación de cumpleaños cada año o un recordatorio semanal, o que salga más adelante, necesitas otra herramienta. Aquí tienes seis opciones y para qué sirve cada una."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Una de ellas, ",
+                {
+                    "href": "/es",
+                    "text": "berta.co"
+                },
+                ", es nuestra. Los datos sobre las demás vienen de las páginas de sus propios creadores, enlazadas abajo, a noviembre de 2026. Los precios y las funciones cambian, así que revísalos antes de elegir."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Comparación rápida"
+        },
+        {
+            "type": "table",
+            "head": [
+                "Opción",
+                "Ideal para",
+                "Mensajes recurrentes",
+                "Qué debe estar encendido",
+                "Precio"
+            ],
+            "rows": [
+                [
+                    "Mensajes programados de WhatsApp",
+                    "Un solo mensaje en los próximos 14 días",
+                    "WhatsApp no lo menciona",
+                    "Nada, ni siquiera tu teléfono",
+                    "Sin precio anunciado"
+                ],
+                [
+                    "berta.co",
+                    "Cumpleaños y recordatorios recurrentes",
+                    "De cada hora a cada año",
+                    "No hace falta una computadora",
+                    [
+                        {
+                            "var": "free_credits"
+                        },
+                        " mensajes gratis, luego desde $19 por 100"
+                    ]
+                ],
+                [
+                    "SKEDit",
+                    "Usuarios de Android",
+                    "Sí, en los planes de pago",
+                    "Tu teléfono Android, con internet",
+                    "Plan gratis, Pro $4.99 al mes"
+                ],
+                [
+                    "Blueticks",
+                    "Quienes trabajan en WhatsApp Web",
+                    "Sí",
+                    "Chrome (excepto en Pro)",
+                    "Plan gratis, desde $9 al mes"
+                ],
+                [
+                    "Atajos de Apple",
+                    "Quienes disfrutan configurar su iPhone",
+                    "Automatizaciones por horario",
+                    "Tu iPhone",
+                    "Incluido en el iPhone"
+                ],
+                [
+                    "Wati",
+                    "Empresas con la API oficial",
+                    "Consúltalo con Wati",
+                    "Servicio en la nube",
+                    "Desde $59 al mes, con pago anual"
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "1. Los mensajes programados de WhatsApp"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "WhatsApp ",
+                {
+                    "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages",
+                    "text": "anunció los mensajes programados"
+                },
+                " el 25 de noviembre de 2026. Es la forma más sencilla de enviar un mensaje más tarde:"
+            ]
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                "Abre un chat individual o de grupo y escribe tu mensaje.",
+                "Mantén presionado el botón de enviar.",
+                "Elige la fecha y la hora en que quieres que llegue."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Lo que ofrece, según WhatsApp:"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "Los mensajes se pueden programar con una anticipación de ",
+                    {
+                        "b": "10 minutos a 14 días"
+                    },
+                    "."
+                ],
+                "Funciona con texto, fotos y videos, en chats individuales y de grupo.",
+                "El mensaje se envía aunque tu teléfono esté apagado o sin batería, y sigue cifrado de extremo a extremo.",
+                "Puedes ver los mensajes pendientes de envío y eliminarlos."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "La función se está activando poco a poco durante las próximas semanas, así que quizá todavía no la tengas. El anuncio no menciona mensajes recurrentes, y 14 días no alcanzan para el cumpleaños del próximo mes ni para un saludo anual."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Elígelo si"
+                },
+                " quieres enviar un solo mensaje pronto, sin otro servicio."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "2. berta.co: mensajes de WhatsApp recurrentes desde tu propio número"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/es",
+                    "text": "berta.co"
+                },
+                " es una app web para los mensajes que no quieres tener que recordar: cumpleaños 🎂, eventos 🎉 y recordatorios ⏰. Los mensajes salen de tu propio número de WhatsApp."
+            ]
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Cualquier fecha futura, una vez o de forma recurrente:"
+                    },
+                    " cada hora, día, semana, mes o año, un número de veces o hasta que lo detengas."
+                ],
+                [
+                    {
+                        "b": "Plantillas personalizadas:"
+                    },
+                    " escribe un mensaje una sola vez con ",
+                    {
+                        "code": "{{first_name}}"
+                    },
+                    " y cada contacto recibe su propio nombre. Una plantilla puede llevar una imagen."
+                ],
+                [
+                    {
+                        "b": "Grupos de WhatsApp:"
+                    },
+                    " importa los grupos en los que está tu número y prográmales mensajes, como a un contacto. No se pueden agregar los grupos en los que solo los administradores pueden enviar si no eres uno."
+                ],
+                [
+                    {
+                        "b": "Nada que dejar abierto:"
+                    },
+                    " nuestros servidores envían los mensajes, así que tu computadora puede estar apagada. Si WhatsApp cierra la sesión del dispositivo vinculado, te escribimos."
+                ],
+                [
+                    {
+                        "b": "Importación de contactos:"
+                    },
+                    " trae nombres y números desde Contactos de Google."
+                ],
+                [
+                    {
+                        "b": "Un registro claro:"
+                    },
+                    " mira lo que está programado, lo que se envió y lo que falló. Si tu número no puede conectarse, el envío se vuelve a intentar, y un mensaje con más de ",
+                    {
+                        "var": "stale_hours"
+                    },
+                    " hora de retraso no se envía."
+                ],
+                [
+                    {
+                        "b": "Asistentes de IA:"
+                    },
+                    " programa mensajes pidiéndoselo a ",
+                    {
+                        "href": "/es/blog/send-schedule-whatsapp-messages-chatgpt",
+                        "text": "ChatGPT"
+                    },
+                    ", a Claude o a otro asistente compatible con MCP."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Cómo programar un mensaje de WhatsApp recurrente con berta"
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                [
+                    {
+                        "href": "/es/dash",
+                        "text": "Inicia sesión con Google"
+                    },
+                    " en una computadora."
+                ],
+                "Agrega un dispositivo y escanea su código QR con tu teléfono, como en WhatsApp Web.",
+                "Agrega un contacto y escribe una plantilla de mensaje.",
+                "En la pestaña Programación, elige la plantilla y el contacto, cada cuánto enviar y cuándo."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "La ",
+                {
+                    "href": "/es/guide",
+                    "text": "guía"
+                },
+                " muestra cada paso. Aquí es donde configuras que un mensaje de cumpleaños se repita cada año, y esta es la lista de programaciones a la que se suma:"
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "done"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Precio:"
+                },
+                " un crédito envía un mensaje. Una cuenta nueva recibe ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos gratis; después, los paquetes empiezan en $19 por 100 mensajes. No hay suscripción, los créditos no vencen y los mensajes fallidos son gratis. Hasta tu primera compra, los mensajes terminan con \"berta.co\". Una cuenta empieza con ",
+                {
+                    "var": "base_contacts"
+                },
+                " contactos y ",
+                {
+                    "var": "base_schedules"
+                },
+                " programaciones activas, puede enviar ",
+                {
+                    "var": "base_daily_messages"
+                },
+                " mensajes en cualquier período de 24 horas, y cada límite se puede ampliar con un pago único de $",
+                {
+                    "var": "addon_price"
+                },
+                ". Consulta los ",
+                {
+                    "href": "/es/pricing",
+                    "text": "precios"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Conviene saber:"
+                },
+                " Se configura en una computadora (en el teléfono, el panel es de solo lectura). No es un producto oficial de WhatsApp, y las cuentas nuevas pueden pasar un tiempo en una lista de espera cuando todos los lugares están ocupados."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Elígelo si"
+                },
+                " quieres mensajes que se repiten o que faltan semanas o meses para enviarse, sin dejar ningún aparato encendido."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/es/dash",
+            "text": [
+                "Empieza gratis con ",
+                {
+                    "var": "free_credits"
+                },
+                " mensajes"
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "3. SKEDit: programar desde un teléfono Android"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "SKEDit es una app para Android que ",
+                {
+                    "href": "https://skedit.io/facts/",
+                    "text": "abre WhatsApp en tu teléfono y envía el mensaje"
+                },
+                " usando el servicio de accesibilidad de Android. El teléfono debe estar encendido y conectado a la hora programada, y no hay app para iPhone. También programa otras cosas, como SMS y correos."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Precio:"
+                },
+                " el plan gratis admite hasta 5 mensajes en espera, cada uno con un solo destinatario, y las programaciones recurrentes son de pago. ",
+                {
+                    "href": "https://skedit.io/plans/",
+                    "text": "Pro cuesta $4.99 al mes o $26.99 al año, y Max, $8.99 al mes"
+                },
+                " (precios de Estados Unidos)."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Elígelo si"
+                },
+                " usas Android y tu teléfono siempre tiene batería y conexión."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "4. Blueticks: una extensión de Chrome para WhatsApp Web"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Blueticks agrega la programación a WhatsApp Web, con ",
+                {
+                    "href": "https://blueticks.co/guides/scheduler",
+                    "text": "mensajes únicos y recurrentes"
+                },
+                ". En la mayoría de los planes, los mensajes solo salen mientras WhatsApp Web está abierto en Chrome en tu computadora. Para enviar con la computadora apagada se necesita el plan Pro."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Precio:"
+                },
+                " el plan gratis admite ",
+                {
+                    "href": "https://blueticks.co/guides/academy/free-or-pro",
+                    "text": "hasta 3 mensajes en espera"
+                },
+                ". ",
+                {
+                    "href": "https://blueticks.co/",
+                    "text": "Basic cuesta $9 por usuario al mes y Pro, $50"
+                },
+                ", con tarifas más bajas si pagas por año."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Elígelo si"
+                },
+                " tu computadora está encendida en horario de trabajo y quieres programar dentro de WhatsApp Web."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "5. Atajos de Apple: hazlo tú mismo en el iPhone"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "La app Atajos del iPhone puede ",
+                {
+                    "href": "https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios",
+                    "text": "ejecutar una automatización a una hora del día"
+                },
+                ", y algunas automatizaciones se ejecutan sin preguntarte antes. Tú armas el atajo, con una acción de WhatsApp para enviar el mensaje. Que lo envíe sin que toques nada depende de la acción y de tus ajustes, así que pruébalo antes de confiar en él."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Elígelo si"
+                },
+                " te gusta crear automatizaciones y puedes comprobar que se ejecutaron."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "6. Wati: para empresas en la Plataforma de WhatsApp Business"
+        },
+        {
+            "type": "paragraph",
+            "text": "Wati es un servicio de mensajería para empresas basado en la API oficial de WhatsApp, con bandejas de entrada para equipos, difusiones y automatización. Está pensado para empresas que escriben a sus clientes, no para saludos personales."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Precio:"
+                },
+                " ",
+                {
+                    "href": "https://www.wati.io/pricing/",
+                    "text": "desde $59 al mes con pago anual"
+                },
+                ", con 7 días de prueba. Los cargos de WhatsApp por mensaje se pagan aparte."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Elígelo si"
+                },
+                " gestionas la mensajería con clientes de una empresa y necesitas la API oficial."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "¿Qué programador de WhatsApp te conviene?"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Un mensaje en las próximas dos semanas:"
+                    },
+                    " los mensajes programados de WhatsApp."
+                ],
+                [
+                    {
+                        "b": "Cumpleaños, aniversarios y recordatorios semanales o mensuales:"
+                    },
+                    " ",
+                    {
+                        "href": "/es",
+                        "text": "berta.co"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Todo desde un teléfono Android:"
+                    },
+                    " SKEDit."
+                ],
+                [
+                    {
+                        "b": "Todo dentro de WhatsApp Web:"
+                    },
+                    " Blueticks."
+                ],
+                [
+                    {
+                        "b": "Campañas para clientes de una empresa:"
+                    },
+                    " un proveedor de la API oficial, como Wati."
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Los servicios que no forman parte de WhatsApp ni de su API oficial, incluido berta, no cuentan con el respaldo de WhatsApp, y WhatsApp puede restringir los números que considere abusivos. Escribe solo a personas que esperan saber de ti."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Preguntas frecuentes"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "¿Se puede programar un mensaje en WhatsApp?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Sí. WhatsApp está activando poco a poco los mensajes programados: mantén presionado el botón de enviar y elige una fecha y una hora, entre 10 minutos y 14 días después."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "¿Por qué no veo la opción de programar en WhatsApp?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Según el anuncio, la función está llegando a todo el mundo a lo largo de varias semanas. Actualiza WhatsApp y vuelve a revisar más adelante."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "¿Cómo programo un mensaje de WhatsApp con más de 14 días de anticipación?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Usa un servicio de programación. En ",
+                {
+                    "href": "/es",
+                    "text": "berta.co"
+                },
+                " eliges cualquier fecha futura, y una felicitación de cumpleaños anual se sigue enviando cada año."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "¿WhatsApp puede enviar un mensaje automático cada semana o cada año?"
+        },
+        {
+            "type": "paragraph",
+            "text": "El anuncio de WhatsApp no menciona mensajes recurrentes. berta.co, SKEDit y Blueticks ofrecen programaciones recurrentes."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "¿Mi teléfono tiene que estar encendido para que salga un mensaje programado?"
+        },
+        {
+            "type": "paragraph",
+            "text": "No con los mensajes programados de WhatsApp, y berta envía desde sus propios servidores. Las apps que envían desde tu teléfono, como SKEDit, necesitan que esté encendido y conectado."
+        }
+    ]
+}

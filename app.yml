@@ -1,0 +1,350 @@
+name: wacron-app
+region: nyc
+domains:
+  - domain: berta.co
+    type: PRIMARY
+  - domain: www.berta.co
+    type: ALIAS
+# Emails from DigitalOcean (docs/monitoring.md). A push does not apply this file: see "Applying app.yml" there.
+alerts:
+  - rule: DEPLOYMENT_FAILED
+  - rule: DOMAIN_FAILED
+databases:
+  - name: wacron-pg
+    engine: PG
+    production: true
+    cluster_name: wacron-pg
+    db_name: defaultdb
+    db_user: doadmin
+envs:
+  # Public file: SECRET values and ADMIN_EMAIL exist only in the live spec (docs/monitoring.md, "Applying app.yml").
+  - key: PG_HOST
+    scope: RUN_TIME
+    type: SECRET
+  - key: PG_USER
+    scope: RUN_TIME
+    type: SECRET
+  - key: NODE_ENV
+    scope: RUN_TIME
+    value: production
+  - key: PG_PASSWORD
+    scope: RUN_TIME
+    type: SECRET
+  - key: GOOGLE_CLIENT_SECRET
+    scope: RUN_TIME
+    type: SECRET
+  - key: COOKIE_SECRET
+    scope: RUN_TIME
+    type: SECRET
+  - key: SPACES_KEY
+    scope: RUN_TIME
+    type: SECRET
+  - key: SPACES_SECRET
+    scope: RUN_TIME
+    type: SECRET
+  # Template images (Cloudflare R2). The SPACES_* keys above were used by the release before the move; remove them
+  # once the old Space is deleted.
+  - key: R2_ACCESS_KEY_ID
+    scope: RUN_TIME
+    type: SECRET
+  - key: R2_SECRET
+    scope: RUN_TIME
+    type: SECRET
+  - key: RESEND_API_KEY
+    scope: RUN_TIME
+    type: SECRET
+  - key: DODO_ENV
+    scope: RUN_TIME
+    value: live
+  - key: DODO_API_KEY_TEST
+    scope: RUN_TIME
+    type: SECRET
+  - key: DODO_API_KEY_LIVE
+    scope: RUN_TIME
+    type: SECRET
+  - key: DODO_WEBHOOK_SECRET
+    scope: RUN_TIME
+    type: SECRET
+  - key: WORKER_SECRET
+    scope: RUN_TIME
+    type: SECRET
+  - key: DISCORD_WEBHOOK_URL
+    scope: RUN_TIME
+    type: SECRET
+  - key: FCM_SERVICE_ACCOUNT
+    scope: RUN_TIME
+    type: SECRET
+services:
+  - name: web
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    http_port: 3000
+    envs:
+      # The worker is a separate component: reach its private send API by name, not localhost.
+      - key: WORKER_URL
+        scope: RUN_TIME
+        value: http://worker:3001
+      # The only account that can open /admin (src/admin.tsx).
+      - key: ADMIN_EMAIL
+        scope: RUN_TIME
+        value: you@example.com
+      # Facebook Conversions API (src/meta.ts, docs/facebook-ads.md).
+      - key: META_CAPI_TOKEN
+        scope: RUN_TIME
+        type: SECRET
+    instance_count: 1
+    # 1 shared vCPU, 1 GiB ($10/month).
+    instance_size_slug: apps-s-1vcpu-1gb-fixed
+    # /healthz answers while the process does (src/health.ts); it asks nothing of the database, so an outage there never
+    # restarts anything.
+    health_check:
+      http_path: /healthz
+      initial_delay_seconds: 5
+      period_seconds: 10
+      timeout_seconds: 5
+      failure_threshold: 6
+    liveness_health_check:
+      http_path: /healthz
+      port: 3000
+      initial_delay_seconds: 30
+      period_seconds: 10
+      timeout_seconds: 5
+      failure_threshold: 6
+    alerts:
+      - rule: RESTART_COUNT
+        operator: GREATER_THAN
+        value: 2
+        window: ONE_HOUR
+      - rule: MEM_UTILIZATION
+        operator: GREATER_THAN
+        value: 80
+        window: TEN_MINUTES
+      - rule: CPU_UTILIZATION
+        operator: GREATER_THAN
+        value: 80
+        window: THIRTY_MINUTES
+  # WhatsApp worker: only /wa/pair (the pairing WebSocket) is routed publicly; the send API listens
+  # on 3001 and is reachable only from other components. Sessions live in memory: keep ONE instance.
+  - name: worker
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    run_command: bun worker/wa.ts
+    http_port: 3000
+    internal_ports:
+      - 3001
+    instance_count: 1
+    # 1 shared vCPU, 1 GiB, fixed at one instance (the WhatsApp sessions live in memory).
+    instance_size_slug: apps-s-1vcpu-1gb-fixed
+    # /healthz answers while the process does (src/health.ts); it asks nothing of the database, so an outage there never
+    # restarts anything.
+    health_check:
+      http_path: /healthz
+      initial_delay_seconds: 5
+      period_seconds: 10
+      timeout_seconds: 5
+      failure_threshold: 6
+    liveness_health_check:
+      http_path: /healthz
+      port: 3000
+      initial_delay_seconds: 30
+      period_seconds: 10
+      timeout_seconds: 5
+      failure_threshold: 6
+    alerts:
+      - rule: RESTART_COUNT
+        operator: GREATER_THAN
+        value: 2
+        window: ONE_HOUR
+      - rule: MEM_UTILIZATION
+        operator: GREATER_THAN
+        value: 80
+        window: TEN_MINUTES
+      - rule: CPU_UTILIZATION
+        operator: GREATER_THAN
+        value: 80
+        window: THIRTY_MINUTES
+    # A stopping worker finishes and records the sends in progress first (SHUTDOWN_DRAIN_MS, 90 s).
+    termination:
+      grace_period_seconds: 120
+# The periodic jobs (job/*.ts, src/job.ts). DigitalOcean runs a schedule at most every 15 minutes; the minutes are spread
+# so that jobs seldom hold database connections at the same time.
+jobs:
+  - name: send
+    kind: SCHEDULED
+    schedule:
+      cron: "*/15 * * * *"
+      time_zone: UTC
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    run_command: bun job/send.ts
+    instance_count: 1
+    # 1 shared vCPU, 512 MiB, billed only while it runs.
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      # The cluster's connection slots are shared with the services (config.ts).
+      - key: PG_POOL_MAX
+        scope: RUN_TIME
+        value: "2"
+      - key: WORKER_URL
+        scope: RUN_TIME
+        value: http://worker:3001
+      # The dead man's switch (docs/monitoring.md) is a secret env set in the console: HEARTBEAT_URL.
+  - name: emails
+    kind: SCHEDULED
+    schedule:
+      cron: "7,22,37,52 * * * *"
+      time_zone: UTC
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    run_command: bun job/emails.ts
+    instance_count: 1
+    # 1 shared vCPU, 512 MiB, billed only while it runs.
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      # The cluster's connection slots are shared with the services (config.ts).
+      - key: PG_POOL_MAX
+        scope: RUN_TIME
+        value: "2"
+  - name: credit-alerts
+    kind: SCHEDULED
+    schedule:
+      cron: "11,41 * * * *"
+      time_zone: UTC
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    run_command: bun job/credit-alerts.ts
+    instance_count: 1
+    # 1 shared vCPU, 512 MiB, billed only while it runs.
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      # The cluster's connection slots are shared with the services (config.ts).
+      - key: PG_POOL_MAX
+        scope: RUN_TIME
+        value: "2"
+  - name: reminders
+    kind: SCHEDULED
+    schedule:
+      cron: "3 * * * *"
+      time_zone: UTC
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    run_command: bun job/reminders.ts
+    instance_count: 1
+    # 1 shared vCPU, 512 MiB, billed only while it runs.
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      # The cluster's connection slots are shared with the services (config.ts).
+      - key: PG_POOL_MAX
+        scope: RUN_TIME
+        value: "2"
+  - name: surveys
+    kind: SCHEDULED
+    schedule:
+      cron: "33 * * * *"
+      time_zone: UTC
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    run_command: bun job/surveys.ts
+    instance_count: 1
+    # 1 shared vCPU, 512 MiB, billed only while it runs.
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      # The cluster's connection slots are shared with the services (config.ts).
+      - key: PG_POOL_MAX
+        scope: RUN_TIME
+        value: "2"
+  - name: media-sweep
+    kind: SCHEDULED
+    schedule:
+      cron: "26 * * * *"
+      time_zone: UTC
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    run_command: bun job/media-sweep.ts
+    instance_count: 1
+    # 1 shared vCPU, 512 MiB, billed only while it runs.
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      # The cluster's connection slots are shared with the services (config.ts).
+      - key: PG_POOL_MAX
+        scope: RUN_TIME
+        value: "2"
+  - name: invite
+    kind: SCHEDULED
+    schedule:
+      cron: "9 10 * * *"
+      time_zone: Asia/Jerusalem
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    run_command: bun job/invite.ts
+    instance_count: 1
+    # 1 shared vCPU, 512 MiB, billed only while it runs.
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      # The cluster's connection slots are shared with the services (config.ts).
+      - key: PG_POOL_MAX
+        scope: RUN_TIME
+        value: "2"
+  - name: meta
+    kind: SCHEDULED
+    schedule:
+      cron: "13,28,43,58 * * * *"
+      time_zone: UTC
+    github:
+      repo: berta-co/app
+      branch: main
+      deploy_on_push: true
+    dockerfile_path: /Dockerfile
+    run_command: bun job/meta.ts
+    instance_count: 1
+    # 1 shared vCPU, 512 MiB, billed only while it runs.
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      # The cluster's connection slots are shared with the services (config.ts).
+      - key: PG_POOL_MAX
+        scope: RUN_TIME
+        value: "2"
+      # Facebook Conversions API (src/meta.ts), the same token as on web.
+      - key: META_CAPI_TOKEN
+        scope: RUN_TIME
+        type: SECRET
+ingress:
+  rules:
+    - match:
+        path:
+          prefix: /wa/pair
+      component:
+        name: worker
+        preserve_path_prefix: true
+    - match:
+        path:
+          prefix: /
+      component:
+        name: web

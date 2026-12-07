@@ -1,0 +1,61 @@
+# Connect berta to ChatGPT. The berta.co consent page is captured live; the ChatGPT screens are screenshots taken by hand
+# (walkthrough/assets/chatgpt/, see its README.md). After replacing one, update its target boxes here:
+# box = [x, y, width, height] as fractions (0..1) of the screenshot.
+id: chatgpt
+title: Connect berta to ChatGPT
+out: public/tutorial/chatgpt
+# 4:3, captured at 2x: every screenshot, live or by hand, is 2560x1920 (ChatGPT's dialog does not fit a shorter window).
+viewport: { width: 1280, height: 960 }
+steps:
+  - id: plugins
+    caption: In ChatGPT, click <b>Plugins</b> in the sidebar, then click <b>Add</b> at the top right.
+    screenshot: walkthrough/assets/chatgpt/plugins.png
+    targets:
+      - { name: Plugins sidebar item, box: [0.0130, 0.2240, 0.0560, 0.0193] }
+      - { name: Add button, box: [0.9290, 0.0087, 0.0580, 0.0367] }
+
+  - id: add-menu
+    caption: Choose <b>Add custom MCP server</b>.
+    screenshot: walkthrough/assets/chatgpt/add-menu.png
+    targets:
+      - { name: Add custom MCP server, box: [0.8340, 0.1420, 0.1390, 0.0247] }
+
+  - id: dialog
+    caption: Name it <b>berta</b> and enter the server URL <code>https://berta.co/mcp</code> under <b>Connection</b>. Leave Authentication on <b>OAuth</b>. Tick <b>I understand and want to continue</b>, then click <b>Create as a plugin</b>.
+    screenshot: walkthrough/assets/chatgpt/dialog.png
+    # The two fields are blanked and typed on the slide; this is how their text looks in the screenshot.
+    font: { size: 14, inset: 11, color: "rgb(13, 13, 13)", family: "ui-sans-serif, system-ui, Ubuntu, sans-serif", weight: "400" }
+    targets:
+      - { name: Name field, box: [0.2815, 0.2507, 0.4290, 0.0360], type: "berta" }
+      - { name: Connection field, box: [0.2815, 0.4233, 0.4290, 0.0367], type: "https://berta.co/mcp" }
+      - { name: Acknowledge checkbox, box: [0.2945, 0.7740, 0.0125, 0.0167] }
+      - { name: Create as a plugin, box: [0.5955, 0.8500, 0.1150, 0.0373] }
+
+  - id: continue
+    caption: ChatGPT creates the plugin and asks you to sign in. Click <b>Continue to berta</b>.
+    screenshot: walkthrough/assets/chatgpt/continue.png
+    targets:
+      - { name: Continue to berta, box: [0.3875, 0.5573, 0.2250, 0.0460] }
+
+  - id: allow
+    caption: Sign in with Google if asked. berta.co asks whether ChatGPT may manage your contacts, templates and schedules and send messages. Check that access is sent to <b>chatgpt.com</b>, then click <b>Allow</b>. You can disconnect any time in Settings.
+    consent: ChatGPT
+    targets: ['button[value="allow"]']
+
+  - id: installed
+    caption: berta now shows under <b>Installed</b> on the Plugins page.
+    screenshot: walkthrough/assets/chatgpt/installed.png
+    targets:
+      - { name: Installed plugin, box: [0.2915, 0.2360, 0.0275, 0.0360] }
+
+  - id: send
+    caption: To use it, start a new chat and type <b>@berta</b> to reference the plugin, then write your message and send it.
+    screenshot: walkthrough/assets/chatgpt/send.png
+    targets:
+      - { name: "Hello @berta", box: [0.3715, 0.4893, 0.0780, 0.0187] }
+
+  - id: reply
+    caption: ChatGPT answers through berta. You're connected.
+    screenshot: walkthrough/assets/chatgpt/reply.png
+    targets:
+      - { name: "berta's reply", mark: none, box: [0.3330, 0.1767, 0.3270, 0.3100] } # zoom only, no circle

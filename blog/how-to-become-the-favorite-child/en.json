@@ -1,0 +1,237 @@
+{
+    "title": "How to become the favorite child",
+    "description": "Never forget Mom's birthday again: ask Claude Code once, and berta.co sends your WhatsApp wishes every year. Siblings hate this trick.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": "Every family has a favorite child. It is rarely the one who calls on July 7 to say “Sorry, was it yesterday?”"
+        },
+        {
+            "type": "paragraph",
+            "text": "The good news: being the favorite takes no talent, no memory and no flowers. It takes a terminal, which you already have open, and about five minutes, once. Your siblings will never understand how you did it."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "The ingredients"
+        },
+        {
+            "type": "list",
+            "items": [
+                "Claude Code, your new personal assistant for family diplomacy.",
+                "A Google account.",
+                "Your phone with WhatsApp.",
+                "A mom. (Dads, grandmas and that one demanding aunt also work.)"
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Step 1: Introduce Claude to berta"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/en",
+                    "text": "berta.co"
+                },
+                " sends WhatsApp messages from your own number, on the day you choose. Claude just needs to meet it. In your terminal:"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "code": "claude mcp add --transport http berta https://berta.co/mcp"
+                }
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Start ",
+                {
+                    "code": "claude"
+                },
+                ", type ",
+                {
+                    "code": "/mcp"
+                },
+                ", pick ",
+                {
+                    "b": "berta"
+                },
+                ", sign in with Google and click ",
+                {
+                    "b": "Allow"
+                },
+                " (that accepts the ",
+                {
+                    "href": "/en/terms",
+                    "text": "terms"
+                },
+                "). No API keys, no config files, no crying."
+            ]
+        },
+        {
+            "type": "animation",
+            "name": "connect"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Step 2: Lend Claude your WhatsApp"
+        },
+        {
+            "type": "paragraph",
+            "text": "Don't worry, it won't read your group chats and judge you. It links like WhatsApp Web, and you choose how."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "The secret agent way: a pairing code"
+        },
+        {
+            "type": "prompt",
+            "text": [
+                "Connect my WhatsApp ",
+                {
+                    "ltr": "+1 555 010 4477"
+                },
+                " to berta with a pairing code"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Claude hands you 8 characters. In WhatsApp: ",
+                {
+                    "b": "Linked devices"
+                },
+                ", ",
+                {
+                    "b": "Link a device"
+                },
+                ", ",
+                {
+                    "b": "Link with phone number instead"
+                },
+                ". Type them in. The code is for your phone only: not even Mom gets it."
+            ]
+        },
+        {
+            "type": "animation",
+            "name": "pair-code"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "The photographer way: a QR code"
+        },
+        {
+            "type": "prompt",
+            "text": "Connect my WhatsApp to berta with a QR code"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Open the link on your computer, then in WhatsApp go to ",
+                {
+                    "b": "Linked devices"
+                },
+                ", ",
+                {
+                    "b": "Link a device"
+                },
+                ", and point your phone at the screen. Hold still. Beautiful."
+            ]
+        },
+        {
+            "type": "animation",
+            "name": "pair-qr"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Step 3: Win. Every year."
+        },
+        {
+            "type": "paragraph",
+            "text": "Now the only part that matters. If Mom is not in your contacts yet, give Claude her number too. (We will not ask why.)"
+        },
+        {
+            "type": "prompt",
+            "text": "Mom's birthday is on July 6: every year at 9:00 send her “As always Mom, I never forget you... 🎂💐❤️”"
+        },
+        {
+            "type": "paragraph",
+            "text": "Done. On July 6 at 9:00 you can be asleep, in a meeting or debugging production. Mom gets her message either way, and “as always” becomes technically true."
+        },
+        {
+            "type": "animation",
+            "name": "schedule"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Advanced favorite-child techniques"
+        },
+        {
+            "type": "prompt",
+            "text": "Every Friday at 14:00, send Mom “Thinking of you ❤️”"
+        },
+        {
+            "type": "prompt",
+            "text": "On March 14, send Dad “Happy birthday! Yes, I remembered Mom's too.”"
+        },
+        {
+            "type": "prompt",
+            "text": "Show me my upcoming messages, before I send Grandma the same one twice"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "The fine print, which Mom also taught you to read"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "A sent message costs one credit. You start with ",
+                    {
+                        "var": "free_credits"
+                    },
+                    " free ones, which is a lot of birthdays. See ",
+                    {
+                        "href": "/en/pricing",
+                        "text": "pricing"
+                    },
+                    "."
+                ],
+                [
+                    "Until your first purchase, messages end with ",
+                    {
+                        "b": "berta.co"
+                    },
+                    ". If Mom asks, it is your very organized friend."
+                ],
+                "Your computer can be off. Your phone should see the internet now and then, so WhatsApp keeps the device linked.",
+                "When she replies “Aww, you remembered!!”, answer yourself. Automating that is how favorites get demoted.",
+                [
+                    "berta.co is not affiliated with WhatsApp. Message only people who expect to hear from you, and moms always do. Prefer a straight how-to? ",
+                    {
+                        "href": "/en/guide#mcp",
+                        "text": "Read the guide"
+                    },
+                    "."
+                ]
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/en/dash",
+            "text": "Claim the title"
+        }
+    ]
+}

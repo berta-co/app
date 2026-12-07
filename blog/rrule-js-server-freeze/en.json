@@ -1,0 +1,48 @@
+{
+    "title": "rrule.js: how one rule could freeze our server",
+    "description": "How berta.co uses RRULE to repeat WhatsApp messages, why a rule that never matches could freeze our server with rrule.js, and how we fixed it.",
+    "blocks": [
+        { "type": "paragraph", "text": ["With rrule.js 2.8.1, a recurrence rule that can never match, such as \"every day in February, on the 30th\", does not fail fast. The library searches day after day until the year 9999, and nothing else runs on that JavaScript thread meanwhile. ", { "href": "/en", "text": "berta.co" }, ", our service for scheduling WhatsApp messages, passed user rules straight to that search. For a few days in November 2026, a signed-in user could stall our web server with one request. We fixed it on November 26, 2026. This is what happened."] },
+        { "type": "heading", "level": 2, "text": "What an RRULE is" },
+        { "type": "paragraph", "text": ["An RRULE is the line calendars use to say how something repeats. It comes from the iCalendar standard, ", { "href": "https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10", "text": "RFC 5545" }, ". A few examples:"] },
+        { "type": "list", "items": [
+            [{"b": "Once"}, " ", {"code": "FREQ=DAILY;COUNT=1"}],
+            [{"b": "Every Sunday"}, " ", {"code": "FREQ=WEEKLY;BYDAY=SU"}],
+            [{"b": "Every two weeks"}, " ", {"code": "FREQ=WEEKLY;INTERVAL=2"}],
+            [{"b": "First Monday of each month"}, " ", {"code": "FREQ=MONTHLY;BYDAY=1MO"}],
+            [{"b": "Last day of each month"}, " ", {"code": "FREQ=MONTHLY;BYMONTHDAY=-1"}],
+            [{"b": "Every year on the start date"}, " ", {"code": "FREQ=YEARLY"}]
+        ] },
+        { "type": "heading", "level": 2, "text": "How berta.co uses recurrence rules" },
+        { "type": "paragraph", "text": ["Every schedule in berta is a start time and an RRULE. The form in the dashboard writes the rule for you. An AI assistant connected through ", { "href": "/en/guide#mcp", "text": "MCP" }, " can write one too, including repetitions the form does not offer, such as every few hours."] },
+        { "type": "shot", "walkthrough": "schedule", "step": "when" },
+        { "type": "list", "items": [
+            [{ "b": "Local time." }, " The start is stored as wall-clock time and the rule is evaluated in your time zone, so a 9:00 message stays at 9:00 when daylight saving time begins or ends."],
+            [{ "b": "One step ahead." }, " For each active schedule we compute only the next date and store it in UTC. A background worker sends it when its time comes, then the following one is computed."],
+            [{ "b": "Calendar rules apply." }, " A message set for the 31st skips shorter months, and one set for February 29 goes out only in leap years. For the end of every month, use the last day."]
+        ] },
+        { "type": "heading", "level": 2, "text": "The bug: a search with no end" },
+        { "type": "paragraph", "text": ["We used ", { "href": "https://github.com/jkbrzt/rrule", "text": "rrule.js" }, ", a popular RRULE library for JavaScript. Before saving a schedule, the server checked that the library could parse the rule, then asked it for the next date, to reject schedules that would never send."] },
+        { "type": "paragraph", "text": "To find that date, the library steps through the calendar and tests each day against the rule. It stops when it finds enough matches, or after the year 9999. If no day can match, that is about 2.9 million days for a daily rule. On our development computer, answering \"there is no next date\" for February 30 took about 8 seconds." },
+        { "type": "paragraph", "text": ["An end date in the rule (", { "code": "UNTIL" }, ") does not help: version 2.8.1 compares it only with days that match. The same is true of the end date given to ", { "code": "between()" }, ", and of the callback you can pass to stop a search, which is called only for matches."] },
+        { "type": "paragraph", "text": ["JavaScript runs this on a single thread, and our web server is one process. While it searched, every other visitor waited. A series of such requests, one after another, could have kept the site from answering. Some other combinations of rule parts never return at all; people have reported endless loops on the library's ", { "href": "https://github.com/jkbrzt/rrule/issues", "text": "issue tracker" }, "."] },
+        { "type": "paragraph", "text": "The parser was also generous. It accepted a negative interval, month 13 and day 32, and read an end date in month 13 as a date in the following year. Our background worker used the same search to plan messages, with nothing to stop one broken schedule from holding up the others." },
+        { "type": "heading", "level": 2, "text": "The fix: the library parses, our code searches" },
+        { "type": "paragraph", "text": "We could not put a limit on the library's search from outside, so we stopped using it. rrule.js now only reads the text of a rule. Everything else is a small module of our own:" },
+        { "type": "list", "items": [
+            [{ "b": "An allow list." }, " Only ", { "code": "FREQ" }, ", ", { "code": "INTERVAL" }, ", ", { "code": "COUNT" }, ", ", { "code": "UNTIL" }, ", ", { "code": "BYDAY" }, ", ", { "code": "BYMONTHDAY" }, ", ", { "code": "BYMONTH" }, " and ", { "code": "WKST" }, " are accepted, each value in a checked range. The most frequent repetition is hourly. Anything else is rejected with a reason."],
+            [{ "b": "A bounded search." }, " It examines at most 20,000 days, about 55 years of a daily rule, and then gives up. Rules like the one above now end in milliseconds. The price: a date further away than that is treated as never coming."],
+            [{ "b": "Four answers, no exceptions." }, " A date was found, the rule has ended, the search gave up, or the rule is invalid. A stored schedule with a rule that cannot work is stopped, we get an alert, and the rest are planned as usual."],
+            [{ "b": "Tests against the library." }, " For supported rules that do match, a test compares our dates with those of rrule.js in more than 2,000 cases. Another test fails if any other file starts using the library."]
+        ] },
+        { "type": "heading", "level": 2, "text": "If you use rrule.js" },
+        { "type": "list", "ordered": true, "items": [
+            ["Treat a rule from a user as untrusted input. A successful ", { "code": "parseString" }, " does not mean the rule is sensible or safe to evaluate."],
+            "Accept only the parts your product needs, and check each value as it was written.",
+            "Bound the time spent searching. Either run the search where you can kill it, such as a worker thread with a time limit, or write a search with a cap, as we did.",
+            "Make sure one bad record cannot stop a job that processes everyone's.",
+            ["Check the project's status. As of November 2026, the latest release is 2.8.1, from November 2023, and the ", { "href": "https://github.com/jkbrzt/rrule#readme", "text": "README" }, " says the library is in maintenance mode and points new projects to another one, rrule-temporal. We have not tested it."]
+        ] },
+        { "type": "paragraph", "text": ["Want to schedule messages without writing rules? ", { "href": "/en/guide", "text": "The guide" }, " shows how berta works, and there is also a post on ", { "href": "/en/blog/send-schedule-whatsapp-messages-chatgpt", "text": "scheduling WhatsApp messages from ChatGPT" }, "."] }
+    ]
+}

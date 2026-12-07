@@ -1,0 +1,84 @@
+{
+    "title": "Help us understand: why did you sign up for Berta?",
+    "intro": "Three short questions (under a minute). Your answers help us improve Berta.",
+    "credits": 10,
+    "questions": [
+        {
+            "id": "why_signed_up",
+            "type": "single",
+            "text": "What made you sign up?",
+            "required": true,
+            "options": [
+                {
+                    "id": "birthdays",
+                    "text": "Birthday greetings and yearly events"
+                },
+                {
+                    "id": "family",
+                    "text": "Reminders for family and friends"
+                },
+                {
+                    "id": "business",
+                    "text": "Messages to customers or my business"
+                },
+                {
+                    "id": "groups",
+                    "text": "Messages to WhatsApp groups"
+                },
+                {
+                    "id": "curious",
+                    "text": "Just curious"
+                },
+                {
+                    "id": "other",
+                    "text": "Other",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "why_not_paired",
+            "type": "multi",
+            "text": "What stopped you from connecting your WhatsApp?",
+            "required": true,
+            "options": [
+                {
+                    "id": "no_time",
+                    "text": "I haven't had time yet"
+                },
+                {
+                    "id": "trust",
+                    "text": "I'm wary of linking my WhatsApp"
+                },
+                {
+                    "id": "qr_confusing",
+                    "text": "I didn't understand how to scan the code"
+                },
+                {
+                    "id": "qr_failed",
+                    "text": "The scan didn't work"
+                },
+                {
+                    "id": "not_expected",
+                    "text": "It's not what I expected"
+                },
+                {
+                    "id": "no_computer",
+                    "text": "I don't have a laptop/desktop"
+                },
+                {
+                    "id": "other",
+                    "text": "Other",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "what_would_help",
+            "type": "text",
+            "text": "What would make you try it?",
+            "required": false
+        }
+    ],
+    "lang": "en"
+}

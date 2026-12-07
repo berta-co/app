@@ -1,0 +1,213 @@
+{
+    "title": "How to schedule messages in WhatsApp Business",
+    "description": "WhatsApp's new scheduled messages aren't available in WhatsApp Business yet. What the app does offer, and other ways to schedule or repeat messages.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "WhatsApp's new send-later feature is ",
+                {
+                    "b": "not available in WhatsApp Business"
+                },
+                " for now. WhatsApp's ",
+                {
+                    "href": "https://faq.whatsapp.com/26520821867570209/",
+                    "text": "help page on scheduled messages"
+                },
+                " says so, as of November 2026. If you run your business from that app, here is what you can do."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "What the WhatsApp Business app offers"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "WhatsApp's ",
+                {
+                    "href": "https://whatsappbusiness.com/products/business-app-features/",
+                    "text": "list of Business app features"
+                },
+                " includes Business Broadcasts that you can schedule. It says they are available to eligible users in select countries, so check whether your account has them."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "The app also has greeting and away messages. These are automatic replies to people who write to you, not messages you set for a date."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Other ways to schedule a message"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "SKEDit: from an Android phone"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "SKEDit is an Android app that ",
+                {
+                    "href": "https://skedit.io/",
+                    "text": "says it works with WhatsApp Business"
+                },
+                ". It sends from your phone, which has to be on and online at the time. The free plan holds 5 waiting messages; repeating messages need a paid plan, from $4.99 a month (US price)."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Blueticks: inside WhatsApp Web"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Blueticks is a Chrome extension that ",
+                {
+                    "href": "https://blueticks.co/pricing",
+                    "text": "says it supports WhatsApp Business"
+                },
+                ", with one-time and recurring messages. It runs in your browser; sending with the computer closed needs the Pro plan."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "The official WhatsApp Business Platform"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Companies that message many customers can use WhatsApp's official API through a provider such as ",
+                {
+                    "href": "https://www.wati.io/pricing/",
+                    "text": "Wati"
+                },
+                " (from $59 a month billed yearly, plus per-message charges). It takes more setup than an app, and it is the supported way to message at scale."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "berta.co: repeating messages with your computer off"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/en",
+                    "text": "berta.co"
+                },
+                " is our service. It links to your number as a linked device, like WhatsApp Web, and sends from our servers. You can send once on any future date or repeat hourly to yearly, for example a weekly class reminder or a monthly payment reminder. One message template fills in each contact's name, and you can schedule to WhatsApp groups too."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "One credit sends one message. A new account gets ",
+                {
+                    "var": "free_credits"
+                },
+                " free credits, and there is no subscription. An account can send ",
+                {
+                    "var": "base_daily_messages"
+                },
+                " messages in any 24 hours unless you buy more room. Until your first purchase, messages end with \"berta.co\". See ",
+                {
+                    "href": "/en/pricing",
+                    "text": "pricing"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Good to know:"
+                },
+                " berta.co is not an official WhatsApp product and does not use the official WhatsApp API. You set it up on a computer. We can't promise that every WhatsApp Business number can be linked, so pair yours and send a few messages with the free credits before you rely on it."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/en/dash",
+            "text": [
+                "Try it with ",
+                {
+                    "var": "free_credits"
+                },
+                " free messages"
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Which should you choose?"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Broadcasts, if your account can schedule them:"
+                    },
+                    " ",
+                    "the WhatsApp Business app itself."
+                ],
+                [
+                    {
+                        "b": "Everything on an Android phone:"
+                    },
+                    " ",
+                    "SKEDit."
+                ],
+                [
+                    {
+                        "b": "Everything in WhatsApp Web:"
+                    },
+                    " ",
+                    "Blueticks."
+                ],
+                [
+                    {
+                        "b": "Repeating reminders with nothing left running:"
+                    },
+                    " ",
+                    "berta.co."
+                ],
+                [
+                    {
+                        "b": "Large volumes:"
+                    },
+                    " ",
+                    "the official Business Platform."
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Tools that are not part of WhatsApp or its official API, ours included, are not endorsed by WhatsApp, and WhatsApp may restrict numbers it considers abusive. For a business that depends on its number, that matters: message only people who expect to hear from you."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "For personal WhatsApp and a side-by-side comparison, see ",
+                {
+                    "href": "/en/blog/best-ways-to-schedule-whatsapp-messages",
+                    "text": "the best ways to schedule WhatsApp messages"
+                },
+                "."
+            ]
+        }
+    ]
+}

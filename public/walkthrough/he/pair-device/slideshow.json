@@ -1,0 +1,197 @@
+{
+  "title": "צימוד הוואטסאפ",
+  "slides": [
+    {
+      "id": "add",
+      "image": "3c03Jz5KHmgpFhRj.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "בלשונית הגדרות נותנים למכשיר שם ולוחצים על הוספה.",
+      "caption": "בלשונית <b>הגדרות</b> נותנים למכשיר <b>שם</b> ולוחצים על <b>הוספה</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.9005,
+            0.1141
+          ],
+          "zoom": 2.3377
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.8102,
+            0.09,
+            0.1805,
+            0.0481
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.609,
+            0.3987
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 700,
+          "text": "הטלפון שלי",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "rtl": true,
+          "box": [
+            0.4656,
+            0.3734,
+            0.2867,
+            0.0506
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5700,
+          "duration": 1400,
+          "center": [
+            0.4308,
+            0.3987
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 7300,
+          "duration": 800,
+          "from": [
+            0.5493,
+            0.2734
+          ],
+          "to": [
+            0.4593,
+            0.3734
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "image": "BGKKUYsH8W3Ebdru.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "לוחצים על צימוד ליד המכשיר החדש.",
+      "caption": "לוחצים על <b>צימוד</b> ליד המכשיר החדש.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.4126,
+            0.4893
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.5236,
+            0.3693
+          ],
+          "to": [
+            0.4336,
+            0.4693
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "image": "YdGxFK9nCgN5iYvz.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "בוואטסאפ בטלפון פותחים מכשירים מקושרים, מקישים על קישור מכשיר וסורקים את קוד ה-QR. אפליקציית המצלמה לא תעבוד.",
+      "caption": "ב<b>וואטסאפ</b> בטלפון פותחים <b>מכשירים מקושרים</b>, מקישים על <b>קישור מכשיר</b> וסורקים את <b>קוד ה-QR</b>. אפליקציית המצלמה לא תעבוד.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5001,
+            0.2716
+          ],
+          "zoom": 2.0045
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3938,
+            0.1016,
+            0.2125,
+            0.34
+          ],
+          "seed": 21
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6428
+          ],
+          "zoom": 2.0731
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "WwlCWLPYALFWzh7R.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "זהו. המכשיר מצומד ומוכן לשלוח את ההודעות שלכם.",
+      "caption": "זהו. המכשיר <b>מצומד</b> ומוכן לשלוח את ההודעות שלכם.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5161,
+            0.4096
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2797,
+            0.3856,
+            0.4727,
+            0.048
+          ],
+          "seed": 28
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+    "title": "Send and schedule WhatsApp messages from ChatGPT",
+    "description": "Connect ChatGPT to your own WhatsApp number with berta.co, then send messages now or schedule one-time and repeating ones. Step by step, with screenshots.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "You can ask ChatGPT to send a WhatsApp message, or to schedule one for later: a birthday greeting every year, a reminder every Sunday, a single message tomorrow morning. This guide shows how to connect ChatGPT to ",
+                {
+                    "href": "/en",
+                    "text": "berta.co"
+                },
+                ", which sends the messages from your own WhatsApp number, and what to ask it afterwards."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "What you need"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "A berta.co account: ",
+                    {
+                        "href": "/en/dash",
+                        "text": "open the dashboard"
+                    },
+                    ", sign in with Google and accept the terms. When all spots are taken, new accounts join a waitlist and get an email once active."
+                ],
+                "Your WhatsApp number paired in the dashboard, on a computer: add a device and scan its QR code with your phone, as you would for WhatsApp Web. Pairing cannot be done from ChatGPT.",
+                "ChatGPT with the option to add a custom MCP server, as in the screenshots below."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Connect ChatGPT to WhatsApp"
+        },
+        {
+            "type": "paragraph",
+            "text": "You do this once. Menu names may change as ChatGPT changes."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "https://www.youtube.com/watch?v=I6rDoCw-Q6s",
+                    "text": "Watch these steps as a video on YouTube"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "1. Open Plugins and click Add"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "In ChatGPT, click ",
+                {
+                    "b": "Plugins"
+                },
+                " in the sidebar, then ",
+                {
+                    "b": "Add"
+                },
+                " at the top right of the page."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "plugins"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "2. Choose a custom MCP server"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "In the menu, choose ",
+                {
+                    "b": "Add custom MCP server"
+                },
+                ". MCP (Model Context Protocol) is the standard that lets an assistant use an outside service."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "add-menu"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "3. Fill in the berta details"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Under ",
+                {
+                    "b": "Name"
+                },
+                " write ",
+                {
+                    "code": "berta"
+                },
+                ", and under ",
+                {
+                    "b": "Connection"
+                },
+                " paste ",
+                {
+                    "code": [
+                        {
+                            "var": "mcp_url"
+                        }
+                    ]
+                },
+                ". Leave Authentication on ",
+                {
+                    "b": "OAuth"
+                },
+                ", tick ",
+                {
+                    "b": "I understand and want to continue"
+                },
+                " and click ",
+                {
+                    "b": "Create as a plugin"
+                },
+                ". There is no API key to copy."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "dialog"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "4. Continue to berta"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "ChatGPT creates the plugin and asks you to sign in. Click ",
+                {
+                    "b": "Continue to berta"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "continue"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "5. Allow access"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Sign in with Google if asked. berta.co then asks whether ChatGPT may manage your contacts, templates and schedules and send messages. Check that access is sent to ",
+                {
+                    "b": "chatgpt.com"
+                },
+                " and click ",
+                {
+                    "b": "Allow"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "allow"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "6. Check that it is installed"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "berta now appears under ",
+                {
+                    "b": "Installed"
+                },
+                " on the Plugins page."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "installed"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "7. Mention @berta in a chat"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Start a new chat, type ",
+                {
+                    "code": "@berta"
+                },
+                " to pick the plugin, write your message and send it."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "send"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "8. You're connected"
+        },
+        {
+            "type": "paragraph",
+            "text": "ChatGPT answers through berta. From here on, you ask for what you want in plain words."
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "reply"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Send a WhatsApp message from ChatGPT now"
+        },
+        {
+            "type": "paragraph",
+            "text": "A one-time message goes to one of your berta contacts. If the person is not a contact yet, ask ChatGPT to add them first, with their phone number in international format."
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " add a contact: Dana Levi, +972501234567"
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " send Dana this message now: \"Running ten minutes late, see you soon\""
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "The text is sent exactly as written: no template and no placeholders. It can be up to ",
+                {
+                    "var": "message_max"
+                },
+                " characters. Ask ChatGPT to show you the message and the recipient before it sends, because a sent message cannot be taken back from berta."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Schedule one-time and repeating WhatsApp messages"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "A schedule combines a paired device, a contact, a message template and a time. ChatGPT can create the template for you. In a template, ",
+                {
+                    "code": "{{first_name}}"
+                },
+                " and ",
+                {
+                    "code": "{{full_name}}"
+                },
+                " are replaced with the contact's name when the message is sent."
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " schedule a message to Dana for tomorrow at 9:00: \"Good luck today, {{first_name}}!\""
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " every year on March 3 at 8:30, wish Dana a happy birthday"
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " every Sunday at 18:00, remind Dana to send the weekly report"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Messages can repeat hourly, daily, weekly, monthly or yearly, with an end date or a number of times. Times are in your own time zone: ask ",
+                {
+                    "code": "@berta what time zone are my schedules in?"
+                },
+                " and change it if it is wrong. Many contacts can be scheduled in one request, for example a birthday message for each person on a list."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Manage contacts, templates and schedules"
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " list my scheduled messages and when each will be sent next"
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " pause the weekly reminder to Dana"
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " did all my messages this month go out?"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "ChatGPT can list, add, edit and delete contacts, templates and schedules, pause and resume a schedule, and show your send history. Deleting cannot be undone, so check what it is about to delete. Everything also appears in the ",
+                {
+                    "href": "/en/dash",
+                    "text": "dashboard"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Costs and limits"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "Each sent message costs one credit, and failed messages are free. A new account gets ",
+                    {
+                        "var": "free_credits"
+                    },
+                    " free credits. More are on the ",
+                    {
+                        "href": "/en/pricing",
+                        "text": "pricing page"
+                    },
+                    "; credits are bought on the website, not in ChatGPT."
+                ],
+                [
+                    "An account starts with room for ",
+                    {
+                        "var": "base_contacts"
+                    },
+                    " contacts, ",
+                    {
+                        "var": "base_templates"
+                    },
+                    " templates, ",
+                    {
+                        "var": "base_schedules"
+                    },
+                    " active schedules and ",
+                    {
+                        "var": "base_devices"
+                    },
+                    " devices, and can send ",
+                    {
+                        "var": "base_daily_messages"
+                    },
+                    " messages in any 24 hours (a message over that is not sent). Each limit can be raised with a one-time purchase."
+                ],
+                "Until your first purchase, \"berta.co\" is added on its own line at the end of every message."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Troubleshooting"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "ChatGPT does not use berta:"
+                    },
+                    " start the request with ",
+                    {
+                        "code": "@berta"
+                    },
+                    " and check that it is listed under Installed."
+                ],
+                [
+                    {
+                        "b": "The device is not paired:"
+                    },
+                    " scan the QR code again in the dashboard. WhatsApp can log a linked device out, and berta emails you when it does."
+                ],
+                [
+                    {
+                        "b": "A schedule is paused:"
+                    },
+                    " you ran out of credits, you or an assistant paused it, or the recipient used the removal link (such a schedule cannot be resumed). Ask ChatGPT to check your credit balance. Schedules do not resume by themselves after you add credits, so resume the ones you want."
+                ],
+                [
+                    {
+                        "b": "A message did not arrive on time:"
+                    },
+                    " if your number cannot connect, sending is tried again. A message more than ",
+                    {
+                        "var": "stale_hours"
+                    },
+                    " hour late is marked as missed and not sent."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Common questions"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Can ChatGPT send WhatsApp messages on its own?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Not by itself. It needs a connection to a service that sends them, which is what the berta plugin provides."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Which number are the messages sent from?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Yours: the WhatsApp number you paired."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Is this an official WhatsApp product?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "No. berta.co is not an official WhatsApp product, does not use an official WhatsApp API and is not affiliated with WhatsApp or Meta. Send only to people who expect to hear from you: WhatsApp may restrict numbers it considers abusive. See the ",
+                {
+                    "href": "/en/terms",
+                    "text": "terms"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "How do I disconnect ChatGPT?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "In the dashboard, open Setup and disconnect the app. Other assistants such as Claude and Gemini connect the same way; see the ",
+                {
+                    "href": "/en/guide#mcp",
+                    "text": "setup guide"
+                },
+                "."
+            ]
+        }
+    ]
+}

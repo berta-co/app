@@ -1,0 +1,15 @@
+# berta.co
+
+> berta.co (Berta) schedules WhatsApp messages from your own number: birthdays, events and reminders, once or repeating, sent automatically. You pair your WhatsApp by QR code, add contacts and message templates, and set a schedule. It also works from ChatGPT, Claude and Gemini through MCP. Pricing is per message with no subscription, and every new account starts with free credits.
+
+## Pages
+
+- [Home](https://berta.co/en): what berta.co does
+- [Guide](https://berta.co/en/guide): pair WhatsApp, add contacts and templates, schedule messages, connect an AI assistant
+- [Pricing](https://berta.co/en/pricing): credit packs and limit add-ons, all one-time payments
+- [About](https://berta.co/en/about): what berta.co is and how it works
+- [Blog](https://berta.co/en/blog): guides on scheduling WhatsApp messages
+- [Privacy policy](https://berta.co/en/privacy)
+- [Terms of service](https://berta.co/en/terms)
+
+The site is also available in Hebrew (`/he`) and Spanish (`/es`).

@@ -1,0 +1,213 @@
+{
+    "title": "Cómo programar mensajes en WhatsApp Business",
+    "description": "Los mensajes programados de WhatsApp aún no están en WhatsApp Business. Qué ofrece la app y otras formas de programar o repetir mensajes.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "La nueva función de WhatsApp para enviar más tarde ",
+                {
+                    "b": "por ahora no está disponible en WhatsApp Business"
+                },
+                ". Así lo dice la ",
+                {
+                    "href": "https://faq.whatsapp.com/26520821867570209/",
+                    "text": "página de ayuda de WhatsApp sobre mensajes programados"
+                },
+                " (en inglés), a noviembre de 2026. Si manejas tu negocio desde esa app, esto es lo que puedes hacer."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Qué ofrece la app WhatsApp Business"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "La ",
+                {
+                    "href": "https://whatsappbusiness.com/products/business-app-features/",
+                    "text": "lista de funciones de la app Business"
+                },
+                " (en inglés) incluye difusiones para empresas (Business Broadcasts) que se pueden programar. Según esa página, están disponibles para usuarios que cumplan los requisitos en algunos países, así que revisa si tu cuenta las tiene."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "La app también tiene mensajes de bienvenida y de ausencia. Son respuestas automáticas para quien te escribe, no mensajes a los que les pones fecha."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Otras formas de programar un mensaje"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "SKEDit: desde un teléfono Android"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "SKEDit es una app para Android que ",
+                {
+                    "href": "https://skedit.io/",
+                    "text": "según sus creadores funciona con WhatsApp Business"
+                },
+                ". Envía desde tu teléfono, que debe estar encendido y conectado a esa hora. El plan gratuito admite 5 mensajes en espera; para los mensajes repetidos hace falta un plan de pago, desde US$4.99 al mes (precio en Estados Unidos)."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Blueticks: dentro de WhatsApp Web"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Blueticks es una extensión de Chrome que ",
+                {
+                    "href": "https://blueticks.co/pricing",
+                    "text": "según sus creadores es compatible con WhatsApp Business"
+                },
+                ", con mensajes únicos y repetidos. Funciona en tu navegador; para enviar con la computadora cerrada se necesita el plan Pro."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "La plataforma oficial de WhatsApp Business"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Las empresas que escriben a muchos clientes pueden usar la API oficial de WhatsApp por medio de un proveedor como ",
+                {
+                    "href": "https://www.wati.io/pricing/",
+                    "text": "Wati"
+                },
+                " (desde US$59 al mes con pago anual, más cargos por mensaje). Requiere más configuración que una app, y es la vía admitida para enviar a gran escala."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "berta.co: mensajes repetidos con la computadora apagada"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/es",
+                    "text": "berta.co"
+                },
+                " es nuestro servicio. Se vincula a tu número como dispositivo vinculado, igual que WhatsApp Web, y envía desde nuestros servidores. Puedes enviar una vez en cualquier fecha futura o repetir desde cada hora hasta cada año, por ejemplo un recordatorio semanal de clase o uno mensual de pago. Una sola plantilla pone el nombre de cada contacto, y también puedes programar mensajes a grupos de WhatsApp."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Un crédito envía un mensaje. Una cuenta nueva recibe ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos gratis y no hay suscripción. Una cuenta puede enviar ",
+                {
+                    "var": "base_daily_messages"
+                },
+                " mensajes cada 24 horas, salvo que compres más capacidad. Hasta tu primera compra, los mensajes terminan con \"berta.co\". Consulta los ",
+                {
+                    "href": "/es/pricing",
+                    "text": "precios"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Conviene saber:"
+                },
+                " berta.co no es un producto oficial de WhatsApp ni usa la API oficial de WhatsApp. Se configura en una computadora. No podemos prometer que todos los números de WhatsApp Business se puedan vincular, así que vincula el tuyo y envía algunos mensajes con los créditos gratis antes de depender del servicio."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/es/dash",
+            "text": [
+                "Pruébalo con ",
+                {
+                    "var": "free_credits"
+                },
+                " mensajes gratis"
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "¿Cuál elegir?"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Difusiones, si tu cuenta permite programarlas:"
+                    },
+                    " ",
+                    "la propia app WhatsApp Business."
+                ],
+                [
+                    {
+                        "b": "Todo en un teléfono Android:"
+                    },
+                    " ",
+                    "SKEDit."
+                ],
+                [
+                    {
+                        "b": "Todo en WhatsApp Web:"
+                    },
+                    " ",
+                    "Blueticks."
+                ],
+                [
+                    {
+                        "b": "Recordatorios repetidos sin dejar nada encendido:"
+                    },
+                    " ",
+                    "berta.co."
+                ],
+                [
+                    {
+                        "b": "Grandes volúmenes:"
+                    },
+                    " ",
+                    "la plataforma oficial para empresas."
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Las herramientas que no son parte de WhatsApp ni de su API oficial, incluida la nuestra, no cuentan con el aval de WhatsApp, y WhatsApp puede restringir los números que considere abusivos. Para un negocio que depende de su número, eso importa: escribe solo a quienes esperan saber de ti."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Para WhatsApp personal y una comparación completa, lee ",
+                {
+                    "href": "/es/blog/best-ways-to-schedule-whatsapp-messages",
+                    "text": "las mejores formas de programar mensajes de WhatsApp"
+                },
+                "."
+            ]
+        }
+    ]
+}

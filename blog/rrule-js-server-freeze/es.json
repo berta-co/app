@@ -1,0 +1,48 @@
+{
+    "title": "rrule.js: una regla podía congelar nuestro servidor",
+    "description": "Cómo berta.co usa RRULE para repetir mensajes de WhatsApp, por qué una regla imposible podía congelar el servidor con rrule.js y cómo lo arreglamos.",
+    "blocks": [
+        { "type": "paragraph", "text": ["En rrule.js 2.8.1, una regla de repetición que nunca puede cumplirse, como \"todos los días de febrero, el día 30\", no falla rápido. La biblioteca busca día tras día hasta el año 9999 y, mientras tanto, nada más se ejecuta en ese hilo de JavaScript. ", { "href": "/es", "text": "berta.co" }, ", nuestro servicio para programar mensajes de WhatsApp, pasaba las reglas de los usuarios directamente a esa búsqueda. Durante unos días de noviembre de 2026, un usuario con sesión iniciada podía trabar nuestro servidor web con una sola solicitud. Lo corregimos el 26 de noviembre de 2026. Esto fue lo que pasó."] },
+        { "type": "heading", "level": 2, "text": "Qué es una RRULE" },
+        { "type": "paragraph", "text": ["Una RRULE es la línea que usan los calendarios para indicar cómo se repite algo. Viene del estándar iCalendar, ", { "href": "https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10", "text": "RFC 5545" }, ". Algunos ejemplos:"] },
+        { "type": "list", "items": [
+            [{"b": "Una sola vez"}, " ", {"code": "FREQ=DAILY;COUNT=1"}],
+            [{"b": "Todos los domingos"}, " ", {"code": "FREQ=WEEKLY;BYDAY=SU"}],
+            [{"b": "Cada dos semanas"}, " ", {"code": "FREQ=WEEKLY;INTERVAL=2"}],
+            [{"b": "El primer lunes de cada mes"}, " ", {"code": "FREQ=MONTHLY;BYDAY=1MO"}],
+            [{"b": "El último día de cada mes"}, " ", {"code": "FREQ=MONTHLY;BYMONTHDAY=-1"}],
+            [{"b": "Cada año en la fecha de inicio"}, " ", {"code": "FREQ=YEARLY"}]
+        ] },
+        { "type": "heading", "level": 2, "text": "Cómo usa berta.co las reglas de repetición" },
+        { "type": "paragraph", "text": ["Cada programación en berta es una hora de inicio y una RRULE. El formulario del panel escribe la regla por ti. Un asistente de IA conectado por ", { "href": "/es/guide#mcp", "text": "MCP" }, " también puede escribirla, incluso con repeticiones que el formulario no ofrece, como cada ciertas horas."] },
+        { "type": "shot", "walkthrough": "schedule", "step": "when" },
+        { "type": "list", "items": [
+            [{ "b": "Hora local." }, " El inicio se guarda como hora de reloj y la regla se calcula en tu zona horaria, así que un mensaje de las 9:00 sigue saliendo a las 9:00 cuando empieza o termina el horario de verano."],
+            [{ "b": "Un paso a la vez." }, " Para cada programación activa calculamos solo la siguiente fecha y la guardamos en UTC. Un proceso en segundo plano envía el mensaje cuando llega su hora y después se calcula la siguiente."],
+            [{ "b": "Mandan las reglas del calendario." }, " Un mensaje fijado para el día 31 se salta los meses más cortos, y uno fijado para el 29 de febrero solo sale en años bisiestos. Para el final de cada mes, usa el último día."]
+        ] },
+        { "type": "heading", "level": 2, "text": "El error: una búsqueda sin fin" },
+        { "type": "paragraph", "text": ["Usábamos ", { "href": "https://github.com/jkbrzt/rrule", "text": "rrule.js" }, ", una biblioteca de RRULE muy usada en JavaScript. Antes de guardar una programación, el servidor comprobaba que la biblioteca pudiera interpretar la regla y luego le pedía la siguiente fecha, para rechazar programaciones que nunca enviarían nada."] },
+        { "type": "paragraph", "text": "Para encontrar esa fecha, la biblioteca recorre el calendario y compara cada día con la regla. Se detiene cuando encuentra suficientes coincidencias o pasado el año 9999. Si ningún día puede coincidir, son unos 2.9 millones de días en una regla diaria. En nuestra computadora de desarrollo, responder \"no hay siguiente fecha\" para el 30 de febrero tomó unos 8 segundos." },
+        { "type": "paragraph", "text": ["Una fecha final en la regla (", { "code": "UNTIL" }, ") no ayuda: la versión 2.8.1 solo la compara con los días que coinciden. Lo mismo pasa con la fecha final que se le da a ", { "code": "between()" }, " y con la función que puedes pasar para detener una búsqueda, que solo se llama cuando hay coincidencias."] },
+        { "type": "paragraph", "text": ["JavaScript ejecuta esto en un solo hilo, y nuestro servidor web es un solo proceso. Mientras buscaba, todos los demás visitantes esperaban. Una serie de solicitudes así, una tras otra, podía haber dejado el sitio sin responder. Otras combinaciones de partes de una regla no terminan nunca; hay personas que han reportado bucles infinitos en el ", { "href": "https://github.com/jkbrzt/rrule/issues", "text": "registro de problemas" }, " de la biblioteca."] },
+        { "type": "paragraph", "text": "El intérprete de reglas también era generoso. Aceptaba un intervalo negativo, el mes 13 y el día 32, y leía una fecha final en el mes 13 como una fecha del año siguiente. Nuestro proceso en segundo plano usaba la misma búsqueda para planificar mensajes, sin nada que impidiera que una programación defectuosa frenara a las demás." },
+        { "type": "heading", "level": 2, "text": "La solución: la biblioteca interpreta, nuestro código busca" },
+        { "type": "paragraph", "text": "No podíamos ponerle un límite desde afuera a la búsqueda de la biblioteca, así que dejamos de usarla. Ahora rrule.js solo lee el texto de la regla. Todo lo demás es un pequeño módulo propio:" },
+        { "type": "list", "items": [
+            [{ "b": "Una lista de lo permitido." }, " Solo se aceptan ", { "code": "FREQ" }, ", ", { "code": "INTERVAL" }, ", ", { "code": "COUNT" }, ", ", { "code": "UNTIL" }, ", ", { "code": "BYDAY" }, ", ", { "code": "BYMONTHDAY" }, ", ", { "code": "BYMONTH" }, " y ", { "code": "WKST" }, ", cada valor dentro de un rango revisado. La repetición más frecuente es cada hora. Todo lo demás se rechaza con un motivo."],
+            [{ "b": "Una búsqueda con límite." }, " Revisa como máximo 20,000 días, unos 55 años de una regla diaria, y entonces se rinde. Reglas como la de arriba ahora terminan en milisegundos. El costo: una fecha más lejana que eso se considera una fecha que nunca llega."],
+            [{ "b": "Cuatro respuestas, sin excepciones." }, " Se encontró una fecha, la regla terminó, la búsqueda se rindió o la regla no es válida. Una programación guardada con una regla que no puede funcionar se detiene, recibimos una alerta y las demás se planifican como siempre."],
+            [{ "b": "Pruebas contra la biblioteca." }, " Para las reglas admitidas que sí se cumplen, una prueba compara nuestras fechas con las de rrule.js en más de 2,000 casos. Otra prueba falla si cualquier otro archivo empieza a usar la biblioteca."]
+        ] },
+        { "type": "heading", "level": 2, "text": "Si usas rrule.js" },
+        { "type": "list", "ordered": true, "items": [
+            ["Trata una regla escrita por un usuario como una entrada no confiable. Que ", { "code": "parseString" }, " funcione no significa que la regla tenga sentido ni que sea seguro calcularla."],
+            "Acepta solo las partes que tu producto necesita y revisa cada valor tal como fue escrito.",
+            "Limita el tiempo de búsqueda. Ejecútala donde puedas interrumpirla, como en un worker thread con límite de tiempo, o escribe una búsqueda con un tope, como hicimos nosotros.",
+            "Asegúrate de que un registro defectuoso no pueda detener una tarea que procesa los de todos.",
+            ["Revisa el estado del proyecto. A noviembre de 2026, la última versión es la 2.8.1, de noviembre de 2023, y el ", { "href": "https://github.com/jkbrzt/rrule#readme", "text": "README" }, " dice que la biblioteca está en modo de mantenimiento y recomienda otra para proyectos nuevos, rrule-temporal. No la hemos probado."]
+        ] },
+        { "type": "paragraph", "text": ["¿Quieres programar mensajes sin escribir reglas? ", { "href": "/es/guide", "text": "La guía" }, " muestra cómo funciona berta, y también hay un artículo sobre ", { "href": "/es/blog/send-schedule-whatsapp-messages-chatgpt", "text": "cómo programar mensajes de WhatsApp desde ChatGPT" }, "."] }
+    ]
+}

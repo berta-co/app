@@ -1,0 +1,33 @@
+id: add-template
+title: Create a message template
+device: "972501234567"
+steps:
+  - id: fill
+    caption: In the <b>Templates</b> tab give the template a <b>label</b>, write the <b>message</b> and click <b>Add</b>. <b>Placeholders</b> such as <code>{{first_name}}</code> are filled in for each contact.
+    url: "/{lang}/dash"
+    wait: "nav a[data-tab=templates]"
+    before:
+      - { action: click, el: "nav a[data-tab=templates]" }
+    targets:
+      - "nav a[data-tab=templates]"
+      - "aside.cheat"
+      - { el: "form.tpl-form input[name=name]", type: Birthday }
+      - { el: "form.tpl-form textarea[name=body]", type: "Happy birthday {{first_name}}!" }
+      - { el: "form.tpl-form button[type=submit]", mark: arrow }
+    action: click
+    el: "form.tpl-form button[type=submit]"
+
+  - id: image
+    caption: To send a picture with the message, click <b>Add image</b> and choose a file (JPEG, PNG or WebP, up to 1 MB and 1024 px per side).
+    wait: "article.tpl"
+    targets: [{ el: "article.tpl .tpl-head button", mark: arrow }]
+    action: upload
+    el: "article.tpl input[type=file]"
+    value: walkthrough/assets/birthday.png
+
+  - id: done
+    caption: The picture is sent with the text as its caption. You can <b>replace</b> or delete it.
+    wait: "article.tpl img.wa-img"
+    before:
+      - { action: scroll, el: "article.tpl" }
+    targets: ["article.tpl"]

@@ -1,0 +1,196 @@
+{
+  "title": "Pair your WhatsApp",
+  "slides": [
+    {
+      "id": "add",
+      "image": "0CxzZjcB3upK68zG.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "In the Setup tab give the device a name and click Add.",
+      "caption": "In the <b>Setup</b> tab give the device a <b>name</b> and click <b>Add</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.0997,
+            0.1141
+          ],
+          "zoom": 2.3377
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0094,
+            0.09,
+            0.1805,
+            0.0481
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.396,
+            0.3987
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 560,
+          "text": "My phone",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "box": [
+            0.2477,
+            0.3734,
+            0.2965,
+            0.0506
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5560,
+          "duration": 1400,
+          "center": [
+            0.574,
+            0.3987
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 7160,
+          "duration": 800,
+          "from": [
+            0.4604,
+            0.2734
+          ],
+          "to": [
+            0.5504,
+            0.3734
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "image": "IVOWFvjQ6TFt0BW8.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "Click Pair on the new device.",
+      "caption": "Click <b>Pair</b> on the new device.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5879,
+            0.4893
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.4795,
+            0.3693
+          ],
+          "to": [
+            0.5695,
+            0.4693
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "image": "TpXSbsblektvipfh.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "In WhatsApp on your phone open Linked devices, tap Link a device and scan the QR code. The Camera app won't work.",
+      "caption": "In <b>WhatsApp</b> on your phone open <b>Linked devices</b>, tap <b>Link a device</b> and scan the <b>QR code</b>. The Camera app won't work.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5001,
+            0.2716
+          ],
+          "zoom": 2.0045
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3938,
+            0.1016,
+            0.2125,
+            0.34
+          ],
+          "seed": 21
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6428
+          ],
+          "zoom": 2.0731
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "XXNvwDU4IfEYmfXm.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "That's it. The device is paired and ready to send your messages.",
+      "caption": "That's it. The device is <b>paired</b> and ready to send your messages.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.4853,
+            0.4096
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2477,
+            0.3856,
+            0.4751,
+            0.048
+          ],
+          "seed": 28
+        }
+      ]
+    }
+  ]
+}

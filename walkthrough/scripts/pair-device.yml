@@ -1,0 +1,33 @@
+id: pair-device
+title: Pair your WhatsApp
+steps:
+  - id: add
+    caption: In the <b>Setup</b> tab give the device a <b>name</b> and click <b>Add</b>.
+    url: "/{lang}/dash"
+    wait: "nav a[data-tab=setup]"
+    before:
+      - { action: click, el: "nav a[data-tab=setup]" }
+    targets:
+      - "nav a[data-tab=setup]"
+      - { el: "form.add input[name=name]", type: My phone }
+      - { el: "form.add button[type=submit]", mark: arrow }
+    action: click
+    el: "form.add button[type=submit]"
+
+  - id: pair
+    caption: Click <b>Pair</b> on the new device.
+    wait: "li.device"
+    targets: [{ el: "li.device .actions button", mark: arrow }]
+    action: click
+    el: "li.device .actions button"
+
+  - id: scan
+    caption: In <b>WhatsApp</b> on your phone open <b>Linked devices</b>, tap <b>Link a device</b> and scan the <b>QR code</b>. The Camera app won't work.
+    wait: "#pair-qr svg"
+    targets: ["#pair-qr", { el: ".pair-steps", mark: none }]
+
+  - id: done
+    caption: That's it. The device is <b>paired</b> and ready to send your messages.
+    paired: "972501234567"
+    wait: "body:not(:has(dialog#pair[open])) li.device:has-text('+972501234567')"
+    targets: ["li.device"]

@@ -1,0 +1,578 @@
+{
+    "title": "How to schedule WhatsApp messages: 6 ways (2026)",
+    "description": "Schedule WhatsApp messages with the new built-in feature or a scheduler app. Compare 6 options: repeating messages, limits and prices.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "You can now schedule a WhatsApp message in WhatsApp itself: ",
+                {
+                    "b": "press and hold the send button"
+                },
+                " and pick a date and time up to 14 days ahead. If you need a message to ",
+                {
+                    "b": "repeat"
+                },
+                ", such as a birthday wish every year or a weekly reminder, or to go out further ahead, you need another tool. Here are six options and what each is good for."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "We make one of them, ",
+                {
+                    "href": "/en",
+                    "text": "berta.co"
+                },
+                ". Details about the others come from their makers' own pages, linked below, as of November 2026. Prices and features change, so check them before you choose."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Quick comparison"
+        },
+        {
+            "type": "table",
+            "head": [
+                "Option",
+                "Best for",
+                "Repeating messages",
+                "What must stay on",
+                "Price"
+            ],
+            "rows": [
+                [
+                    "WhatsApp scheduled messages",
+                    "A single message in the next 14 days",
+                    "Not mentioned by WhatsApp",
+                    "Nothing, not even your phone",
+                    "No price announced"
+                ],
+                [
+                    "berta.co",
+                    "Birthdays and recurring reminders",
+                    "Hourly to yearly",
+                    "No computer needed",
+                    [
+                        {
+                            "var": "free_credits"
+                        },
+                        " messages free, then from $19 for 100"
+                    ]
+                ],
+                [
+                    "SKEDit",
+                    "Android users",
+                    "Yes, on paid plans",
+                    "Your Android phone, online",
+                    "Free tier, Pro $4.99 a month"
+                ],
+                [
+                    "Blueticks",
+                    "People who work in WhatsApp Web",
+                    "Yes",
+                    "Chrome (except on Pro)",
+                    "Free tier, from $9 a month"
+                ],
+                [
+                    "Apple Shortcuts",
+                    "iPhone tinkerers",
+                    "Time-based automations",
+                    "Your iPhone",
+                    "Built into iPhone"
+                ],
+                [
+                    "Wati",
+                    "Companies on the official API",
+                    "Check with Wati",
+                    "Cloud service",
+                    "From $59 a month, billed yearly"
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "1. WhatsApp's built-in scheduled messages"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "WhatsApp ",
+                {
+                    "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages",
+                    "text": "announced scheduled messages"
+                },
+                " on November 25, 2026. It is the simplest way to send a message later:"
+            ]
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                "Open a one-to-one or group chat and write your message.",
+                "Press and hold the send button.",
+                "Pick the date and time you want it to arrive."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "What you get, according to WhatsApp:"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "Messages can be scheduled from ",
+                    {
+                        "b": "10 minutes to 14 days"
+                    },
+                    " ahead."
+                ],
+                "It works with text, photos and videos, in one-to-one and group chats.",
+                "The message is sent even if your phone is off or out of battery, and stays end-to-end encrypted.",
+                "You can see the messages waiting to be sent and delete them."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "The feature is rolling out over the coming weeks, so you may not have it yet. The announcement does not mention repeating messages, and 14 days is too short for next month's birthday or a yearly greeting."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Choose it if"
+                },
+                " you want to send one message soon, without another service."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "2. berta.co: recurring WhatsApp messages from your own number"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/en",
+                    "text": "berta.co"
+                },
+                " is a web app for the messages you do not want to remember: birthdays 🎂, events 🎉 and reminders ⏰. Messages are sent from your own WhatsApp number."
+            ]
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Any date ahead, once or repeating:"
+                    },
+                    " hourly, daily, weekly, monthly or yearly, for a number of times, or until you stop it."
+                ],
+                [
+                    {
+                        "b": "Personal templates:"
+                    },
+                    " write a message once with ",
+                    {
+                        "code": "{{first_name}}"
+                    },
+                    " and each contact gets their own name. A template can carry an image."
+                ],
+                [
+                    {
+                        "b": "WhatsApp groups:"
+                    },
+                    " import the groups your number is in and schedule messages to them, as to a contact. Groups where only admins can send, and you are not one, cannot be added."
+                ],
+                [
+                    {
+                        "b": "Nothing to keep open:"
+                    },
+                    " our servers send the messages, so your computer can be off. If WhatsApp logs the linked device out, we email you."
+                ],
+                [
+                    {
+                        "b": "Contacts import:"
+                    },
+                    " bring names and phone numbers from Google Contacts."
+                ],
+                [
+                    {
+                        "b": "A clear record:"
+                    },
+                    " see what is planned, what was sent and what failed. If your number cannot connect, sending is tried again, and a message more than ",
+                    {
+                        "var": "stale_hours"
+                    },
+                    " hour late is not sent."
+                ],
+                [
+                    {
+                        "b": "AI assistants:"
+                    },
+                    " schedule messages by asking ",
+                    {
+                        "href": "/en/blog/send-schedule-whatsapp-messages-chatgpt",
+                        "text": "ChatGPT"
+                    },
+                    ", Claude or another assistant that supports MCP."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "How to schedule a repeating WhatsApp message with berta"
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                [
+                    {
+                        "href": "/en/dash",
+                        "text": "Sign in with Google"
+                    },
+                    " on a computer."
+                ],
+                "Add a device and scan its QR code with your phone, as for WhatsApp Web.",
+                "Add a contact and write a message template.",
+                "In the Scheduling tab, choose the template and the contact, how often to send and when."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "The ",
+                {
+                    "href": "/en/guide",
+                    "text": "guide"
+                },
+                " shows every step. This is where you set a birthday message to repeat every year, and the list of schedules it joins:"
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "done"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Price:"
+                },
+                " one credit sends one message. A new account gets ",
+                {
+                    "var": "free_credits"
+                },
+                " free credits, then packs start at $19 for 100 messages. There is no subscription, credits do not expire and failed messages are free. Until your first purchase, messages end with \"berta.co\". An account starts with ",
+                {
+                    "var": "base_contacts"
+                },
+                " contacts and ",
+                {
+                    "var": "base_schedules"
+                },
+                " active schedules, can send ",
+                {
+                    "var": "base_daily_messages"
+                },
+                " messages in any 24 hours, and each limit can be raised with a one-time $",
+                {
+                    "var": "addon_price"
+                },
+                " add-on. See ",
+                {
+                    "href": "/en/pricing",
+                    "text": "pricing"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Good to know:"
+                },
+                " You set it up on a computer (on a phone the dashboard is read-only). It is not an official WhatsApp product, and new accounts may join a short waitlist when all spots are taken."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Choose it if"
+                },
+                " you want messages that repeat or are weeks and months away, without leaving a device running."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/en/dash",
+            "text": [
+                "Start free with ",
+                {
+                    "var": "free_credits"
+                },
+                " messages"
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "3. SKEDit: scheduling on an Android phone"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "SKEDit is an Android app that ",
+                {
+                    "href": "https://skedit.io/facts/",
+                    "text": "opens WhatsApp on your phone and sends the message"
+                },
+                " using Android's accessibility service. The phone must be on and online at the scheduled time, and there is no iPhone app. It also schedules other things, such as SMS and email."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Price:"
+                },
+                " the free plan holds up to 5 waiting messages with one recipient each, and repeat schedules are a paid feature. ",
+                {
+                    "href": "https://skedit.io/plans/",
+                    "text": "Pro is $4.99 a month or $26.99 a year, and Max $8.99 a month"
+                },
+                " (US prices)."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Choose it if"
+                },
+                " you use Android and your phone is always charged and connected."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "4. Blueticks: a Chrome extension for WhatsApp Web"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Blueticks adds scheduling to WhatsApp Web, with ",
+                {
+                    "href": "https://blueticks.co/guides/scheduler",
+                    "text": "one-time and recurring messages"
+                },
+                ". On most plans messages go out only while WhatsApp Web is open in Chrome on your computer. Sending with the computer off needs the Pro plan."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Price:"
+                },
+                " the free plan holds ",
+                {
+                    "href": "https://blueticks.co/guides/academy/free-or-pro",
+                    "text": "up to 3 waiting messages"
+                },
+                ". ",
+                {
+                    "href": "https://blueticks.co/",
+                    "text": "Basic is $9 per user a month and Pro $50"
+                },
+                ", with lower rates when billed yearly."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Choose it if"
+                },
+                " your computer is on during working hours and you want scheduling inside WhatsApp Web."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "5. Apple Shortcuts: do it yourself on iPhone"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "The Shortcuts app on iPhone can ",
+                {
+                    "href": "https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios",
+                    "text": "run an automation at a set time of day"
+                },
+                ", and some automations run without asking you first. You build the shortcut yourself, with a WhatsApp action to send the message. Whether it sends without a tap depends on the action and your settings, so test it before you rely on it."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Choose it if"
+                },
+                " you like building automations and can check that they ran."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "6. Wati: for businesses on the WhatsApp Business Platform"
+        },
+        {
+            "type": "paragraph",
+            "text": "Wati is a business messaging service built on the official WhatsApp API, with team inboxes, broadcasts and automation. It is made for companies messaging customers, not for personal greetings."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Price:"
+                },
+                " ",
+                {
+                    "href": "https://www.wati.io/pricing/",
+                    "text": "from $59 a month billed yearly"
+                },
+                ", with a 7-day trial. WhatsApp's per-message charges are extra."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Choose it if"
+                },
+                " you run customer messaging for a business and need the official API."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Which WhatsApp scheduler should you use?"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "One message in the next two weeks:"
+                    },
+                    " WhatsApp's own scheduled messages."
+                ],
+                [
+                    {
+                        "b": "Birthdays, anniversaries and weekly or monthly reminders:"
+                    },
+                    " ",
+                    {
+                        "href": "/en",
+                        "text": "berta.co"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Everything from an Android phone:"
+                    },
+                    " SKEDit."
+                ],
+                [
+                    {
+                        "b": "Everything inside WhatsApp Web:"
+                    },
+                    " Blueticks."
+                ],
+                [
+                    {
+                        "b": "Customer campaigns for a company:"
+                    },
+                    " an official API provider such as Wati."
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Services that are not part of WhatsApp or its official API, berta included, are not endorsed by WhatsApp, and WhatsApp may restrict numbers it considers abusive. Send only to people who expect to hear from you."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Common questions"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Can you schedule a message on WhatsApp?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Yes. WhatsApp is rolling out scheduled messages: press and hold the send button and pick a date and time between 10 minutes and 14 days ahead."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Why can't I see the schedule option in WhatsApp?"
+        },
+        {
+            "type": "paragraph",
+            "text": "The feature was announced as rolling out globally over several weeks. Update WhatsApp and check again later."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "How do I schedule a WhatsApp message more than 14 days ahead?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Use a scheduling service. With ",
+                {
+                    "href": "/en",
+                    "text": "berta.co"
+                },
+                " you pick any future date, and a yearly birthday message keeps going every year."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Can WhatsApp send a message automatically every week or every year?"
+        },
+        {
+            "type": "paragraph",
+            "text": "WhatsApp's announcement does not mention repeating messages. berta.co, SKEDit and Blueticks offer recurring schedules."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Does my phone need to be on for a scheduled message to send?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Not for WhatsApp's own scheduled messages, and berta sends from its servers. Apps that send from your phone, such as SKEDit, need it on and online."
+        }
+    ]
+}

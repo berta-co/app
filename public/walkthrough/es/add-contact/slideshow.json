@@ -1,0 +1,174 @@
+{
+  "title": "Agregar un contacto",
+  "slides": [
+    {
+      "id": "fill",
+      "image": "2V9hj7LCtszSZ2yx.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "En la pestaña Contactos, completa Nombre, Apellido (opcional) y el Teléfono con el código de país, y presiona Agregar.",
+      "caption": "En la pestaña <b>Contactos</b>, completa <b>Nombre</b>, <b>Apellido</b> (opcional) y el <b>Teléfono</b> con el código de país, y presiona <b>Agregar</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.0997,
+            0.1647
+          ],
+          "zoom": 2.3377
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0094,
+            0.1406,
+            0.1805,
+            0.0481
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.3244,
+            0.4193
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 400,
+          "text": "Ana",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "box": [
+            0.2477,
+            0.392,
+            0.1533,
+            0.0545
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5400,
+          "duration": 1400,
+          "center": [
+            0.4839,
+            0.4193
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 7000,
+          "duration": 400,
+          "text": "López",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "box": [
+            0.4072,
+            0.392,
+            0.1533,
+            0.0545
+          ]
+        },
+        {
+          "type": "view",
+          "at": 7750,
+          "duration": 1400,
+          "center": [
+            0.6435,
+            0.4193
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 9350,
+          "duration": 910,
+          "text": "+525512345678",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "box": [
+            0.5668,
+            0.392,
+            0.1533,
+            0.0545
+          ]
+        },
+        {
+          "type": "view",
+          "at": 10610,
+          "duration": 1400,
+          "center": [
+            0.8633,
+            0.4193
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 12210,
+          "duration": 800,
+          "from": [
+            0.7388,
+            0.292
+          ],
+          "to": [
+            0.8288,
+            0.392
+          ],
+          "seed": 11
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "pwwROScLxlJQCDVH.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "El contacto queda guardado y aparece en la lista de abajo.",
+      "caption": "El contacto queda guardado y aparece en la lista de abajo.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5727,
+            0.5629
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2477,
+            0.5389,
+            0.65,
+            0.048
+          ],
+          "seed": 14
+        }
+      ]
+    }
+  ]
+}

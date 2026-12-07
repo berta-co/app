@@ -1,0 +1,23 @@
+id: add-contact
+title: Add a contact
+device: "972501234567"
+steps:
+  - id: fill
+    caption: In the <b>Contacts</b> tab fill in the <b>first name</b>, the <b>last name</b> (optional) and the <b>phone number</b> with the country code, then click <b>Add</b>.
+    url: "/{lang}/dash"
+    wait: "nav a[data-tab=contacts]"
+    before:
+      - { action: click, el: "nav a[data-tab=contacts]" }
+    targets:
+      - "nav a[data-tab=contacts]"
+      - { el: "form.add input[name=first_name]", type: Dana }
+      - { el: "form.add input[name=last_name]", type: Levi }
+      - { el: "form.add input[name=phone]", type: "+972501234567" }
+      - { el: "form.add button[type=submit]", mark: arrow }
+    action: click
+    el: "form.add button[type=submit]"
+
+  - id: done
+    caption: The contact is saved and appears in the list below.
+    wait: "ul.contacts li.contact"
+    targets: ["ul.contacts li.contact"]

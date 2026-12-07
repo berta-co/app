@@ -1,0 +1,371 @@
+{
+  "title": "חיבור berta ל-ChatGPT",
+  "slides": [
+    {
+      "id": "plugins",
+      "image": "F54DgHADR3ujE2JC.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "ב-ChatGPT לוחצים על Plugins בסרגל הצד, ואז על Add בפינה הימנית העליונה.",
+      "caption": "ב-ChatGPT לוחצים על <b>Plugins</b> בסרגל הצד, ואז על <b>Add</b> בפינה הימנית העליונה.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.041,
+            0.2337
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.013,
+            0.224,
+            0.056,
+            0.0193
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.958,
+            0.0271
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 4650,
+          "duration": 800,
+          "box": [
+            0.929,
+            0.0087,
+            0.058,
+            0.0367
+          ],
+          "seed": 8
+        }
+      ]
+    },
+    {
+      "id": "add-menu",
+      "image": "MEuTqzbODwNEIp2B.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "בוחרים Add custom MCP server.",
+      "caption": "בוחרים <b>Add custom MCP server</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.9035,
+            0.1543
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.834,
+            0.142,
+            0.139,
+            0.0247
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "dialog",
+      "image": "PsXlfhyNRES0F6RD.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "קוראים לו berta ומזינים את כתובת השרת https://berta.co/mcp בשדה Connection. משאירים את Authentication על OAuth, מסמנים I understand and want to continue ולוחצים על Create as a plugin.",
+      "caption": "קוראים לו <b>berta</b> ומזינים את כתובת השרת <code>https://berta.co/mcp</code> בשדה <b>Connection</b>. משאירים את Authentication על <b>OAuth</b>, מסמנים <b>I understand and want to continue</b> ולוחצים על <b>Create as a plugin</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.496,
+            0.2687
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2815,
+            0.2507,
+            0.429,
+            0.036
+          ],
+          "seed": 21
+        },
+        {
+          "type": "type",
+          "at": 3050,
+          "duration": 400,
+          "text": "berta",
+          "size": 0.01094,
+          "inset": 0.00859,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, system-ui, Ubuntu, sans-serif",
+          "weight": "400",
+          "box": [
+            0.2815,
+            0.2507,
+            0.429,
+            0.036
+          ]
+        },
+        {
+          "type": "view",
+          "at": 3800,
+          "duration": 1400,
+          "center": [
+            0.496,
+            0.4417
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 5400,
+          "duration": 800,
+          "box": [
+            0.2815,
+            0.4233,
+            0.429,
+            0.0367
+          ],
+          "seed": 22
+        },
+        {
+          "type": "type",
+          "at": 6550,
+          "duration": 1400,
+          "text": "https://berta.co/mcp",
+          "size": 0.01094,
+          "inset": 0.00859,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, system-ui, Ubuntu, sans-serif",
+          "weight": "400",
+          "box": [
+            0.2815,
+            0.4233,
+            0.429,
+            0.0367
+          ]
+        },
+        {
+          "type": "view",
+          "at": 8300,
+          "duration": 1400,
+          "center": [
+            0.3007,
+            0.7824
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 9900,
+          "duration": 800,
+          "box": [
+            0.2945,
+            0.774,
+            0.0125,
+            0.0167
+          ],
+          "seed": 23
+        },
+        {
+          "type": "view",
+          "at": 11050,
+          "duration": 1400,
+          "center": [
+            0.653,
+            0.8687
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 12650,
+          "duration": 800,
+          "box": [
+            0.5955,
+            0.85,
+            0.115,
+            0.0373
+          ],
+          "seed": 24
+        }
+      ]
+    },
+    {
+      "id": "continue",
+      "image": "iLZqGNrvYGxFnB7c.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "ChatGPT יוצר את התוסף ומבקש להתחבר. לוחצים על Continue to berta.",
+      "caption": "ChatGPT יוצר את התוסף ומבקש להתחבר. לוחצים על <b>Continue to berta</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5803
+          ],
+          "zoom": 1.8987
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3875,
+            0.5573,
+            0.225,
+            0.046
+          ],
+          "seed": 28
+        }
+      ]
+    },
+    {
+      "id": "allow",
+      "image": "VAFJ1sjKhe4FAE3i.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "אם מתבקשים, מתחברים עם Google. ‏berta.co שואל אם ChatGPT רשאי לנהל את אנשי הקשר, התבניות והתזמונים שלכם ולשלוח הודעות. בודקים שהגישה נשלחת אל chatgpt.com ולוחצים על Allow. אפשר להתנתק בכל זמן בלשונית הגדרות.",
+      "caption": "אם מתבקשים, מתחברים עם Google. ‏berta.co שואל אם ChatGPT רשאי לנהל את אנשי הקשר, התבניות והתזמונים שלכם ולשלוח הודעות. בודקים שהגישה נשלחת אל <b>chatgpt.com</b> ולוחצים על <b>Allow</b>. אפשר להתנתק בכל זמן בלשונית הגדרות.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.609,
+            0.6902
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.5774,
+            0.6683,
+            0.0632,
+            0.0438
+          ],
+          "seed": 35
+        }
+      ]
+    },
+    {
+      "id": "installed",
+      "image": "hHBSIZNMvh3yucYm.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "berta מופיע עכשיו תחת Installed בעמוד התוספים.",
+      "caption": "berta מופיע עכשיו תחת <b>Installed</b> בעמוד התוספים.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.3052,
+            0.254
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2915,
+            0.236,
+            0.0275,
+            0.036
+          ],
+          "seed": 42
+        }
+      ]
+    },
+    {
+      "id": "send",
+      "image": "j6qzYa1RvYmJwdF6.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "כדי להשתמש בו פותחים שיחה חדשה, מקלידים @berta כדי לבחור בתוסף, כותבים את ההודעה ושולחים.",
+      "caption": "כדי להשתמש בו פותחים שיחה חדשה, מקלידים <b dir=\"ltr\">@berta</b> כדי לבחור בתוסף, כותבים את ההודעה ושולחים.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.4105,
+            0.4987
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3715,
+            0.4893,
+            0.078,
+            0.0187
+          ],
+          "seed": 49
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "image": "0f5fI7oHVjlXfdaZ.avif",
+      "width": 2560,
+      "height": 1920,
+      "alt": "ChatGPT עונה דרך berta. אתם מחוברים.",
+      "caption": "ChatGPT עונה דרך berta. אתם מחוברים.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.4965,
+            0.3317
+          ],
+          "zoom": 2.4
+        }
+      ]
+    }
+  ]
+}
