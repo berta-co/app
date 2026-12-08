@@ -1,0 +1,205 @@
+{
+    "title": "Send WhatsApp birthday messages automatically every year",
+    "description": "Schedule a WhatsApp birthday message once and it goes out from your own number every year. Step by step, with message ideas.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "To send a birthday wish automatically every year, you need a scheduler that ",
+                {
+                    "b": "repeats"
+                },
+                ". With berta.co (ours) you add the person, write the message once and set it to repeat every year. It goes out from your own WhatsApp number, and your phone and computer don't have to be on at that moment."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Can WhatsApp do this by itself?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Not for every year. As of December 2026, WhatsApp's ",
+                {
+                    "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages",
+                    "text": "announcement of scheduled messages"
+                },
+                " describes sending one message between 10 minutes and 14 days ahead. It does not mention repeating, so a birthday next spring needs another tool."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "How to set up a yearly birthday message"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "1. Link your WhatsApp and add the person"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Log in to ",
+                {
+                    "href": "/en",
+                    "text": "berta.co"
+                },
+                " and link your number by scanning a QR code, as with WhatsApp Web. Then add the person in the ",
+                {
+                    "b": "Contacts"
+                },
+                " tab, or press ",
+                {
+                    "b": "Import from Google"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "2. Write the message once"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "In the ",
+                {
+                    "b": "Templates"
+                },
+                " tab write the wish. ",
+                {
+                    "code": "{{first_name}}"
+                },
+                " is replaced with each contact's first name, so one template serves everyone."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "add-template",
+            "step": "fill"
+        },
+        {
+            "type": "paragraph",
+            "text": "You can also attach a picture, which is sent with your text as its caption."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "3. Set it to repeat every year"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "In the ",
+                {
+                    "b": "Scheduling"
+                },
+                " tab choose the template and the contact, repeat every year, and pick the birthday and the time."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "paragraph",
+            "text": "That's it. Make one schedule per person. The form shows when the first message will go out, in your time zone."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Birthday message ideas"
+        },
+        {
+            "type": "paragraph",
+            "text": "A wish that sounds like you beats a clever one. A few to start from:"
+        },
+        {
+            "type": "list",
+            "items": [
+                "Happy birthday {{first_name}}! 🎂 Hope this year is kind to you.",
+                "{{first_name}}, another year, another excuse for cake. Happy birthday! 🎉",
+                "Thinking of you today, {{first_name}}. Happy birthday ❤️"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Avoid ages and “this year” details: the same words will be sent again next year. And read them over now and then."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Good to know"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "Born on February 29? A message set for that date goes out only in leap years. Choose ",
+                    {
+                        "b": "Last day"
+                    },
+                    " of February instead."
+                ],
+                [
+                    "If your number can't connect when the message is due, we keep trying for ",
+                    {
+                        "var": "stale_hours"
+                    },
+                    " hour. After that it is marked as missed and is not sent late."
+                ],
+                [
+                    "Connect your phone to the internet now and then, so WhatsApp keeps the device linked."
+                ],
+                [
+                    "berta.co is not an official WhatsApp product, and WhatsApp may restrict numbers it considers abusive. Send only to people who expect to hear from you."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "What it costs"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "One message is one credit, so one birthday is one credit a year. New accounts start with ",
+                {
+                    "var": "free_credits"
+                },
+                " free credits, with no subscription. Until your first purchase, messages end with berta.co. See ",
+                {
+                    "href": "/en/pricing",
+                    "text": "pricing"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Comparing tools? See ",
+                {
+                    "href": "/en/blog/best-ways-to-schedule-whatsapp-messages",
+                    "text": "6 ways to schedule WhatsApp messages"
+                },
+                ". Prefer to ask an AI? Read ",
+                {
+                    "href": "/en/blog/how-to-become-the-favorite-child",
+                    "text": "how to become the favorite child"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/en/dash",
+            "text": "Schedule a birthday message"
+        }
+    ]
+}

@@ -1,0 +1,205 @@
+{
+    "title": "Mensagem de aniversário automática no WhatsApp todo ano",
+    "description": "Agende os parabéns no WhatsApp uma vez e a mensagem sai do seu número todo ano. Passo a passo, com ideias de mensagens.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "Para mandar os parabéns automaticamente todo ano, você precisa de um agendador que ",
+                {
+                    "b": "repita"
+                },
+                ". No berta.co (que é nosso), você adiciona a pessoa, escreve a mensagem uma vez e agenda para todo ano. Ela sai do seu próprio número do WhatsApp, sem que o celular ou o computador precisem estar ligados na hora."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "O WhatsApp faz isso sozinho?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Não todo ano. Em dezembro de 2026, o ",
+                {
+                    "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages",
+                    "text": "anúncio das mensagens programadas do WhatsApp"
+                },
+                " descreve o envio de uma mensagem entre 10 minutos e 14 dias depois. Não fala em repetição, então para um aniversário daqui a alguns meses é preciso outra ferramenta."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Como agendar os parabéns todo ano"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "1. Conecte seu WhatsApp e adicione a pessoa"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Entre no ",
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                " e conecte seu número lendo um código QR, como no WhatsApp Web. Depois adicione a pessoa na aba ",
+                {
+                    "b": "Contatos"
+                },
+                " ou clique em ",
+                {
+                    "b": "Importar do Google"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "2. Escreva a mensagem uma vez"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Na aba ",
+                {
+                    "b": "Modelos"
+                },
+                " escreva os parabéns. ",
+                {
+                    "code": "{{first_name}}"
+                },
+                " é trocado pelo primeiro nome de cada contato, então um modelo serve para todos."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "add-template",
+            "step": "fill"
+        },
+        {
+            "type": "paragraph",
+            "text": "Você também pode anexar uma imagem, enviada com o seu texto como legenda."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "3. Faça repetir todo ano"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Na aba ",
+                {
+                    "b": "Agendamentos"
+                },
+                " escolha o modelo e o contato, a repetição todo ano, a data do aniversário e o horário."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "paragraph",
+            "text": "Pronto. Crie um agendamento por pessoa. O formulário mostra quando sai a primeira mensagem, no seu fuso horário."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Ideias de mensagens de aniversário"
+        },
+        {
+            "type": "paragraph",
+            "text": "Uma mensagem com o seu jeito vale mais que uma frase esperta. Algumas para começar:"
+        },
+        {
+            "type": "list",
+            "items": [
+                "Feliz aniversário, {{first_name}}! 🎂 Que este ano seja muito bom para você.",
+                "{{first_name}}, mais um ano, mais uma desculpa para comer bolo. Parabéns! 🎉",
+                "Pensando em você hoje, {{first_name}}. Feliz aniversário ❤️"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Evite idade e detalhes sobre “este ano”: as mesmas palavras serão enviadas no ano que vem. E releia de vez em quando."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Bom saber"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "A pessoa nasceu em 29 de fevereiro? Uma mensagem marcada para essa data só sai em anos bissextos. Escolha o ",
+                    {
+                        "b": "Último dia"
+                    },
+                    " de fevereiro."
+                ],
+                [
+                    "Se o seu número não conseguir se conectar na hora marcada, continuamos tentando por ",
+                    {
+                        "var": "stale_hours"
+                    },
+                    " hora. Depois disso a mensagem fica como perdida e não é enviada atrasada."
+                ],
+                [
+                    "Conecte o celular à internet de vez em quando para o WhatsApp manter o dispositivo conectado."
+                ],
+                [
+                    "O berta.co não é um produto oficial do WhatsApp, e o WhatsApp pode restringir números que considere abusivos. Envie só para quem espera receber."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Quanto custa"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Uma mensagem é um crédito, então um aniversário custa um crédito por ano. Contas novas começam com ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos grátis, sem assinatura. Até a primeira compra, as mensagens terminam com berta.co. Veja os ",
+                {
+                    "href": "/pt/pricing",
+                    "text": "preços"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Comparando ferramentas? Veja ",
+                {
+                    "href": "/pt/blog/best-ways-to-schedule-whatsapp-messages",
+                    "text": "6 formas de agendar mensagens no WhatsApp"
+                },
+                ". Prefere pedir a uma IA? Leia ",
+                {
+                    "href": "/pt/blog/how-to-become-the-favorite-child",
+                    "text": "como virar o filho preferido"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/pt/dash",
+            "text": "Agendar uma mensagem de aniversário"
+        }
+    ]
+}

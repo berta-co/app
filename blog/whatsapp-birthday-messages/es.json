@@ -1,0 +1,205 @@
+{
+    "title": "Envía felicitaciones de cumpleaños por WhatsApp cada año",
+    "description": "Programa una felicitación de cumpleaños por WhatsApp una vez y saldrá desde tu número cada año. Paso a paso, con ideas de mensajes.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "Para felicitar un cumpleaños automáticamente cada año necesitas un programador que ",
+                {
+                    "b": "repita"
+                },
+                ". Con berta.co (es nuestro) agregas a la persona, escribes el mensaje una vez y lo programas cada año. Sale desde tu propio número de WhatsApp, sin que tu teléfono ni tu computadora tengan que estar encendidos en ese momento."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "¿WhatsApp puede hacerlo solo?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "No cada año. A diciembre de 2026, el ",
+                {
+                    "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages",
+                    "text": "anuncio de los mensajes programados de WhatsApp"
+                },
+                " describe el envío de un mensaje entre 10 minutos y 14 días después. No menciona repeticiones, así que para un cumpleaños en unos meses necesitas otra herramienta."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Cómo programar una felicitación anual"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "1. Vincula tu WhatsApp y agrega a la persona"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Inicia sesión en ",
+                {
+                    "href": "/es",
+                    "text": "berta.co"
+                },
+                " y vincula tu número escaneando un código QR, como en WhatsApp Web. Luego agrega a la persona en la pestaña ",
+                {
+                    "b": "Contactos"
+                },
+                " o presiona ",
+                {
+                    "b": "Importar de Google"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "2. Escribe el mensaje una vez"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "En la pestaña ",
+                {
+                    "b": "Plantillas"
+                },
+                " escribe la felicitación. ",
+                {
+                    "code": "{{first_name}}"
+                },
+                " se reemplaza por el nombre de cada contacto, así que una plantilla sirve para todos."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "add-template",
+            "step": "fill"
+        },
+        {
+            "type": "paragraph",
+            "text": "También puedes adjuntar una imagen, que se envía con tu texto como pie de foto."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "3. Haz que se repita cada año"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "En la pestaña ",
+                {
+                    "b": "Programación"
+                },
+                " elige la plantilla y el contacto, la repetición cada año, la fecha del cumpleaños y la hora."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "paragraph",
+            "text": "Listo. Crea una programación por persona. El formulario muestra cuándo saldrá el primer mensaje, en tu zona horaria."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Ideas de mensajes de cumpleaños"
+        },
+        {
+            "type": "paragraph",
+            "text": "Una felicitación que suena a ti vale más que una ingeniosa. Algunas para empezar:"
+        },
+        {
+            "type": "list",
+            "items": [
+                "¡Feliz cumpleaños, {{first_name}}! 🎂 Que este año te trate muy bien.",
+                "{{first_name}}, otro año, otra excusa para comer pastel. ¡Felicidades! 🎉",
+                "Hoy pienso en ti, {{first_name}}. Feliz cumpleaños ❤️"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Evita la edad y los detalles de “este año”: las mismas palabras se enviarán el año que viene. Y reléelas de vez en cuando."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Conviene saber"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "¿Nació un 29 de febrero? Un mensaje programado para esa fecha solo sale en años bisiestos. Elige mejor el ",
+                    {
+                        "b": "Último día"
+                    },
+                    " de febrero."
+                ],
+                [
+                    "Si tu número no puede conectarse a la hora prevista, seguimos intentando durante ",
+                    {
+                        "var": "stale_hours"
+                    },
+                    " hora. Después queda como perdido y no se envía tarde."
+                ],
+                [
+                    "Conecta tu teléfono a internet de vez en cuando para que WhatsApp mantenga el dispositivo vinculado."
+                ],
+                [
+                    "berta.co no es un producto oficial de WhatsApp, y WhatsApp puede restringir números que considere abusivos. Escribe solo a quien espera saber de ti."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Cuánto cuesta"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Un mensaje es un crédito, así que un cumpleaños es un crédito al año. Las cuentas nuevas empiezan con ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos gratis, sin suscripción. Hasta tu primera compra, los mensajes terminan con berta.co. Mira los ",
+                {
+                    "href": "/es/pricing",
+                    "text": "precios"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "¿Estás comparando herramientas? Mira ",
+                {
+                    "href": "/es/blog/best-ways-to-schedule-whatsapp-messages",
+                    "text": "6 formas de programar mensajes de WhatsApp"
+                },
+                ". ¿Prefieres pedírselo a una IA? Lee ",
+                {
+                    "href": "/es/blog/how-to-become-the-favorite-child",
+                    "text": "cómo convertirte en el hijo favorito"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/es/dash",
+            "text": "Programar una felicitación"
+        }
+    ]
+}
