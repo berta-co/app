@@ -92,6 +92,9 @@ main.chat > * { flex: none; }
 .msg.w-info { width: calc(72 * var(--u)); }
 .msg.w-info h2 { margin: 0; padding: calc(.6 * var(--u)) calc(.6 * var(--u)) 0; font-size: calc(3.1 * var(--u)); line-height: 1.2; }
 .w-ai { width: calc(72 * var(--u)); } .w-phone { width: calc(68 * var(--u)); } .w-go { width: calc(64 * var(--u)); }
+.msg.w-info h3 { margin: 0; padding: calc(1.6 * var(--u)) calc(.6 * var(--u)) 0; font-size: 1em; line-height: 1.3; }
+.msg.w-info h3 + p { padding-top: calc(.3 * var(--u)); }
+.msg.w-info ol { margin: 0; padding: calc(1.2 * var(--u)) calc(.6 * var(--u)) 0; padding-inline-start: 1.8em; }
 .msg > p, .msg > h1, .msg > .button { margin: 0; padding: calc(1.2 * var(--u)) calc(.6 * var(--u)) 0; }
 .msg b { font-weight: 600; }
 .msg .pic { display: block; width: 100%; height: auto; border-radius: calc(1.1 * var(--u)); overflow: hidden; }
@@ -117,6 +120,7 @@ section.row:nth-of-type(1) .msg { animation-delay: 1s; } section.row:nth-of-type
 section.row:nth-of-type(3) .msg { animation-delay: 2.6s; } section.row:nth-of-type(4) .msg { animation-delay: 3.4s; }
 section.row:nth-of-type(5) .msg { animation-delay: 4.2s; } section.row:nth-of-type(6) .msg { animation-delay: 5s; }
 section.row:nth-of-type(7) .msg { animation-delay: 5.8s; } section.row:nth-of-type(8) .msg { animation-delay: 6.6s; }
+section.row:nth-of-type(9) .msg { animation-delay: 7.4s; } section.row:nth-of-type(10) .msg { animation-delay: 8.2s; }
 /* The footer's repository badge. */
 .gh-badge { display: flex; align-items: stretch; overflow: hidden; border-radius: 8px; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / .15); color: inherit; text-decoration: none; font-size: 13px; width: fit-content; }
 .gh-badge span, .gh-badge b { display: flex; align-items: center; gap: .4em; padding: .3em .7em; }

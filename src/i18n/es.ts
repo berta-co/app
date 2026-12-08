@@ -265,7 +265,7 @@ export const es: Translation = {
     },
 
     home: {
-        title: "berta.co — programa mensajes de WhatsApp",
+        title: "Programa mensajes recurrentes de WhatsApp — berta.co",
         today: "Hoy",
         hero: "La mejor forma de programar mensajes de WhatsApp",
         heroSub: "Cumpleaños 🎂, eventos 🎉, recordatorios ⏰ y más…",
@@ -289,6 +289,19 @@ export const es: Translation = {
         price: "Un crédito envía un mensaje, y los créditos no vencen.",
         pricingLink: "Ver precios",
         compareLink: "Compara formas de programar mensajes de WhatsApp",
+        howTitle: "Cómo funciona 🛠️",
+        how: [
+            "Vincula tu WhatsApp escaneando un código QR, como en WhatsApp Web.",
+            "Agrega tus contactos o impórtalos de Google.",
+            "Escribe un mensaje, elige cuándo sale y cada cuánto se repite.",
+        ],
+        faqTitle: "Preguntas frecuentes ❓",
+        faq: [
+            ["¿Qué mensajes se pueden repetir?", "Envíalo una vez, o cada tantos días, semanas, meses o años: una felicitación de cumpleaños cada año, un recordatorio cada semana."],
+            ["¿Mi teléfono tiene que estar encendido?", "No, berta.co envía desde sus servidores. Solo conecta tu teléfono a internet de vez en cuando para que WhatsApp mantenga el vínculo."],
+            ["¿Y si un mensaje no puede salir a tiempo?", `Seguimos intentando durante ${late}. Después queda como perdido, no se envía más tarde y no cuesta nada.`],
+            ["¿Es un producto oficial de WhatsApp?", "No. berta.co no está afiliado a WhatsApp. Se vincula a tu número como otro dispositivo, así que escribe solo a quien espera saber de ti."],
+        ],
     },
 
     removal: {

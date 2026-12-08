@@ -266,7 +266,7 @@ export const pt: Translation = {
     },
 
     home: {
-        title: "berta.co — agende mensagens no WhatsApp",
+        title: "Agende mensagens recorrentes no WhatsApp — berta.co",
         today: "Hoje",
         hero: "O melhor jeito de agendar mensagens no WhatsApp",
         heroSub: "Aniversários 🎂, eventos 🎉, lembretes ⏰ e muito mais…",
@@ -290,6 +290,19 @@ export const pt: Translation = {
         price: "Um crédito envia uma mensagem, e os créditos não expiram.",
         pricingLink: "Ver preços",
         compareLink: "Compare formas de agendar mensagens no WhatsApp",
+        howTitle: "Como funciona 🛠️",
+        how: [
+            "Conecte seu WhatsApp lendo um código QR, como no WhatsApp Web.",
+            "Adicione seus contatos ou importe do Google.",
+            "Escreva uma mensagem, escolha quando enviar e de quanto em quanto tempo repetir.",
+        ],
+        faqTitle: "Perguntas frequentes ❓",
+        faq: [
+            ["Quais mensagens podem se repetir?", "Envie uma vez, ou a cada tantos dias, semanas, meses ou anos: os parabéns todo ano, um lembrete toda semana."],
+            ["Meu celular precisa ficar ligado?", "Não, o berta.co envia pelos próprios servidores. Só conecte o celular à internet de vez em quando para o WhatsApp manter a conexão."],
+            ["E se uma mensagem não puder sair na hora?", `Continuamos tentando por ${late}. Depois disso ela fica como perdida, não é enviada mais tarde e não custa nada.`],
+            ["É um produto oficial do WhatsApp?", "Não. O berta.co não é afiliado ao WhatsApp. Ele se conecta ao seu número como mais um dispositivo, então envie só para quem espera receber."],
+        ],
     },
 
     removal: {

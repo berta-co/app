@@ -180,6 +180,27 @@ pages.get("/", staticHtml((lang) => {
 
                 <section class="row out">
                     <div class="msg w-info">
+                        <h2>{t.howTitle}</h2>
+                        <ol>{t.how.map((step) => <li>{step}</li>)}</ol>
+                        <span class="meta ticks">9:03</span>
+                    </div>
+                </section>
+
+                <section class="row in">
+                    <div class="msg w-info">
+                        <h2>{t.faqTitle}</h2>
+                        {t.faq.map(([question, answer]) => (
+                            <>
+                                <h3>{question}</h3>
+                                <p>{answer}</p>
+                            </>
+                        ))}
+                        <span class="meta">9:03</span>
+                    </div>
+                </section>
+
+                <section class="row out">
+                    <div class="msg w-info">
                         <h2>{t.priceTitle}</h2>
                         <p>{t.price}</p>
                         <p><a href={`/${lang}/pricing`}>{t.pricingLink}</a></p>

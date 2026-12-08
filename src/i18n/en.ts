@@ -243,7 +243,7 @@ export const en: Translation = {
     },
 
     home: {
-        title: "berta.co — schedule WhatsApp messages",
+        title: "Schedule recurring WhatsApp messages — berta.co",
         today: "Today",
         hero: "The best way to schedule WhatsApp messages",
         heroSub: "Birthdays 🎂, events 🎉, reminders ⏰ and more…",
@@ -267,6 +267,19 @@ export const en: Translation = {
         price: "One credit sends one message, and credits never expire.",
         pricingLink: "See pricing",
         compareLink: "Compare ways to schedule WhatsApp messages",
+        howTitle: "How it works 🛠️",
+        how: [
+            "Link your WhatsApp by scanning a QR code, like WhatsApp Web.",
+            "Add your contacts, or import them from Google.",
+            "Write a message, pick a time and how often it repeats.",
+        ],
+        faqTitle: "Common questions ❓",
+        faq: [
+            ["Which messages can repeat?", "Send once, or every few days, weeks, months or years: a birthday wish every year, a reminder every week."],
+            ["Does my phone need to be on?", "No, berta.co sends from its servers. Just connect your phone to the internet now and then, so WhatsApp keeps the link."],
+            ["What if a message can't go out on time?", `We keep trying for ${late}. After that it is marked as missed, not sent later, and costs nothing.`],
+            ["Is this an official WhatsApp product?", "No. berta.co is not affiliated with WhatsApp. It links to your number as another device, so send only to people who expect to hear from you."],
+        ],
     },
 
     removal: {

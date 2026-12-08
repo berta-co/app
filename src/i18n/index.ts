@@ -238,6 +238,11 @@ export interface Translation {
         price: string
         pricingLink: string
         compareLink: string
+        /** The steps, and then the common questions as [question, answer]. */
+        howTitle: string
+        how: string[]
+        faqTitle: string
+        faq: [question: string, answer: string][]
     }
 
     /** The removal link (src/removals.ts): the line that ends a message, and the page it opens (src/removal-page.tsx). */
