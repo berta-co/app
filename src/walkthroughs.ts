@@ -16,6 +16,11 @@ import esAddTemplate from "../public/walkthrough/es/add-template/slideshow.json"
 import esPairDevice from "../public/walkthrough/es/pair-device/slideshow.json"
 import esSchedule from "../public/walkthrough/es/schedule/slideshow.json"
 import esChatgpt from "../public/tutorial/es/chatgpt/slideshow.json"
+import ptAddContact from "../public/walkthrough/pt/add-contact/slideshow.json"
+import ptAddTemplate from "../public/walkthrough/pt/add-template/slideshow.json"
+import ptPairDevice from "../public/walkthrough/pt/pair-device/slideshow.json"
+import ptSchedule from "../public/walkthrough/pt/schedule/slideshow.json"
+import ptChatgpt from "../public/tutorial/pt/chatgpt/slideshow.json"
 
 export type WalkthroughId = "add-contact" | "add-template" | "pair-device" | "schedule" | "chatgpt"
 export type Walkthrough = { data: SlideshowData; /** The folder of its pictures, as served. */ base: string }
@@ -43,5 +48,12 @@ export const WALKTHROUGHS: Record<Lang, Record<WalkthroughId, Walkthrough>> = {
         "pair-device": walkthrough(esPairDevice, "walkthrough/es/pair-device"),
         schedule: walkthrough(esSchedule, "walkthrough/es/schedule"),
         chatgpt: walkthrough(esChatgpt, "tutorial/es/chatgpt"),
+    },
+    pt: {
+        "add-contact": walkthrough(ptAddContact, "walkthrough/pt/add-contact"),
+        "add-template": walkthrough(ptAddTemplate, "walkthrough/pt/add-template"),
+        "pair-device": walkthrough(ptPairDevice, "walkthrough/pt/pair-device"),
+        schedule: walkthrough(ptSchedule, "walkthrough/pt/schedule"),
+        chatgpt: walkthrough(ptChatgpt, "tutorial/pt/chatgpt"),
     },
 }

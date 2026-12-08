@@ -13,7 +13,7 @@ const activateByHand = (user_id: number, at: Date | null = new Date()) => db.upd
 
 test("the dashboard redirects a waitlisted user to the waitlist page in their language", async () => {
     const cookie = cookieFor((await waitlisted()).user_id)
-    for (const lang of ["en", "he", "es"]) {
+    for (const lang of ["en", "he", "es", "pt"]) {
         const res = await get(`/${lang}/dash`, cookie)
         expect(res.status).toBe(302)
         expect(res.headers.get("location")).toBe(`/${lang}/waitlist`)

@@ -34,6 +34,7 @@ async function folder(files: Record<string, unknown> = {}) {
         "en.json": language,
         "he.json": language,
         "es.json": language,
+        "pt.json": language,
         "social.png": await png(1200, 630),
         "chart.png": await png(30, 20, 1),
         ...files,

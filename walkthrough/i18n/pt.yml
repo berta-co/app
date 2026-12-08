@@ -1,0 +1,48 @@
+# The walkthroughs' Brazilian Portuguese words (walkthrough/localize.ts): captions by step id, and the sample text typed into
+# the dashboard. Menu and button names are those of src/i18n/pt.ts.
+phone: "5511912345678"
+timezone: America/Sao_Paulo
+text:
+  "My phone": "Meu celular"
+  "Dana": "Ana"
+  "Levi": "Silva"
+  "Birthday": "Aniversário"
+  "Happy birthday {{first_name}}!": "Feliz aniversário, {{first_name}}!"
+  "Dana's birthday": "Aniversário da Ana"
+scripts:
+  add-contact:
+    title: Adicionar um contato
+    captions:
+      fill: Na aba <b>Contatos</b>, preencha <b>Nome</b>, <b>Sobrenome</b> (opcional) e <b>Telefone</b> com o código do país e aperte <b>Adicionar</b>.
+      done: O contato é salvo e aparece na lista abaixo.
+  add-template:
+    title: Criar um modelo de mensagem
+    captions:
+      fill: Na aba <b>Modelos</b>, dê um <b>Nome</b> ao modelo, escreva a <b>Mensagem</b> e aperte <b>Adicionar</b>. As <b>variáveis</b> como <code>{{first_name}}</code> são preenchidas para cada contato.
+      image: Para enviar uma imagem com a mensagem, aperte <b>Adicionar imagem</b> e escolha um arquivo (JPEG, PNG ou WebP, de até 1 MB e 1024 px por lado).
+      done: A imagem vai com o texto como legenda. Você pode <b>trocar</b> ou remover.
+  pair-device:
+    title: Conectar seu WhatsApp
+    captions:
+      add: Na aba <b>Configuração</b>, dê um <b>nome</b> ao dispositivo e aperte <b>Adicionar</b>.
+      pair: Aperte <b>Conectar</b> ao lado do novo dispositivo.
+      scan: No <b>WhatsApp</b> do celular, abra <b>Dispositivos conectados</b>, toque em <b>Conectar dispositivo</b> e escaneie o <b>código QR</b>. O app Câmera não serve.
+      done: Pronto. O dispositivo está <b>conectado</b> e pode enviar suas mensagens.
+  schedule:
+    title: Agendar uma mensagem
+    captions:
+      who: Na aba <b>Agendamentos</b>, dê um <b>Título</b> e escolha o <b>Modelo</b>, o <b>Contato</b> (ou mude para <b>Grupo</b>) e o <b>Dispositivo</b> conectado que envia.
+      when: Escolha a <b>frequência</b> (uma vez, ou a cada tantos dias, semanas, meses ou anos) e <b>quando</b>. Um parabéns de aniversário sai <b>todo ano</b> na data. Defina <b>Quantas vezes</b> para parar depois desse número de mensagens, ou deixe em branco para continuar.
+      add: O formulário mostra quando sai a <b>primeira mensagem</b>, no seu fuso horário. Aperte <b>Adicionar</b>.
+      done: O agendamento aparece abaixo com a prévia da mensagem, colorido conforme a frequência. Você pode <b>pausar</b>, editar ou excluir.
+  chatgpt:
+    title: Conectar o berta ao ChatGPT
+    captions:
+      plugins: No ChatGPT, clique em <b>Plugins</b> na barra lateral e depois em <b>Add</b>, no canto superior direito.
+      add-menu: Escolha <b>Add custom MCP server</b>.
+      dialog: Dê o nome <b>berta</b> e coloque a URL do servidor, <code>https://berta.co/mcp</code>, em <b>Connection</b>. Deixe Authentication em <b>OAuth</b>, marque <b>I understand and want to continue</b> e clique em <b>Create as a plugin</b>.
+      continue: O ChatGPT cria o plugin e pede o login. Clique em <b>Continue to berta</b>.
+      allow: Se pedir, entre com o Google. O berta.co pergunta se o ChatGPT pode gerenciar contatos, modelos e agendamentos e enviar mensagens. Confira se o acesso vai para <b>chatgpt.com</b> e clique em <b>Allow</b>. Você pode desconectar quando quiser na aba Configuração.
+      installed: O berta agora aparece em <b>Installed</b>, na página de Plugins.
+      send: Para usar, abra uma conversa nova, digite <b>@berta</b> para escolher o plugin, escreva sua mensagem e envie.
+      reply: O ChatGPT responde pelo berta. Está conectado.

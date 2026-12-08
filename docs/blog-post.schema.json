@@ -31,12 +31,16 @@
         },
         "es": {
           "$ref": "#/$defs/languageText"
+        },
+        "pt": {
+          "$ref": "#/$defs/languageText"
         }
       },
       "required": [
         "en",
         "he",
-        "es"
+        "es",
+        "pt"
       ]
     },
     "walkthroughs": {
@@ -56,12 +60,16 @@
           },
           "es": {
             "$ref": "#/$defs/walkthrough"
+          },
+          "pt": {
+            "$ref": "#/$defs/walkthrough"
           }
         },
         "required": [
           "en",
           "he",
-          "es"
+          "es",
+          "pt"
         ]
       }
     }

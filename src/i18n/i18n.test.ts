@@ -2,6 +2,7 @@ import { expect, test } from "bun:test"
 import { en } from "./en"
 import { es } from "./es"
 import { he } from "./he"
+import { pt } from "./pt"
 import { LANGS, langs, pickLang, splitLangPath } from "./langs"
 import { RUN_LATE_MS } from "../limits"
 
@@ -10,7 +11,8 @@ const shape = (v: unknown): unknown => (v && typeof v === "object" ? Object.from
 test("every language has the same keys, with the same kinds of values", () => {
     expect(shape(he)).toEqual(shape(en))
     expect(shape(es)).toEqual(shape(en))
-    expect(LANGS.sort()).toEqual(["en", "es", "he"])
+    expect(shape(pt)).toEqual(shape(en))
+    expect(LANGS.sort()).toEqual(["en", "es", "he", "pt"])
 })
 
 test("the payment message says where paused schedules are resumed", () => {
@@ -18,13 +20,14 @@ test("the payment message says where paused schedules are resumed", () => {
 })
 
 test("directions", () => {
-    expect([en.dir, he.dir, es.dir]).toEqual(["ltr", "rtl", "ltr"])
+    expect([en.dir, he.dir, es.dir, pt.dir]).toEqual(["ltr", "rtl", "ltr", "ltr"])
 })
 
 test("pickLang: cookie, then Accept-Language, then English", () => {
     expect(pickLang("he", "en")).toBe("he")
     expect(pickLang(undefined, "he-IL,he;q=0.9,en;q=0.8")).toBe("he")
     expect(pickLang(undefined, "es-MX,es;q=0.9,en;q=0.8")).toBe("es")
+    expect(pickLang(undefined, "pt-BR,pt;q=0.9,en;q=0.8")).toBe("pt")
     expect(pickLang("xx", "fr, en")).toBe("en")
     expect(pickLang(undefined, undefined)).toBe("en")
 })
@@ -100,15 +103,16 @@ test("Spanish counts agree with one and many", () => {
 
 // The texts that tell a user what happens to a message (docs/scheduling.md).
 test("every language names the three results of a message", () => {
-    for (const l of [en, he, es]) expect(Object.keys(l.dash.analytics.statuses)).toEqual(["sent", "failed", "missed"])
+    for (const l of [en, he, es, pt]) expect(Object.keys(l.dash.analytics.statuses)).toEqual(["sent", "failed", "missed"])
     expect(en.dash.analytics.statuses.missed).toBe("Missed")
     expect(es.dash.analytics.statuses.missed).toBe("Perdido")
     expect(he.dash.analytics.statuses.missed).toBe("הוחמצה")
+    expect(pt.dash.analytics.statuses.missed).toBe("Perdida")
 })
 
 test("the guide says how late a message may be sent, and that it is then missed", () => {
     expect(RUN_LATE_MS).toBe(3600_000) // the words below say one hour
-    for (const [l, hour] of [[en, "1 hour"], [es, "1 hora"], [he, "שעה אחת"]] as const) {
+    for (const [l, hour] of [[en, "1 hour"], [es, "1 hora"], [he, "שעה אחת"], [pt, "1 hora"]] as const) {
         const html = l.pages.guide.sections.scheduling.html
         expect(html).toContain(`<b>${l.dash.analytics.statuses.missed}</b>`)
         expect(html).toContain(hour)
@@ -118,5 +122,29 @@ test("the guide says how late a message may be sent, and that it is then missed"
 test("running out of credits: the user resumes the schedules", () => {
     const texts = (l: typeof en) => [l.emails.outOfCredits.text, l.emails.outOfCredits.resume, l.dash.usage.outOfCredits, l.pages.guide.sections.usage.html].join("\n")
     expect(en.emails.outOfCredits.resume).toContain("Add credits, then resume your schedules in the dashboard")
-    for (const [l, automatic] of [[en, /automatically|they resume/i], [es, /automáticamente|y se reanudan/i], [he, /אוטומטית|והם ממשיכים/]] as const) expect(texts(l)).not.toMatch(automatic)
+    for (const [l, automatic] of [[en, /automatically|they resume/i], [es, /automáticamente|y se reanudan/i], [he, /אוטומטית|והם ממשיכים/], [pt, /automaticamente|e voltam/i]] as const) expect(texts(l)).not.toMatch(automatic)
+})
+
+test("describe in Portuguese: gender, ordinals, one o'clock", () => {
+    const d = (rrule: string, dtstart = "2026-12-08T09:00:00") => pt.dash.scheduling.describe(rrule, dtstart, "FALLBACK")
+    const tail = " às 09:00, a partir de 2026-12-08"
+    expect(d("FREQ=DAILY;COUNT=1")).toBe("Uma vez, em 2026-12-08 às 09:00")
+    expect(d("FREQ=DAILY", "2026-12-08T01:30:00")).toBe("Todo dia à 01:30, a partir de 2026-12-08")
+    expect(d("FREQ=DAILY;INTERVAL=3")).toBe(`A cada 3 dias${tail}`)
+    expect(d("FREQ=WEEKLY;BYDAY=MO,SU")).toBe(`Toda semana, na segunda-feira e no domingo${tail}`)
+    expect(d("FREQ=MONTHLY;BYMONTHDAY=1,15")).toBe(`Todo mês, nos dias 1 e 15${tail}`)
+    expect(d("FREQ=MONTHLY;BYDAY=3TU")).toBe(`Todo mês, na terceira terça-feira${tail}`)
+    expect(d("FREQ=MONTHLY;INTERVAL=2;BYMONTHDAY=-1")).toBe(`A cada 2 meses, no último dia${tail}`)
+    expect(d("FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=3")).toBe(`Todo ano, em 3 de março${tail}`)
+    expect(d("FREQ=YEARLY;BYMONTH=5;BYDAY=2SU")).toBe(`Todo ano, no segundo domingo de maio${tail}`)
+    expect(d("FREQ=HOURLY;INTERVAL=2;COUNT=5")).toBe("A cada 2 horas, a partir de 2026-12-08 às 09:00, 5 vezes")
+    expect(d("FREQ=DAILY;UNTIL=20270301")).toBe(`Todo dia${tail}, até 2027-03-01`)
+    expect(d("FREQ=MONTHLY;BYDAY=MO")).toBe("FALLBACK")
+})
+
+test("Portuguese counts agree with one and many", () => {
+    expect([pt.pages.pricing.addon("contacts", 1), pt.pages.pricing.addon("templates", 5)]).toEqual(["+1 contato", "+5 modelos"])
+    expect([pt.dash.scheduling.unit("monthly", 1), pt.dash.scheduling.unit("monthly", 2)]).toEqual(["mês", "meses"])
+    expect(pt.emails.runway.title(1)).toBe("Seus créditos vão acabar em cerca de um dia")
+    expect(pt.emails.runway.title(7)).toBe("Seus créditos vão acabar em cerca de 7 dias")
 })

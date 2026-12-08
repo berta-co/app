@@ -1,0 +1,525 @@
+{
+    "title": "Como enviar e agendar mensagens do WhatsApp pelo ChatGPT",
+    "description": "Conecte o ChatGPT ao seu WhatsApp com o berta.co e envie na hora ou agende mensagens únicas e recorrentes. Passo a passo, com imagens.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "Você pode pedir ao ChatGPT para enviar uma mensagem no WhatsApp ou agendar para depois: um parabéns todo ano, um lembrete todo domingo, uma única mensagem amanhã cedo. Este guia mostra como conectar o ChatGPT ao ",
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                ", que envia as mensagens do seu próprio número, e o que pedir depois."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Do que você precisa"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "Uma conta no berta.co: ",
+                    {
+                        "href": "/pt/dash",
+                        "text": "abra o painel"
+                    },
+                    ", entre com o Google e aceite os termos. Quando as vagas acabam, contas novas entram numa lista de espera e recebem um e-mail quando ativadas."
+                ],
+                "Seu número do WhatsApp conectado no painel, em um computador: adicione um dispositivo e escaneie o código QR com o celular, como no WhatsApp Web. A conexão não pode ser feita pelo ChatGPT.",
+                "Um ChatGPT com a opção de adicionar um servidor MCP personalizado, como nas imagens abaixo."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Conecte o ChatGPT ao WhatsApp"
+        },
+        {
+            "type": "paragraph",
+            "text": "É só uma vez. Os nomes dos menus podem mudar conforme o ChatGPT muda."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "https://www.youtube.com/watch?v=I6rDoCw-Q6s",
+                    "text": "Veja estes passos em vídeo no YouTube"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "1. Abra Plugins e clique em Add"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "No ChatGPT, clique em ",
+                {
+                    "b": "Plugins"
+                },
+                " na barra lateral e depois em ",
+                {
+                    "b": "Add"
+                },
+                " no canto superior direito."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "plugins"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "2. Escolha um servidor MCP personalizado"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "No menu, escolha ",
+                {
+                    "b": "Add custom MCP server"
+                },
+                ". MCP (Model Context Protocol) é o padrão que permite a um assistente usar um serviço externo."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "add-menu"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "3. Preencha os dados do berta"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Em ",
+                {
+                    "b": "Name"
+                },
+                " escreva ",
+                {
+                    "code": "berta"
+                },
+                " e, em ",
+                {
+                    "b": "Connection"
+                },
+                ", cole ",
+                {
+                    "code": [
+                        {
+                            "var": "mcp_url"
+                        }
+                    ]
+                },
+                ". Deixe Authentication em ",
+                {
+                    "b": "OAuth"
+                },
+                ", marque ",
+                {
+                    "b": "I understand and want to continue"
+                },
+                " e clique em ",
+                {
+                    "b": "Create as a plugin"
+                },
+                ". Não há chave de API para copiar."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "dialog"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "4. Continue para o berta"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O ChatGPT cria o plugin e pede o login. Clique em ",
+                {
+                    "b": "Continue to berta"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "continue"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "5. Autorize o acesso"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Se pedir, entre com o Google. O berta.co então pergunta se o ChatGPT pode gerenciar contatos, modelos e agendamentos e enviar mensagens. Confira se o acesso vai para ",
+                {
+                    "b": "chatgpt.com"
+                },
+                " e clique em ",
+                {
+                    "b": "Allow"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "allow"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "6. Confira se foi instalado"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O berta agora aparece em ",
+                {
+                    "b": "Installed"
+                },
+                ", na página de Plugins."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "installed"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "7. Mencione @berta numa conversa"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Abra uma conversa nova, digite ",
+                {
+                    "code": "@berta"
+                },
+                " para escolher o plugin, escreva a mensagem e envie."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "send"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "8. Está conectado"
+        },
+        {
+            "type": "paragraph",
+            "text": "O ChatGPT responde pelo berta. Daqui em diante, é só pedir com suas palavras."
+        },
+        {
+            "type": "shot",
+            "walkthrough": "chatgpt",
+            "step": "reply"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Envie agora uma mensagem pelo ChatGPT"
+        },
+        {
+            "type": "paragraph",
+            "text": "Uma mensagem única vai para um dos seus contatos do berta. Se a pessoa ainda não é um contato, peça antes ao ChatGPT para adicioná-la, com o telefone em formato internacional."
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " adicione um contato: Ana Silva, +5511912345678"
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " envie agora para a Ana: \"Vou atrasar dez minutos, já chego\""
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O texto vai exatamente como escrito: sem modelo e sem variáveis. Pode ter até ",
+                {
+                    "var": "message_max"
+                },
+                " caracteres. Peça ao ChatGPT para mostrar a mensagem e o destinatário antes de enviar, porque pelo berta não dá para recuperar uma mensagem enviada."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Agende mensagens únicas e recorrentes"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Um agendamento junta um dispositivo conectado, um contato, um modelo de mensagem e um horário. O ChatGPT pode criar o modelo. Num modelo, ",
+                {
+                    "code": "{{first_name}}"
+                },
+                " e ",
+                {
+                    "code": "{{full_name}}"
+                },
+                " são trocadas pelo nome do contato na hora do envio."
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " agende uma mensagem para a Ana amanhã às 9:00: \"Boa sorte hoje, {{first_name}}!\""
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " todo ano em 3 de março às 8:30, dê parabéns à Ana"
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " todo domingo às 18:00, lembre a Ana de enviar o relatório semanal"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "As mensagens podem se repetir de hora em hora, por dia, semana, mês ou ano, com data final ou número de vezes. Os horários são no seu fuso: pergunte ",
+                {
+                    "code": "@berta what time zone are my schedules in?"
+                },
+                " e mude se estiver errado. Dá para agendar muitos contatos num pedido só, por exemplo um parabéns para cada pessoa de uma lista."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Gerencie contatos, modelos e agendamentos"
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " liste minhas mensagens agendadas e quando sai cada uma"
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " pause o lembrete semanal da Ana"
+            ]
+        },
+        {
+            "type": "prompt",
+            "text": [
+                {
+                    "ltr": "@berta"
+                },
+                " todas as minhas mensagens deste mês saíram?"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O ChatGPT pode listar, adicionar, editar e excluir contatos, modelos e agendamentos, pausar e retomar um agendamento e mostrar o histórico de envios. Exclusões não podem ser desfeitas, então confira o que ele vai excluir. Tudo também aparece no ",
+                {
+                    "href": "/pt/dash",
+                    "text": "painel"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Custos e limites"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "Cada mensagem enviada custa um crédito, e as que falham são grátis. Uma conta nova ganha ",
+                    {
+                        "var": "free_credits"
+                    },
+                    " créditos grátis. Há mais na ",
+                    {
+                        "href": "/pt/pricing",
+                        "text": "página de preços"
+                    },
+                    "; os créditos são comprados no site, não no ChatGPT."
+                ],
+                [
+                    "A conta começa com espaço para ",
+                    {
+                        "var": "base_contacts"
+                    },
+                    " contatos, ",
+                    {
+                        "var": "base_templates"
+                    },
+                    " modelos, ",
+                    {
+                        "var": "base_schedules"
+                    },
+                    " agendamentos ativos e ",
+                    {
+                        "var": "base_devices"
+                    },
+                    " dispositivos, e pode enviar ",
+                    {
+                        "var": "base_daily_messages"
+                    },
+                    " mensagens em 24 horas (acima disso a mensagem não é enviada). Cada limite pode ser ampliado com uma compra única."
+                ],
+                "Até a primeira compra, \"berta.co\" é acrescentado numa linha própria no fim de cada mensagem."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Resolvendo problemas"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "O ChatGPT não usa o berta:"
+                    },
+                    " comece o pedido com ",
+                    {
+                        "code": "@berta"
+                    },
+                    " e confira se ele aparece em Installed."
+                ],
+                [
+                    {
+                        "b": "O dispositivo não está conectado:"
+                    },
+                    " escaneie o código QR de novo no painel. O WhatsApp pode desconectar um dispositivo, e o berta avisa por e-mail quando isso acontece."
+                ],
+                [
+                    {
+                        "b": "Um agendamento está pausado:"
+                    },
+                    " os créditos acabaram, você ou um assistente pausou, ou o destinatário usou o link de descadastro (nesse caso não dá para retomar). Peça ao ChatGPT para ver seu saldo. Os agendamentos não voltam sozinhos depois da recarga, então retome os que quiser."
+                ],
+                [
+                    {
+                        "b": "Uma mensagem não chegou na hora:"
+                    },
+                    " se o seu número não conseguir se conectar, há novas tentativas. Uma mensagem com mais de ",
+                    {
+                        "var": "stale_hours"
+                    },
+                    " hora de atraso é marcada como perdida e não é enviada."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Perguntas frequentes"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "O ChatGPT consegue enviar mensagens no WhatsApp sozinho?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Sozinho, não. Ele precisa estar ligado a um serviço que envie, e é isso que o plugin do berta faz."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "De qual número saem as mensagens?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Do seu: o número do WhatsApp que você conectou."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "É um produto oficial do WhatsApp?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Não. O berta.co não é um produto oficial do WhatsApp, não usa uma API oficial do WhatsApp e não é afiliado ao WhatsApp nem à Meta. Envie só para quem espera receber: o WhatsApp pode restringir números que considere abusivos. Veja os ",
+                {
+                    "href": "/pt/terms",
+                    "text": "termos"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Como desconectar o ChatGPT?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "No painel, abra Configuração e desconecte o app. Outros assistentes, como Claude e Gemini, se conectam do mesmo jeito; veja o ",
+                {
+                    "href": "/pt/guide#mcp",
+                    "text": "guia de configuração"
+                },
+                "."
+            ]
+        }
+    ]
+}

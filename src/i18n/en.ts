@@ -401,7 +401,7 @@ export const en: Translation = {
 {video}
 {walkthrough:pair-device}
 <h3>AI assistants</h3>
-<p>Connect an <a href="#mcp">AI assistant</a> and disconnect the apps you connected. The language switcher at the top of every page switches between English, Hebrew and Spanish.</p>`,
+<p>Connect an <a href="#mcp">AI assistant</a> and disconnect the apps you connected. The language switcher at the top of every page switches between English, Hebrew, Spanish and Portuguese.</p>`,
                 },
                 contacts: {
                     title: "Contacts",

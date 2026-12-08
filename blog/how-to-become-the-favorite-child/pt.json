@@ -1,0 +1,237 @@
+{
+    "title": "Como virar o filho preferido",
+    "description": "Nunca mais esqueça o aniversário da mãe: peça uma vez ao Claude Code e o berta.co manda os parabéns no WhatsApp todo ano. Os irmãos odeiam.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": "Toda família tem um filho preferido. Raramente é o que liga no dia 7 de julho para perguntar “Desculpa, era ontem?”"
+        },
+        {
+            "type": "paragraph",
+            "text": "A boa notícia: ser o preferido não exige talento, memória nem flores. Exige um terminal, que você já deixou aberto, e uns cinco minutos, uma vez só. Seus irmãos nunca vão entender como você conseguiu."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Os ingredientes"
+        },
+        {
+            "type": "list",
+            "items": [
+                "Claude Code, seu novo assistente pessoal de diplomacia familiar.",
+                "Uma conta Google.",
+                "Seu celular com WhatsApp.",
+                "Uma mãe. (Pais, avós e aquela tia exigente também servem.)"
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Passo 1: apresente o berta ao Claude"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                " envia mensagens no WhatsApp do seu próprio número, no dia que você escolher. O Claude só precisa conhecê-lo. No terminal:"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "code": "claude mcp add --transport http berta https://berta.co/mcp"
+                }
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Abra o ",
+                {
+                    "code": "claude"
+                },
+                ", digite ",
+                {
+                    "code": "/mcp"
+                },
+                ", escolha ",
+                {
+                    "b": "berta"
+                },
+                ", entre com o Google e clique em ",
+                {
+                    "b": "Allow"
+                },
+                " (isso aceita os ",
+                {
+                    "href": "/pt/terms",
+                    "text": "termos"
+                },
+                "). Sem chave de API, sem arquivo de configuração, sem choro."
+            ]
+        },
+        {
+            "type": "animation",
+            "name": "connect"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Passo 2: empreste seu WhatsApp ao Claude"
+        },
+        {
+            "type": "paragraph",
+            "text": "Calma, ele não vai ler os grupos da família para julgar você. Ele se conecta como o WhatsApp Web, e você escolhe o jeito."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Modo agente secreto: código de conexão"
+        },
+        {
+            "type": "prompt",
+            "text": [
+                "Conecte meu WhatsApp ",
+                {
+                    "ltr": "+1 555 010 4477"
+                },
+                " ao berta com um código de conexão"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O Claude entrega 8 caracteres. No WhatsApp: ",
+                {
+                    "b": "Dispositivos conectados"
+                },
+                ", ",
+                {
+                    "b": "Conectar dispositivo"
+                },
+                ", ",
+                {
+                    "b": "Conectar com número de telefone"
+                },
+                ". Digite. O código é só para o seu celular: nem a mãe pode saber."
+            ]
+        },
+        {
+            "type": "animation",
+            "name": "pair-code"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Modo fotógrafo: código QR"
+        },
+        {
+            "type": "prompt",
+            "text": "Conecte meu WhatsApp ao berta com um código QR"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Abra o link no computador e, no WhatsApp, vá em ",
+                {
+                    "b": "Dispositivos conectados"
+                },
+                ", ",
+                {
+                    "b": "Conectar dispositivo"
+                },
+                " e aponte o celular para a tela. Não se mexa. Ficou lindo."
+            ]
+        },
+        {
+            "type": "animation",
+            "name": "pair-qr"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Passo 3: vença. Todo ano."
+        },
+        {
+            "type": "paragraph",
+            "text": "Agora a única parte que importa. Se a mãe ainda não está nos seus contatos, dê o número dela ao Claude também. (Não vamos perguntar por quê.)"
+        },
+        {
+            "type": "prompt",
+            "text": "O aniversário da minha mãe é 6 de julho: todo ano às 9:00 envie para ela “Como sempre, mãe, eu nunca me esqueço de você... 🎂💐❤️”"
+        },
+        {
+            "type": "paragraph",
+            "text": "Pronto. Em 6 de julho às 9:00 você pode estar dormindo, em reunião ou apagando incêndio em produção. A mãe recebe a mensagem de qualquer jeito, e o “como sempre” passa a ser tecnicamente verdade."
+        },
+        {
+            "type": "animation",
+            "name": "schedule"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Técnicas avançadas de filho preferido"
+        },
+        {
+            "type": "prompt",
+            "text": "Toda sexta às 14:00, mande para a mãe “Pensando em você ❤️”"
+        },
+        {
+            "type": "prompt",
+            "text": "Em 14 de março, mande para o pai “Feliz aniversário! Sim, também lembrei do da mãe.”"
+        },
+        {
+            "type": "prompt",
+            "text": "Mostre minhas próximas mensagens, antes que eu mande a mesma duas vezes para a vó"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "As letras miúdas, que a mãe também ensinou você a ler"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "Uma mensagem enviada custa um crédito. Você começa com ",
+                    {
+                        "var": "free_credits"
+                    },
+                    " grátis, o que dá muito aniversário. Veja os ",
+                    {
+                        "href": "/pt/pricing",
+                        "text": "preços"
+                    },
+                    "."
+                ],
+                [
+                    "Até a primeira compra, as mensagens terminam com ",
+                    {
+                        "b": "berta.co"
+                    },
+                    ". Se a mãe perguntar, é um amigo seu muito organizado."
+                ],
+                "O computador pode ficar desligado. O celular precisa ver a internet de vez em quando, para o WhatsApp manter o dispositivo conectado.",
+                "Quando ela responder “Ahh, você lembrou!!”, responda você mesmo. Automatizar isso é como se perde o posto.",
+                [
+                    "O berta.co não é afiliado ao WhatsApp. Escreva só para quem espera ouvir de você, e as mães sempre esperam. Prefere o passo a passo sem firula? ",
+                    {
+                        "href": "/pt/guide#mcp",
+                        "text": "Leia o guia"
+                    },
+                    "."
+                ]
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/pt/dash",
+            "text": "Assuma o título"
+        }
+    ]
+}

@@ -15,7 +15,7 @@ const questions: SurveyQuestion[] = [
     { id: "more", type: "text", text: "More?", required: false, options: [] },
 ]
 const ids: number[] = []
-const make = async (over: Partial<{ lang: "en" | "he" | "es"; credits: number; open: boolean; max_responses: number | null }> = {}) => {
+const make = async (over: Partial<{ lang: "en" | "he" | "es" | "pt"; credits: number; open: boolean; max_responses: number | null }> = {}) => {
     const row = await db
         .insertInto("surveys")
         .values({ title: `T-${crypto.randomUUID()}`, lang: over.lang ?? "en", intro: "Intro", credits: over.credits ?? 10, open: over.open ?? true, max_responses: over.max_responses ?? null, questions })

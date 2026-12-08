@@ -423,7 +423,7 @@ export const es: Translation = {
 {video}
 {walkthrough:pair-device}
 <h3>Asistentes de IA</h3>
-<p>Conecta un <a href="#mcp">asistente de IA</a> y desconecta las apps que conectaste. El selector de idioma en la parte superior de cada página cambia entre inglés, hebreo y español.</p>`,
+<p>Conecta un <a href="#mcp">asistente de IA</a> y desconecta las apps que conectaste. El selector de idioma en la parte superior de cada página cambia entre inglés, hebreo, español y portugués.</p>`,
                 },
                 contacts: {
                     title: "Contactos",

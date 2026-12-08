@@ -50,6 +50,22 @@ test("every email has Spanish words, links to the Spanish dashboard and escapes 
     }
 })
 
+test("every email has Portuguese words and links to the Portuguese dashboard", () => {
+    const emails = [
+        { e: welcomeEmail("pt", true), href: "https://berta.co/pt/dash#setup" },
+        { e: runwayEmail("pt", 7, 12), href: "https://berta.co/pt/dash#usage" },
+        { e: outOfCreditsEmail("pt"), href: "https://berta.co/pt/dash#usage" },
+        { e: deviceLoggedOutEmail("pt", "<b>x</b>"), href: "https://berta.co/pt/dash#setup" },
+        { e: inviteEmail("pt", "https://berta.co/activate/1.x"), href: "https://berta.co/activate/1.x" },
+        ...(["pair", "contacts", "schedule", "app"] as const).map((step) => ({ e: reminderEmail("pt", step, "https://berta.co/unsubscribe/t"), href: "https://berta.co/pt/dash" })),
+    ]
+    for (const { e, href } of emails) {
+        expect(e.html).toContain('<html lang="pt" dir="ltr">')
+        expect(e.html).not.toContain("<b>x</b>")
+        expect(e.text).toContain(href)
+    }
+})
+
 test("account emails are written in Hebrew for a Hebrew user", () => {
     const emails = [
         { e: runwayEmail("he", 7, 12), href: "https://berta.co/he/dash#usage" },

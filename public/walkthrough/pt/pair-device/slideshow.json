@@ -1,0 +1,196 @@
+{
+  "title": "Conectar seu WhatsApp",
+  "slides": [
+    {
+      "id": "add",
+      "image": "0kUtINVeOV1vOGoi.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "Na aba Configuração, dê um nome ao dispositivo e aperte Adicionar.",
+      "caption": "Na aba <b>Configuração</b>, dê um <b>nome</b> ao dispositivo e aperte <b>Adicionar</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.0997,
+            0.1141
+          ],
+          "zoom": 2.3377
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0094,
+            0.09,
+            0.1805,
+            0.0481
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.3815,
+            0.425
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 770,
+          "text": "Meu celular",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "box": [
+            0.2477,
+            0.3997,
+            0.2675,
+            0.0506
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5770,
+          "duration": 1400,
+          "center": [
+            0.5596,
+            0.425
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 7370,
+          "duration": 800,
+          "from": [
+            0.4314,
+            0.2997
+          ],
+          "to": [
+            0.5214,
+            0.3997
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "image": "CJlpCIqc1b0EeQPn.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "Aperte Conectar ao lado do novo dispositivo.",
+      "caption": "Aperte <b>Conectar</b> ao lado do novo dispositivo.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.6007,
+            0.5237
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.4795,
+            0.4037
+          ],
+          "to": [
+            0.5695,
+            0.5037
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "scan",
+      "image": "Vw6cuvA0c6p7qRmD.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "No WhatsApp do celular, abra Dispositivos conectados, toque em Conectar dispositivo e escaneie o código QR. O app Câmera não serve.",
+      "caption": "No <b>WhatsApp</b> do celular, abra <b>Dispositivos conectados</b>, toque em <b>Conectar dispositivo</b> e escaneie o <b>código QR</b>. O app Câmera não serve.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5001,
+            0.2434
+          ],
+          "zoom": 2.0045
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3938,
+            0.0734,
+            0.2125,
+            0.34
+          ],
+          "seed": 21
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6429
+          ],
+          "zoom": 2.0731
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "oNFuuvpqXiIqebby.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "Pronto. O dispositivo está conectado e pode enviar suas mensagens.",
+      "caption": "Pronto. O dispositivo está <b>conectado</b> e pode enviar suas mensagens.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5042,
+            0.4096
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2477,
+            0.3856,
+            0.513,
+            0.048
+          ],
+          "seed": 28
+        }
+      ]
+    }
+  ]
+}

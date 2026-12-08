@@ -21,7 +21,7 @@ CREATE TABLE users (
     activated_at timestamptz,                          -- NULL = waitlisted (src/waitlist.ts)
     invited_at   timestamptz,                          -- waitlist invitation (job/invite.ts): set = invited
     invite_sent  boolean     NOT NULL DEFAULT false,   -- false while a run is sending it
-    lang        text        NOT NULL DEFAULT 'en' CHECK (lang IN ('en', 'he', 'es')), -- of the last dashboard visit (signup at first); emails are written in it
+    lang        text        NOT NULL DEFAULT 'en' CHECK (lang IN ('en', 'he', 'es', 'pt')), -- of the last dashboard visit (signup at first); emails are written in it
     email_opt_out_at timestamptz                       -- unsubscribed from promotional emails (src/unsubscribe.ts)
 );
 
@@ -149,7 +149,7 @@ CREATE TABLE templates (
     user_id      int  NOT NULL REFERENCES users ON DELETE CASCADE,
     name         text NOT NULL,                       -- label shown in the UI
     body         text NOT NULL,
-    lang         text NOT NULL CHECK (lang IN ('en', 'he', 'es')), -- the language of the text, chosen by the author (never guessed)
+    lang         text NOT NULL CHECK (lang IN ('en', 'he', 'es', 'pt')), -- the language of the text, chosen by the author (never guessed)
     created_at   timestamptz DEFAULT now(),           -- NULL: the welcome template, and those older than the column
     UNIQUE (user_id, template_id)
 );
@@ -474,7 +474,7 @@ ALTER TABLE blog_posts ADD FOREIGN KEY (slug, published_revision) REFERENCES blo
 CREATE TABLE surveys (
     survey_id     int         GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     title         text        NOT NULL,
-    lang          text        NOT NULL CHECK (lang IN ('en', 'he', 'es')),
+    lang          text        NOT NULL CHECK (lang IN ('en', 'he', 'es', 'pt')),
     intro         text,
     questions     jsonb       NOT NULL,
     credits       int         NOT NULL DEFAULT 0 CHECK (credits >= 0),

@@ -2,9 +2,10 @@
 import { en } from "./en"
 import { es } from "./es"
 import { he } from "./he"
+import { pt } from "./pt"
 import type { Lang, Translation } from "./index"
 
-export const langs: Record<Lang, Translation> = { en, he, es }
+export const langs: Record<Lang, Translation> = { en, he, es, pt }
 export const LANGS = Object.keys(langs) as Lang[]
 export const DEFAULT_LANG: Lang = "en"
 export const LANG_COOKIE = "lang"

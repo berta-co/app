@@ -2,6 +2,7 @@
 // visitor logs in and comes back) and an active account. Not for search engines. Logic and storage: src/surveys.ts.
 import { Hono, type Context } from "hono"
 import { db, type SurveyQuestion } from "../db"
+import type { Lang } from "./i18n"
 import { langs } from "./i18n/langs"
 import { Layout } from "./layout"
 import { LoginButton, LoginScript } from "./login"
@@ -16,7 +17,7 @@ export const surveyPage = new Hono<LangEnv>()
 type Values = Record<string, unknown>
 const listed = (v: unknown): string[] => (Array.isArray(v) ? v : v === undefined ? [] : [v]).filter((x): x is string => typeof x === "string")
 
-const Question = ({ q, values, lang }: { q: SurveyQuestion; values: Values; lang: "en" | "he" | "es" }) => {
+const Question = ({ q, values, lang }: { q: SurveyQuestion; values: Values; lang: Lang }) => {
     const t = langs[lang].survey
     const given = listed(values[field(q)])
     return (
@@ -82,7 +83,7 @@ const surveyOf = async (c: Context<LangEnv>) => {
     return /^\d{1,9}$/.test(id) ? getSurvey(Number(id)) : undefined
 }
 
-const MESSAGES = (lang: "en" | "he" | "es") => ({ closed: langs[lang].survey.closed, full: langs[lang].survey.full, answered: langs[lang].survey.answered })
+const MESSAGES = (lang: Lang) => ({ closed: langs[lang].survey.closed, full: langs[lang].survey.full, answered: langs[lang].survey.answered })
 
 surveyPage.get("/:id", async (c) => {
     const survey = await surveyOf(c)

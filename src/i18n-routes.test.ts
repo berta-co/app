@@ -36,7 +36,7 @@ test("each language serves its own page with lang, dir and links that keep the p
 })
 
 test("home and the shared pages exist in every language", async () => {
-    for (const lang of ["en", "he", "es"]) for (const path of ["", "/about", "/guide", "/privacy", "/terms"]) expect((await get(`/${lang}${path}`)).status).toBe(200)
+    for (const lang of ["en", "he", "es", "pt"]) for (const path of ["", "/about", "/guide", "/privacy", "/terms"]) expect((await get(`/${lang}${path}`)).status).toBe(200)
 })
 
 test("every script the guide loads is served", async () => {

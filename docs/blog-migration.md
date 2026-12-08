@@ -36,7 +36,7 @@ guide or other pages to the database.
 |---|---|---|---|
 | A. HTML in the database | Store each body as HTML, output it as is | Simplest to serve, anything is possible | Needs `raw()`; a leaked database password or a bad paste becomes script on berta.co; slideshow markup is frozen into every post and breaks when the player changes; limits and prices go stale |
 | B. Markdown with blocks | Store Markdown; fenced blocks name the rich parts; the server turns it into the same JSX components | Easy to write and review; the player can change freely; no raw HTML; no new dependency (`Bun.markdown`) | A new kind of rich part needs a release (once, then every post can use it) |
-| **C. JSON blocks (chosen)** | Store a tree of typed blocks | Strictest validation | More work to write by hand in three languages; every new kind of rich part needs a release |
+| **C. JSON blocks (chosen)** | Store a tree of typed blocks | Strictest validation | More work to write by hand in every language; every new kind of rich part needs a release |
 | D. TSX or MDX in the database | Compile and run it on the server | Same freedom as today | Whoever writes to the database runs code on the server. Rejected |
 
 The worry about plain HTML is right: B and C store *what* a post shows ("step 2 of this walkthrough"), and the app
@@ -124,7 +124,7 @@ the `slideshow.json` of each walkthrough used, per language. Revisions are only 
 | `pull <slug>` | Recovery: writes the live version back to a folder (move the existing one away first) |
 | `history <slug>`, `rollback <slug> <revision>` | Lists and restores earlier versions |
 
-The alternative, an editor in the admin panel, was set aside: much more to build (uploads, preview, three languages in
+The alternative, an editor in the admin panel, was set aside: much more to build (uploads, preview, every language in
 text boxes) and a way to change the public site from a stolen session. It can be added later on the same tables.
 
 ### Serving

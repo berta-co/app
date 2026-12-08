@@ -1,0 +1,168 @@
+{
+    "title": "O Berta agora é open source: agendador de WhatsApp",
+    "description": "O código do berta.co, nosso agendador de mensagens do WhatsApp, está no GitHub sob a licença AGPL-3.0. Veja o que há nele e o que você pode fazer.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "O código do berta.co, nosso serviço para agendar mensagens no WhatsApp, agora é público sob a licença AGPL-3.0: ",
+                {
+                    "href": "https://github.com/berta-co/app",
+                    "text": "github.com/berta-co/app"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Por que abrimos"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Para enviar suas mensagens, um agendador precisa de acesso à sua conta do WhatsApp. É pedir muito, e \"confie em nós\" não é uma grande resposta."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Agora você pode ler como funcionam a conexão, o agendamento e o envio, e avisar quando algo estiver errado. Código público não prova o que roda em um servidor específico, mas permite conferir como o serviço é construído."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "O que há no repositório"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "App web."
+                    },
+                    " ",
+                    "O site e o painel em inglês, hebraico, espanhol e português, escritos em TypeScript com Hono e rodando em Bun."
+                ],
+                [
+                    {
+                        "b": "Worker do WhatsApp."
+                    },
+                    " ",
+                    "Conecta seu número e envia as mensagens, em ",
+                    {
+                        "code": "worker/"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Tarefas agendadas."
+                    },
+                    " ",
+                    "Planejam envios e e-mails, em ",
+                    {
+                        "code": "job/"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Servidor MCP."
+                    },
+                    " ",
+                    "Permite que um assistente de IA gerencie contatos e agendamentos, em ",
+                    {
+                        "code": "src/mcp.ts"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Banco de dados."
+                    },
+                    " ",
+                    "Um esquema PostgreSQL em um único arquivo, ",
+                    {
+                        "code": "db.sql"
+                    },
+                    "."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "O que a licença permite"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Você pode usar, estudar, modificar e compartilhar o código sob a ",
+                {
+                    "href": "https://www.gnu.org/licenses/agpl-3.0.html",
+                    "text": "AGPL-3.0"
+                },
+                ". Uma condição pesa num serviço web: se você modificar e deixar outras pessoas usarem sua versão pela rede, precisa oferecer a elas o código-fonte. O que vale é o texto da licença, não este resumo."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Dá para rodar a sua cópia?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Sim, mas não é uma instalação de um clique. Você precisa do seu banco de dados, de um cliente de login do Google e de alguns outros serviços, e algumas configurações ainda citam o berta.co. O ",
+                {
+                    "href": "https://github.com/berta-co/app#readme",
+                    "text": "README"
+                },
+                " lista o que mudar."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Não é um produto oficial do WhatsApp"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O Berta se conecta pela ",
+                {
+                    "href": "https://github.com/WhiskeySockets/Baileys",
+                    "text": "Baileys"
+                },
+                ", uma biblioteca open source, e não por uma API oficial do WhatsApp. Não é afiliado ao WhatsApp ou à Meta nem endossado por eles, e rodar o código por conta própria não muda isso. Não podemos prometer que uma conta nunca será restringida ou banida."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Só quer agendar mensagens?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O serviço hospedado não exige instalação, e uma conta nova começa com ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos grátis, um por mensagem. Veja ",
+                {
+                    "href": "/pt/guide",
+                    "text": "o guia"
+                },
+                ", ou leia sobre ",
+                {
+                    "href": "/pt/blog/rrule-js-server-freeze",
+                    "text": "um bug que achamos nas nossas regras de recorrência"
+                },
+                "."
+            ]
+        }
+    ]
+}

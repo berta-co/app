@@ -36,7 +36,7 @@ test("the sitemap lists every public page in every language, with its alternates
     expect(res.headers.get("content-type")).toStartWith("application/xml")
     const xml = await res.text()
     const locs = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]!)
-    const expected = ["en", "he", "es"].flatMap((l) => PATHS.filter((p) => l === "en" || !ENGLISH.includes(p)).map((p) => `${SITE}/${l}${p}`))
+    const expected = ["en", "he", "es", "pt"].flatMap((l) => PATHS.filter((p) => l === "en" || !ENGLISH.includes(p)).map((p) => `${SITE}/${l}${p}`))
     expect(locs.sort()).toEqual(expected.sort())
     const pricing = xml.split("<url>").find((u) => u.includes(`<loc>${SITE}/he/pricing</loc>`))!
     expect(pricing).toContain(`hreflang="en" href="${SITE}/en/pricing"`)
@@ -45,16 +45,16 @@ test("the sitemap lists every public page in every language, with its alternates
 })
 
 test("every public page names itself as canonical, whatever the query string, and links its languages", async () => {
-    for (const lang of ["en", "he", "es"])
+    for (const lang of ["en", "he", "es", "pt"])
         for (const path of PATHS.filter((p) => !ENGLISH.includes(p))) {
             const page = await html(`/${lang}${path}?utm_source=a`)
             expect(canonical(page)).toBe(`${SITE}/${lang}${path}`)
-            expect(alternates(page)).toEqual({ en: `${SITE}/en${path}`, he: `${SITE}/he${path}`, es: `${SITE}/es${path}`, "x-default": `${SITE}/en${path}` })
+            expect(alternates(page)).toEqual({ en: `${SITE}/en${path}`, he: `${SITE}/he${path}`, es: `${SITE}/es${path}`, pt: `${SITE}/pt${path}`, "x-default": `${SITE}/en${path}` })
         }
 })
 
 test("every public page has its own description", async () => {
-    for (const lang of ["en", "he", "es"]) {
+    for (const lang of ["en", "he", "es", "pt"]) {
         const all = await Promise.all(PATHS.map(async (path) => description(await html(`/${lang}${path}`))))
         expect(all.every(Boolean)).toBe(true)
         expect(new Set(all).size).toBe(PATHS.length)
@@ -86,7 +86,7 @@ test("a page that is not for search results claims no canonical URL", async () =
 })
 
 test("the pricing page's start button stays on the site", async () => {
-    for (const lang of ["en", "he", "es"]) {
+    for (const lang of ["en", "he", "es", "pt"]) {
         const page = await html(`/${lang}/pricing`)
         expect(page).not.toContain('href="/login"')
         expect(page).toContain(`<a class="button google" href="/${lang}/dash">`)
@@ -96,7 +96,7 @@ test("the pricing page's start button stays on the site", async () => {
 test("a page that exists only in English has that one address for search results", async () => {
     const xml = await html("/sitemap.xml")
     for (const path of ENGLISH) {
-        for (const lang of ["en", "he", "es"]) {
+        for (const lang of ["en", "he", "es", "pt"]) {
             const page = await html(`/${lang}${path}`)
             expect(canonical(page)).toBe(`${SITE}/en${path}`)
             expect(meta(page, "og:url")).toBe(`${SITE}/en${path}`)
@@ -135,7 +135,7 @@ test("a page address with a trailing slash goes to the one without it", async ()
 })
 
 test("an unknown page a browser opens is a page in its language that stays out of search results", async () => {
-    for (const [path, lang, heading] of [["/he/nope", "he", "העמוד לא נמצא"], ["/es/blog/nope", "es", "No encontramos esta página"], ["/nope", "en", "Page not found"]]) {
+    for (const [path, lang, heading] of [["/he/nope", "he", "העמוד לא נמצא"], ["/es/blog/nope", "es", "No encontramos esta página"], ["/pt/nope", "pt", "Página não encontrada"], ["/nope", "en", "Page not found"]]) {
         const res = await get(path!, { headers: { accept: "text/html,*/*" } })
         expect(res.status).toBe(404)
         expect(res.headers.get("x-robots-tag")).toBe("noindex")
@@ -163,7 +163,7 @@ test("the guide, pricing and about pages have search titles that name WhatsApp",
 })
 
 test("shared links show a large picture in the page's language", async () => {
-    for (const lang of ["en", "he", "es"]) {
+    for (const lang of ["en", "he", "es", "pt"]) {
         const page = await html(`/${lang}/about`)
         const image = meta(page, "og:image")!
         expect(image).toMatch(new RegExp(`^${SITE}/og/${lang}\\.png\\?v=`))
@@ -179,7 +179,7 @@ test("shared links show a large picture in the page's language", async () => {
 test("the home page says what the service does and links further", async () => {
     const post = "best-ways-to-schedule-whatsapp-messages"
     expect(await Bun.file(`${import.meta.dir}/../blog/${post}/post.json`).exists()).toBe(true)
-    for (const lang of ["en", "he", "es"]) {
+    for (const lang of ["en", "he", "es", "pt"]) {
         const page = await html(`/${lang}`)
         const main = page.slice(page.indexOf("<main"), page.indexOf("</main>"))
         expect(main.match(/<h2/g)).toHaveLength(4)
@@ -190,7 +190,7 @@ test("the home page says what the service does and links further", async () => {
 
 test("each home page names the site and the organization for search engines, and no other page does", async () => {
     const data = (page: string) => [...page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]!))
-    for (const lang of ["en", "he", "es"]) {
+    for (const lang of ["en", "he", "es", "pt"]) {
         const [home, ...more] = data(await html(`/${lang}`))
         expect(more).toEqual([])
         const [site, organization] = home["@graph"]
@@ -208,7 +208,7 @@ test("each home page names the site and the organization for search engines, and
 })
 
 test("the pricing page describes the credit packs as offers, with the prices of its table", async () => {
-    for (const lang of ["en", "he", "es"]) {
+    for (const lang of ["en", "he", "es", "pt"]) {
         const page = await html(`/${lang}/pricing`)
         const data = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]*)<\/script>/)![1]!)
         expect(data["@type"]).toBe("SoftwareApplication")

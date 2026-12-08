@@ -1,0 +1,213 @@
+{
+    "title": "Como agendar mensagens no WhatsApp Business",
+    "description": "As novas mensagens programadas ainda não estão no WhatsApp Business. Veja o que o app oferece e outras formas de agendar e repetir mensagens.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "O novo recurso de envio programado ",
+                {
+                    "b": "não está disponível no WhatsApp Business"
+                },
+                " por enquanto. É o que diz a ",
+                {
+                    "href": "https://faq.whatsapp.com/26520821867570209/",
+                    "text": "página de ajuda do WhatsApp sobre mensagens programadas"
+                },
+                ", em novembro de 2026. Se você toca seu negócio por esse app, veja o que dá para fazer."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "O que o app WhatsApp Business oferece"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "A ",
+                {
+                    "href": "https://whatsappbusiness.com/products/business-app-features/",
+                    "text": "lista de recursos do app Business"
+                },
+                " do WhatsApp inclui transmissões comerciais que podem ser agendadas. Segundo ela, estão disponíveis para usuários qualificados em alguns países, então veja se a sua conta tem."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "O app também tem mensagens de saudação e de ausência. São respostas automáticas para quem escreve para você, não mensagens marcadas para uma data."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Outras formas de agendar uma mensagem"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "SKEDit: pelo celular Android"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O SKEDit é um app Android que ",
+                {
+                    "href": "https://skedit.io/",
+                    "text": "afirma funcionar com o WhatsApp Business"
+                },
+                ". Ele envia pelo seu celular, que precisa estar ligado e online na hora. O plano grátis guarda 5 mensagens na espera; a repetição exige plano pago, a partir de US$ 4,99 por mês (preço dos EUA)."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Blueticks: dentro do WhatsApp Web"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O Blueticks é uma extensão do Chrome que ",
+                {
+                    "href": "https://blueticks.co/pricing",
+                    "text": "afirma ter suporte ao WhatsApp Business"
+                },
+                ", com mensagens únicas e recorrentes. Roda no navegador; enviar com o computador fechado exige o plano Pro."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "A Plataforma oficial do WhatsApp Business"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Empresas que falam com muitos clientes podem usar a API oficial por um provedor como a ",
+                {
+                    "href": "https://www.wati.io/pricing/",
+                    "text": "Wati"
+                },
+                " (a partir de US$ 59 por mês na cobrança anual, mais tarifas por mensagem). Dá mais trabalho para configurar que um app, e é o caminho com suporte para enviar em grande escala."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "berta.co: mensagens recorrentes com o computador desligado"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                " é o nosso serviço. Ele se conecta ao seu número como um dispositivo conectado, como o WhatsApp Web, e envia dos nossos servidores. Dá para enviar uma vez em qualquer data futura ou repetir de hora em hora até uma vez por ano, por exemplo o lembrete semanal de uma aula ou o aviso mensal de pagamento. Um só modelo preenche o nome de cada contato, e também dá para agendar para grupos."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Um crédito envia uma mensagem. Uma conta nova ganha ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos grátis, e não há assinatura. Uma conta pode enviar ",
+                {
+                    "var": "base_daily_messages"
+                },
+                " mensagens em 24 horas, a menos que você compre mais espaço. Até a primeira compra, as mensagens terminam com \"berta.co\". Veja os ",
+                {
+                    "href": "/pt/pricing",
+                    "text": "preços"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Vale saber:"
+                },
+                " o berta.co não é um produto oficial do WhatsApp e não usa a API oficial. A configuração é no computador. Não podemos garantir que todo número do WhatsApp Business se conecte, então conecte o seu e envie algumas mensagens com os créditos grátis antes de depender dele."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/pt/dash",
+            "text": [
+                "Teste com ",
+                {
+                    "var": "free_credits"
+                },
+                " mensagens grátis"
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Qual escolher?"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Transmissões, se a sua conta permite agendar:"
+                    },
+                    " ",
+                    "o próprio app WhatsApp Business."
+                ],
+                [
+                    {
+                        "b": "Tudo no celular Android:"
+                    },
+                    " ",
+                    "SKEDit."
+                ],
+                [
+                    {
+                        "b": "Tudo no WhatsApp Web:"
+                    },
+                    " ",
+                    "Blueticks."
+                ],
+                [
+                    {
+                        "b": "Lembretes recorrentes sem deixar nada ligado:"
+                    },
+                    " ",
+                    "berta.co."
+                ],
+                [
+                    {
+                        "b": "Grandes volumes:"
+                    },
+                    " ",
+                    "a Plataforma Business oficial."
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Ferramentas que não fazem parte do WhatsApp nem da API oficial, a nossa incluída, não são endossadas pelo WhatsApp, e o WhatsApp pode restringir números que considere abusivos. Para um negócio que depende do número, isso pesa: escreva só para quem espera ouvir de você."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Para o WhatsApp pessoal e uma comparação lado a lado, veja ",
+                {
+                    "href": "/pt/blog/best-ways-to-schedule-whatsapp-messages",
+                    "text": "as melhores formas de agendar mensagens no WhatsApp"
+                },
+                "."
+            ]
+        }
+    ]
+}

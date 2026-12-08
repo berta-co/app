@@ -1,0 +1,578 @@
+{
+    "title": "Como agendar mensagens no WhatsApp: 6 formas (2026)",
+    "description": "Agende mensagens no WhatsApp com o novo recurso do próprio app ou com outra ferramenta. Compare 6 opções: repetição, limites e preços.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "Agora dá para agendar uma mensagem dentro do próprio WhatsApp: ",
+                {
+                    "b": "toque e segure o botão de enviar"
+                },
+                " e escolha data e hora até 14 dias à frente. Se você precisa que a mensagem se ",
+                {
+                    "b": "repita"
+                },
+                ", como um parabéns todo ano ou um lembrete semanal, ou que saia mais para frente, vai precisar de outra ferramenta. Veja seis opções e para que serve cada uma."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Uma delas é nossa, o ",
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                ". As informações sobre as outras vêm das páginas dos próprios fabricantes, com links abaixo, em novembro de 2026. Preços e recursos mudam, então confira antes de escolher."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Comparação rápida"
+        },
+        {
+            "type": "table",
+            "head": [
+                "Opção",
+                "Ideal para",
+                "Mensagens recorrentes",
+                "O que precisa ficar ligado",
+                "Preço"
+            ],
+            "rows": [
+                [
+                    "Mensagens programadas do WhatsApp",
+                    "Uma mensagem única nos próximos 14 dias",
+                    "O WhatsApp não menciona",
+                    "Nada, nem o celular",
+                    "Nenhum preço anunciado"
+                ],
+                [
+                    "berta.co",
+                    "Aniversários e lembretes recorrentes",
+                    "De hora em hora a anual",
+                    "Nenhum computador",
+                    [
+                        {
+                            "var": "free_credits"
+                        },
+                        " mensagens grátis, depois a partir de US$ 19 por 100"
+                    ]
+                ],
+                [
+                    "SKEDit",
+                    "Quem usa Android",
+                    "Sim, nos planos pagos",
+                    "O celular Android, online",
+                    "Plano grátis, Pro US$ 4,99/mês"
+                ],
+                [
+                    "Blueticks",
+                    "Quem trabalha no WhatsApp Web",
+                    "Sim",
+                    "Chrome (exceto no Pro)",
+                    "Plano grátis, a partir de US$ 9/mês"
+                ],
+                [
+                    "Atalhos da Apple",
+                    "Quem gosta de fuçar no iPhone",
+                    "Automações por horário",
+                    "Seu iPhone",
+                    "Já vem no iPhone"
+                ],
+                [
+                    "Wati",
+                    "Empresas na API oficial",
+                    "Consulte a Wati",
+                    "Serviço na nuvem",
+                    "A partir de US$ 59/mês, cobrança anual"
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "1. Mensagens programadas do próprio WhatsApp"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O WhatsApp ",
+                {
+                    "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages",
+                    "text": "anunciou as mensagens programadas"
+                },
+                " em 25 de novembro de 2026. É o jeito mais simples de enviar uma mensagem depois:"
+            ]
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                "Abra uma conversa individual ou em grupo e escreva a mensagem.",
+                "Toque e segure o botão de enviar.",
+                "Escolha a data e a hora em que ela deve chegar."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "O que o recurso oferece, segundo o WhatsApp:"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    "Dá para agendar de ",
+                    {
+                        "b": "10 minutos a 14 dias"
+                    },
+                    " de antecedência."
+                ],
+                "Funciona com texto, fotos e vídeos, em conversas individuais e em grupo.",
+                "A mensagem é enviada mesmo com o celular desligado ou sem bateria, e continua com criptografia de ponta a ponta.",
+                "Você pode ver as mensagens que ainda vão sair e apagá-las."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "O recurso está sendo liberado ao longo das próximas semanas, então talvez você ainda não o tenha. O anúncio não fala em mensagens recorrentes, e 14 dias é pouco para um aniversário do mês que vem ou um cumprimento anual."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Escolha se"
+                },
+                " você quer enviar uma única mensagem em breve, sem outro serviço."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "2. berta.co: mensagens recorrentes do seu próprio número"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                " é um app web para as mensagens que você não quer ter que lembrar: aniversários 🎂, eventos 🎉 e lembretes ⏰. Elas saem do seu próprio número do WhatsApp."
+            ]
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Qualquer data futura, uma vez ou repetindo:"
+                    },
+                    " de hora em hora, diária, semanal, mensal ou anual, por um número de vezes ou até você parar."
+                ],
+                [
+                    {
+                        "b": "Modelos personalizados:"
+                    },
+                    " escreva a mensagem uma vez com ",
+                    {
+                        "code": "{{first_name}}"
+                    },
+                    " e cada contato recebe com o próprio nome. Um modelo pode ter imagem."
+                ],
+                [
+                    {
+                        "b": "Grupos do WhatsApp:"
+                    },
+                    " importe os grupos em que seu número está e agende mensagens como para um contato. Grupos em que só admins enviam, e você não é um, não podem ser adicionados."
+                ],
+                [
+                    {
+                        "b": "Nada para deixar aberto:"
+                    },
+                    " nossos servidores enviam as mensagens, então o computador pode ficar desligado. Se o WhatsApp desconectar o dispositivo, avisamos por e-mail."
+                ],
+                [
+                    {
+                        "b": "Importação de contatos:"
+                    },
+                    " traga nomes e telefones do Google Contatos."
+                ],
+                [
+                    {
+                        "b": "Tudo registrado:"
+                    },
+                    " veja o que está planejado, o que foi enviado e o que falhou. Se o seu número não conseguir se conectar, há novas tentativas, e uma mensagem com mais de ",
+                    {
+                        "var": "stale_hours"
+                    },
+                    " hora de atraso não é enviada."
+                ],
+                [
+                    {
+                        "b": "Assistentes de IA:"
+                    },
+                    " agende mensagens pedindo ao ",
+                    {
+                        "href": "/pt/blog/send-schedule-whatsapp-messages-chatgpt",
+                        "text": "ChatGPT"
+                    },
+                    ", ao Claude ou a outro assistente compatível com MCP."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Como agendar uma mensagem recorrente com o berta"
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                [
+                    {
+                        "href": "/pt/dash",
+                        "text": "Entre com o Google"
+                    },
+                    " em um computador."
+                ],
+                "Adicione um dispositivo e escaneie o código QR com o celular, como no WhatsApp Web.",
+                "Adicione um contato e escreva um modelo de mensagem.",
+                "Na aba Agendamentos, escolha o modelo e o contato, a frequência e quando."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O ",
+                {
+                    "href": "/pt/guide",
+                    "text": "guia"
+                },
+                " mostra cada passo. É aqui que você faz um parabéns se repetir todo ano, e esta é a lista de agendamentos onde ele aparece:"
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "done"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Preço:"
+                },
+                " um crédito envia uma mensagem. Uma conta nova ganha ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos grátis; depois, os pacotes começam em US$ 19 por 100 mensagens. Não há assinatura, os créditos não expiram e mensagens com falha são grátis. Até a primeira compra, as mensagens terminam com \"berta.co\". A conta começa com ",
+                {
+                    "var": "base_contacts"
+                },
+                " contatos e ",
+                {
+                    "var": "base_schedules"
+                },
+                " agendamentos ativos, pode enviar ",
+                {
+                    "var": "base_daily_messages"
+                },
+                " mensagens em 24 horas, e cada limite pode ser ampliado com um adicional de pagamento único de US$ ",
+                {
+                    "var": "addon_price"
+                },
+                ". Veja os ",
+                {
+                    "href": "/pt/pricing",
+                    "text": "preços"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Vale saber:"
+                },
+                " A configuração é feita no computador (no celular o painel é somente leitura). Não é um produto oficial do WhatsApp, e contas novas podem entrar numa lista de espera quando as vagas acabam."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Escolha se"
+                },
+                " você quer mensagens que se repetem ou que saem daqui a semanas ou meses, sem deixar um aparelho ligado."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/pt/dash",
+            "text": [
+                "Comece grátis com ",
+                {
+                    "var": "free_credits"
+                },
+                " mensagens"
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "3. SKEDit: agendamento no celular Android"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O SKEDit é um app Android que ",
+                {
+                    "href": "https://skedit.io/facts/",
+                    "text": "abre o WhatsApp no celular e envia a mensagem"
+                },
+                " usando o serviço de acessibilidade do Android. O celular precisa estar ligado e online na hora marcada, e não há app para iPhone. Ele também agenda outras coisas, como SMS e e-mail."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Preço:"
+                },
+                " o plano grátis guarda até 5 mensagens na espera, com um destinatário cada, e a repetição é paga. ",
+                {
+                    "href": "https://skedit.io/plans/",
+                    "text": "O Pro custa US$ 4,99 por mês ou US$ 26,99 por ano, e o Max US$ 8,99 por mês"
+                },
+                " (preços dos EUA)."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Escolha se"
+                },
+                " você usa Android e o celular está sempre carregado e conectado."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "4. Blueticks: extensão do Chrome para o WhatsApp Web"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O Blueticks adiciona agendamento ao WhatsApp Web, com ",
+                {
+                    "href": "https://blueticks.co/guides/scheduler",
+                    "text": "mensagens únicas e recorrentes"
+                },
+                ". Na maioria dos planos, as mensagens só saem com o WhatsApp Web aberto no Chrome do computador. Para enviar com ele desligado, é preciso o plano Pro."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Preço:"
+                },
+                " o plano grátis guarda ",
+                {
+                    "href": "https://blueticks.co/guides/academy/free-or-pro",
+                    "text": "até 3 mensagens na espera"
+                },
+                ". ",
+                {
+                    "href": "https://blueticks.co/",
+                    "text": "O Basic custa US$ 9 por usuário ao mês e o Pro US$ 50"
+                },
+                ", com valores menores na cobrança anual."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Escolha se"
+                },
+                " seu computador fica ligado no expediente e você quer agendar dentro do WhatsApp Web."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "5. Atalhos da Apple: faça você mesmo no iPhone"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O app Atalhos do iPhone consegue ",
+                {
+                    "href": "https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios",
+                    "text": "executar uma automação em um horário definido"
+                },
+                ", e algumas rodam sem pedir confirmação. Você monta o atalho, com uma ação do WhatsApp para enviar a mensagem. Se ela sai sem nenhum toque depende da ação e das suas configurações, então teste antes de confiar."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Escolha se"
+                },
+                " você gosta de montar automações e consegue conferir se rodaram."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "6. Wati: para empresas na Plataforma do WhatsApp Business"
+        },
+        {
+            "type": "paragraph",
+            "text": "A Wati é um serviço de mensagens para empresas baseado na API oficial do WhatsApp, com caixa de entrada em equipe, disparos e automação. É feita para empresas falarem com clientes, não para cumprimentos pessoais."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Preço:"
+                },
+                " ",
+                {
+                    "href": "https://www.wati.io/pricing/",
+                    "text": "a partir de US$ 59 por mês na cobrança anual"
+                },
+                ", com 7 dias de teste. As tarifas por mensagem do WhatsApp são à parte."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Escolha se"
+                },
+                " você cuida das mensagens a clientes de uma empresa e precisa da API oficial."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Qual agendador de WhatsApp usar?"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Uma mensagem nas próximas duas semanas:"
+                    },
+                    " as mensagens programadas do próprio WhatsApp."
+                ],
+                [
+                    {
+                        "b": "Aniversários, datas especiais e lembretes semanais ou mensais:"
+                    },
+                    " ",
+                    {
+                        "href": "/pt",
+                        "text": "berta.co"
+                    },
+                    "."
+                ],
+                [
+                    {
+                        "b": "Tudo pelo celular Android:"
+                    },
+                    " SKEDit."
+                ],
+                [
+                    {
+                        "b": "Tudo dentro do WhatsApp Web:"
+                    },
+                    " Blueticks."
+                ],
+                [
+                    {
+                        "b": "Campanhas a clientes de uma empresa:"
+                    },
+                    " um provedor da API oficial, como a Wati."
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Serviços que não fazem parte do WhatsApp nem da API oficial, o berta incluído, não são endossados pelo WhatsApp, e o WhatsApp pode restringir números que considere abusivos. Envie só para quem espera receber sua mensagem."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Perguntas frequentes"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Dá para agendar mensagem no WhatsApp?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Sim. O WhatsApp está liberando as mensagens programadas: toque e segure o botão de enviar e escolha data e hora entre 10 minutos e 14 dias à frente."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Por que a opção de agendar não aparece no meu WhatsApp?"
+        },
+        {
+            "type": "paragraph",
+            "text": "O recurso foi anunciado com liberação global ao longo de várias semanas. Atualize o WhatsApp e veja de novo mais tarde."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Como agendar uma mensagem com mais de 14 dias de antecedência?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Use um serviço de agendamento. No ",
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                " você escolhe qualquer data futura, e um parabéns anual continua saindo todo ano."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "O WhatsApp envia mensagem automática toda semana ou todo ano?"
+        },
+        {
+            "type": "paragraph",
+            "text": "O anúncio do WhatsApp não fala em repetição. berta.co, SKEDit e Blueticks oferecem agendamentos recorrentes."
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "O celular precisa estar ligado para a mensagem agendada sair?"
+        },
+        {
+            "type": "paragraph",
+            "text": "Não nas mensagens programadas do WhatsApp, e o berta envia dos próprios servidores. Apps que enviam pelo celular, como o SKEDit, precisam dele ligado e online."
+        }
+    ]
+}

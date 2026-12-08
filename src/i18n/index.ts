@@ -3,7 +3,7 @@
 // Strings marked "HTML" are trusted, hand-written markup that the server renders with raw().
 import type { FeedbackTypeName } from "../../db"
 
-export type Lang = "en" | "he" | "es"
+export type Lang = "en" | "he" | "es" | "pt"
 
 export type TabId = "setup" | "contacts" | "groups" | "templates" | "scheduling" | "queue" | "analytics" | "usage" | "referral"
 /** The sections of the guide page: one per dashboard tab (same id), between the intro and the MCP setup. */

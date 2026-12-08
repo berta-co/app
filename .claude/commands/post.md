@@ -32,7 +32,7 @@ Read `docs/blog-migration.md`, `docs/blog-post.schema.json` and `src/blog/folder
     - `title` with the search words; `description` at most `BLOG_DESCRIPTION_MAX` characters.
     - Numbers from `src/limits.ts` are `{"var": …}` wherever a variable exists.
     - Internal links point to `/<lang>/…`; link to related posts.
-    - Translations read as if written in that language, not word for word. Use the same terms as `src/i18n/<lang>.ts` (menu and button names exactly), and the market's sample names and phone numbers. Spanish follows the glossary at the top of `es.ts`. In Hebrew wrap phone numbers, `@berta` and similar in `{"ltr": …}`.
+    - Translations read as if written in that language, not word for word. Use the same terms as `src/i18n/<lang>.ts` (menu and button names exactly), and the market's sample names and phone numbers. Spanish and Portuguese follow the glossaries at the top of `es.ts` and `pt.ts`. In Hebrew wrap phone numbers, `@berta` and similar in `{"ltr": …}`.
     - Pictures only where they help. Reuse a walkthrough from `walkthrough/scripts/` (`shot` for one step, `slideshow` for all). A new one needs words for every language and adds files to the repo (`walkthrough/README.md`): ask first.
 5. **Social picture.** `blog/<slug>/social.png`, exactly 1200×630, in English (all languages share it): the post's short title in the style of `assets/banner.html`. Write `blog/<slug>/social.html`, then:
 

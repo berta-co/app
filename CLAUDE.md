@@ -64,11 +64,11 @@ Monitoring (`docs/monitoring.md`): `/healthz` (process only), `/healthz/deep` (d
 - **Billing** (`src/billing.ts`, Dodo): checkout `/dash/checkout/:sku` in an overlay, webhook `/webhooks/dodo`, both fulfil idempotently by payment id. Product ids in `config.ts`; live only with `NODE_ENV=production` and `DODO_ENV=live`. Add-ons are one-time payments and the UI must say so.
 - **Footer** (`src/footer.ts`): `berta.co` is appended to messages until a non-refunded purchase (not to the device test).
 
-## i18n (en, he, es)
+## i18n (en, he, es, pt)
 
-- `src/i18n/index.ts` `Translation` holds all user strings, `dir`, `locale`, `describe`, default content; add every string to `en`, `he`, `es` (`i18n.test.ts` checks shape; Spanish glossary atop `es.ts`). `html` strings are trusted markup (`{prefix}`, `{box:<id>}`, `{slideshow}`, `{walkthrough:<id>}`). New language: `/translate`.
+- `src/i18n/index.ts` `Translation` holds all user strings, `dir`, `locale`, `describe`, default content; add every string to `en`, `he`, `es`, `pt` (`i18n.test.ts` checks shape; Spanish and Portuguese glossaries atop `es.ts`, `pt.ts`). `html` strings are trusted markup (`{prefix}`, `{box:<id>}`, `{slideshow}`, `{walkthrough:<id>}`). New language: `/translate`.
 - Pages are `/<lang>/…` (plain `/:lang` mounted after unprefixed routes; a regex param breaks Hono's router); unprefixed page URLs redirect. API, MCP, OAuth, webhooks, login/logout, static and `/dash/*` JSON stay unprefixed. CSS uses logical properties.
-- English only: privacy, terms, OAuth consent, ChatGPT screenshots, API errors (UI maps codes). Spanish social posts: `private/social/es.md`.
+- English only: privacy, terms, OAuth consent, ChatGPT screenshots, API errors (UI maps codes). Spanish and Portuguese social posts: `private/social/es.md`, `pt.md`.
 
 ## Feedback and alerts
 

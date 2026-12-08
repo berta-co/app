@@ -1,0 +1,300 @@
+{
+    "title": "rrule.js: como uma regra podia travar nosso servidor",
+    "description": "Como o berta.co usa RRULE para repetir mensagens, por que uma regra sem resultado podia travar o servidor com rrule.js e como resolvemos.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "Com o rrule.js 2.8.1, uma regra de recorrência que nunca acontece, como \"todo dia de fevereiro, no dia 30\", não falha rápido. A biblioteca procura dia após dia até o ano 9999, e enquanto isso nada mais roda naquela thread JavaScript. O ",
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                ", nosso serviço para agendar mensagens no WhatsApp, passava as regras dos usuários direto para essa busca. Por alguns dias em novembro de 2026, um usuário logado podia parar nosso servidor web com um único pedido. Corrigimos em 26 de novembro de 2026. Foi isto que aconteceu."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "O que é uma RRULE"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "RRULE é a linha que os calendários usam para dizer como algo se repete. Vem do padrão iCalendar, ",
+                {
+                    "href": "https://datatracker.ietf.org/doc/html/rfc5545#section-3.3.10",
+                    "text": "RFC 5545"
+                },
+                ". Alguns exemplos:"
+            ]
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Uma vez"
+                    },
+                    " ",
+                    {
+                        "code": "FREQ=DAILY;COUNT=1"
+                    }
+                ],
+                [
+                    {
+                        "b": "Todo domingo"
+                    },
+                    " ",
+                    {
+                        "code": "FREQ=WEEKLY;BYDAY=SU"
+                    }
+                ],
+                [
+                    {
+                        "b": "A cada duas semanas"
+                    },
+                    " ",
+                    {
+                        "code": "FREQ=WEEKLY;INTERVAL=2"
+                    }
+                ],
+                [
+                    {
+                        "b": "Primeira segunda-feira de cada mês"
+                    },
+                    " ",
+                    {
+                        "code": "FREQ=MONTHLY;BYDAY=1MO"
+                    }
+                ],
+                [
+                    {
+                        "b": "Último dia de cada mês"
+                    },
+                    " ",
+                    {
+                        "code": "FREQ=MONTHLY;BYMONTHDAY=-1"
+                    }
+                ],
+                [
+                    {
+                        "b": "Todo ano na data de início"
+                    },
+                    " ",
+                    {
+                        "code": "FREQ=YEARLY"
+                    }
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Como o berta.co usa regras de recorrência"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "No berta, cada agendamento é um início mais uma RRULE. O formulário do painel escreve a regra para você. Um assistente de IA conectado por ",
+                {
+                    "href": "/pt/guide#mcp",
+                    "text": "MCP"
+                },
+                " também pode escrever, incluindo repetições que o formulário não oferece, como a cada tantas horas."
+            ]
+        },
+        {
+            "type": "shot",
+            "walkthrough": "schedule",
+            "step": "when"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Hora local."
+                    },
+                    " O início é salvo como horário local e a regra é calculada no seu fuso, então uma mensagem das 9:00 continua às 9:00 quando o horário de verão começa ou termina."
+                ],
+                [
+                    {
+                        "b": "Um passo por vez."
+                    },
+                    " Para cada agendamento ativo calculamos só a próxima data e salvamos em UTC. Um processo em segundo plano envia na hora certa, e então calculamos a seguinte."
+                ],
+                [
+                    {
+                        "b": "Valem as regras do calendário."
+                    },
+                    " Uma mensagem no dia 31 pula os meses mais curtos, e uma em 29 de fevereiro só sai em anos bissextos. Para o fim de cada mês, use o último dia."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "O bug: uma busca sem fim"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Usávamos o ",
+                {
+                    "href": "https://github.com/jkbrzt/rrule",
+                    "text": "rrule.js"
+                },
+                ", uma biblioteca popular de RRULE para JavaScript. Antes de salvar um agendamento, o servidor conferia se ela conseguia ler a regra e pedia a próxima data, para recusar agendamentos que nunca enviariam."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "Para achar essa data, a biblioteca percorre o calendário e testa cada dia contra a regra. Ela para quando encontra resultados suficientes ou depois do ano 9999. Se nenhum dia serve, são cerca de 2,9 milhões de dias numa regra diária. No nosso computador de desenvolvimento, responder \"não há próxima data\" para 30 de fevereiro levava uns 8 segundos."
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Uma data final na regra (",
+                {
+                    "code": "UNTIL"
+                },
+                ") não ajuda: a versão 2.8.1 só a compara com dias que batem. O mesmo vale para a data final passada a ",
+                {
+                    "code": "between()"
+                },
+                ", e para o callback que interrompe a busca, chamado só quando há resultado."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O JavaScript roda isso em uma única thread, e nosso servidor web é um processo só. Enquanto buscava, todos os outros visitantes esperavam. Uma sequência de pedidos assim poderia ter deixado o site sem responder. Outras combinações nem chegam a terminar; há relatos de loops infinitos no ",
+                {
+                    "href": "https://github.com/jkbrzt/rrule/issues",
+                    "text": "issue tracker"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "O parser também era generoso. Aceitava intervalo negativo, mês 13 e dia 32, e lia uma data final no mês 13 como uma data do ano seguinte. Nosso processo em segundo plano usava a mesma busca para planejar mensagens, sem nada que impedisse um agendamento quebrado de segurar os outros."
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "A correção: a biblioteca lê, nosso código procura"
+        },
+        {
+            "type": "paragraph",
+            "text": "Não dava para limitar a busca da biblioteca por fora, então paramos de usá-la. Agora o rrule.js só lê o texto da regra. Todo o resto é um pequeno módulo nosso:"
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Lista de permitidos."
+                    },
+                    " Só ",
+                    {
+                        "code": "FREQ"
+                    },
+                    ", ",
+                    {
+                        "code": "INTERVAL"
+                    },
+                    ", ",
+                    {
+                        "code": "COUNT"
+                    },
+                    ", ",
+                    {
+                        "code": "UNTIL"
+                    },
+                    ", ",
+                    {
+                        "code": "BYDAY"
+                    },
+                    ", ",
+                    {
+                        "code": "BYMONTHDAY"
+                    },
+                    ", ",
+                    {
+                        "code": "BYMONTH"
+                    },
+                    " e ",
+                    {
+                        "code": "WKST"
+                    },
+                    " são aceitos, cada valor dentro de uma faixa conferida. A repetição mais frequente é de hora em hora. Todo o resto é recusado com o motivo."
+                ],
+                [
+                    {
+                        "b": "Busca com limite."
+                    },
+                    " Examina no máximo 20.000 dias, uns 55 anos de uma regra diária, e desiste. Regras como a de cima agora terminam em milissegundos. O preço: uma data mais distante que isso é tratada como inexistente."
+                ],
+                [
+                    {
+                        "b": "Quatro respostas, nenhuma exceção."
+                    },
+                    " Data encontrada, regra encerrada, busca abandonada ou regra inválida. Um agendamento salvo com regra que não funciona é parado, recebemos um alerta e os demais são planejados normalmente."
+                ],
+                [
+                    {
+                        "b": "Testes contra a biblioteca."
+                    },
+                    " Para as regras suportadas que têm resultado, um teste compara nossas datas com as do rrule.js em mais de 2.000 casos. Outro falha se algum outro arquivo passar a usar a biblioteca."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Se você usa rrule.js"
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                [
+                    "Trate a regra de um usuário como entrada não confiável. Um ",
+                    {
+                        "code": "parseString"
+                    },
+                    " bem-sucedido não significa que a regra faz sentido ou é segura de calcular."
+                ],
+                "Aceite só as partes de que seu produto precisa e confira cada valor como foi escrito.",
+                "Limite o tempo de busca. Rode onde você possa interromper, como uma worker thread com tempo máximo, ou escreva uma busca com teto, como fizemos.",
+                "Garanta que um registro ruim não pare uma tarefa que processa os de todo mundo.",
+                [
+                    "Veja a situação do projeto. Em novembro de 2026, a versão mais recente é a 2.8.1, de novembro de 2023, e o ",
+                    {
+                        "href": "https://github.com/jkbrzt/rrule#readme",
+                        "text": "README"
+                    },
+                    " diz que a biblioteca está em manutenção e indica outra para projetos novos, a rrule-temporal. Não a testamos."
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Quer agendar mensagens sem escrever regras? ",
+                {
+                    "href": "/pt/guide",
+                    "text": "O guia"
+                },
+                " mostra como o berta funciona, e há também um artigo sobre ",
+                {
+                    "href": "/pt/blog/send-schedule-whatsapp-messages-chatgpt",
+                    "text": "como agendar mensagens do WhatsApp pelo ChatGPT"
+                },
+                "."
+            ]
+        }
+    ]
+}

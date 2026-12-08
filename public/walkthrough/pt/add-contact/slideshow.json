@@ -1,0 +1,174 @@
+{
+  "title": "Adicionar um contato",
+  "slides": [
+    {
+      "id": "fill",
+      "image": "nLVPUPcjdTlEN1GN.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "Na aba Contatos, preencha Nome, Sobrenome (opcional) e Telefone com o código do país e aperte Adicionar.",
+      "caption": "Na aba <b>Contatos</b>, preencha <b>Nome</b>, <b>Sobrenome</b> (opcional) e <b>Telefone</b> com o código do país e aperte <b>Adicionar</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.0997,
+            0.1647
+          ],
+          "zoom": 2.3377
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0094,
+            0.1406,
+            0.1805,
+            0.0481
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.3232,
+            0.4193
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 400,
+          "text": "Ana",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "box": [
+            0.2477,
+            0.392,
+            0.1509,
+            0.0545
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5400,
+          "duration": 1400,
+          "center": [
+            0.4803,
+            0.4193
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 7000,
+          "duration": 400,
+          "text": "Silva",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "box": [
+            0.4048,
+            0.392,
+            0.1509,
+            0.0545
+          ]
+        },
+        {
+          "type": "view",
+          "at": 7750,
+          "duration": 1400,
+          "center": [
+            0.6374,
+            0.4193
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "type",
+          "at": 9350,
+          "duration": 980,
+          "text": "+5511912345678",
+          "size": 0.01172,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.01141,
+          "box": [
+            0.5619,
+            0.392,
+            0.1509,
+            0.0545
+          ]
+        },
+        {
+          "type": "view",
+          "at": 10680,
+          "duration": 1400,
+          "center": [
+            0.8596,
+            0.4193
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 12280,
+          "duration": 800,
+          "from": [
+            0.7314,
+            0.292
+          ],
+          "to": [
+            0.8214,
+            0.392
+          ],
+          "seed": 11
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "MsgvUEs9snE3iwaT.avif",
+      "width": 2560,
+      "height": 1600,
+      "alt": "O contato é salvo e aparece na lista abaixo.",
+      "caption": "O contato é salvo e aparece na lista abaixo.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5727,
+            0.5629
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.2477,
+            0.5389,
+            0.65,
+            0.048
+          ],
+          "seed": 14
+        }
+      ]
+    }
+  ]
+}

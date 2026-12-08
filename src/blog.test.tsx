@@ -14,7 +14,7 @@ setDefaultTimeout(60_000)
 const html = async (path: string) => await (await app.request(path)).text()
 
 test("the footer links to the YouTube channel, LinkedIn and the Facebook page", async () => {
-    for (const lang of ["en", "he", "es"]) {
+    for (const lang of ["en", "he", "es", "pt"]) {
         const page = await html(`/${lang}/about`)
         expect(page).toContain('href="https://www.youtube.com/@berta-co"')
         expect(page).toContain('aria-label="YouTube"')
