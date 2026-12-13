@@ -13,7 +13,7 @@ const SURVEYS = { en, es, he, pt } as unknown as Record<Lang, { questions: Surve
 /** The code and QR text shown (neither pairs anything). */
 export const DUMMY_CODE = "ABCD-EFGH"
 export const DUMMY_QR = "https://berta.co/dummy-onboarding"
-export const DUMMY_PHONE = "+1 555 010 0199"
+export const DUMMY_PHONE = "15550100199"
 
 export type DummyOptions = {
     lang: Lang
