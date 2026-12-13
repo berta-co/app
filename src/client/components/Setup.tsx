@@ -4,7 +4,6 @@ import { env } from "../env"
 import { useReadOnly } from "../read-only"
 import { switchHref, tr } from "../i18n"
 import { CONNECT_APPS, claudeCodeCommand } from "../../connect"
-import { isSetUp } from "../derived"
 import { Devices } from "./Devices"
 import { langs, LANGS } from "../../i18n/langs"
 import { stores } from "../stores"
@@ -105,13 +104,11 @@ function Apps() {
     )
 }
 
-/** The timezone, devices and the AI assistants (which can pair a device); the only tab open until a device was paired. */
+/** The timezone, devices and the AI assistants (which can pair a device). */
 export function Setup() {
     const t = tr()
-    const setUp = isSetUp(stores.devices.use().data ?? [])
     return (
         <>
-            {!setUp && <p class="setup-needed" role="status">{t.dash.setupNeeded}</p>}
             <Timezone />
             <Devices />
             <Connections />

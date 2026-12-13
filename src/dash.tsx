@@ -8,7 +8,7 @@ import { bootJson } from "./boot"
 import { reportChanges } from "./changes"
 import { recordingFor } from "./recording"
 import { ADDONS, PACKS, dodoMode } from "./billing"
-import { dashData, getApps, getCreditPacks, getCreditsView, getLimitsView } from "./dash-data"
+import { dashData, getApps, getCreditPacks, getCreditsView, getLimitsView, getOnboardingDetail, reportOnboarding } from "./dash-data"
 import { Layout } from "./layout"
 import { ADDON, LOW_CREDITS } from "./limits"
 import { LoggedOutPage } from "./login"
@@ -89,7 +89,7 @@ dashPage.get("/", async (c) => {
     // same host (routed by path); locally the worker listens on its own port.
     const wsUrl = secure ? `wss://${url.host}/wa/pair` : `ws://${url.hostname}:${config.wa.wsPort}/wa/pair`
     const { timezone_set } = await db.selectFrom("users").select("timezone_set").where("user_id", "=", user_id).executeTakeFirstOrThrow()
-    const [me, devices, apps, contacts, groups, templates, schedules, group_schedules, credits, credit_packs, limits] = await Promise.all([
+    const [me, devices, apps, contacts, groups, templates, schedules, group_schedules, credits, credit_packs, limits, onboardingDetail] = await Promise.all([
         getTimezone(user_id),
         listDevices(user_id, base),
         getApps(user_id),
@@ -101,8 +101,11 @@ dashPage.get("/", async (c) => {
         getCreditsView(user_id),
         getCreditPacks(user_id),
         getLimitsView(user_id),
+        getOnboardingDetail(user_id),
     ])
-    const boot = { me, devices, apps, contacts, groups, templates, schedules, group_schedules, credits, credit_packs, limits, env: { lang, wsUrl, firebase: config.firebase, dodoMode: dodoMode(), mcpUrl: resourceUrl(c), packs: PACKS, addons: ADDONS, addonPriceUsd: ADDON.priceUsd, lowCredits: LOW_CREDITS, detectTimezone: !timezone_set, recording: recordingFor(c), assets: { logo: asset("/logo.svg"), qrcode: asset("/qrcode.mjs"), firebaseSdk: asset("/firebase-messaging.js"), claude: asset("/icon/claude.svg") } } }
+    const { view: onboarding, newlyPaired, newlyDone } = onboardingDetail
+    reportOnboarding(c, { newlyPaired, newlyDone })
+    const boot = { me, devices, apps, contacts, groups, templates, schedules, group_schedules, credits, credit_packs, limits, onboarding, env: { lang, wsUrl, firebase: config.firebase, dodoMode: dodoMode(), mcpUrl: resourceUrl(c), packs: PACKS, addons: ADDONS, addonPriceUsd: ADDON.priceUsd, lowCredits: LOW_CREDITS, detectTimezone: !timezone_set, recording: recordingFor(c), assets: { logo: asset("/logo.svg"), qrcode: asset("/qrcode.mjs"), firebaseSdk: asset("/firebase-messaging.js"), claude: asset("/icon/claude.svg") } } }
     return c.html(
         <Layout title={t.pageTitle(t.common.dash)} path="/dash" lang={lang} app>
             <div id="root"></div>

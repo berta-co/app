@@ -254,19 +254,19 @@ test("the admin page offers test events and says whether this visit would be rep
     })
 })
 
-test("sending test events sends both with the code, and shows Meta's answer", async () => {
+test("sending test events sends every kind with the code, and shows Meta's answer", async () => {
     setMeta((async (url: string, init: RequestInit) => {
         calls.push({ url, body: JSON.parse(String(init.body)) })
-        return Response.json({ events_received: 2 })
+        return Response.json({ events_received: 9 })
     }) as unknown as typeof fetch)
     await asAdmin(async (cookie) => {
         // From Europe too: it is the admin's own visit, sent on their request.
         const res = await testForm(cookie, { code: " TEST74627 " })
         expect(res.status).toBe(200)
-        expect(await res.text()).toContain("Meta received 2 events")
+        expect(await res.text()).toContain("Meta received 9 events")
         expect(calls).toHaveLength(1)
         expect(calls[0]!.body.test_event_code).toBe("TEST74627")
-        expect(calls[0]!.body.data.map((e: any) => e.event_name)).toEqual(["PageView", "CompleteRegistration", "DevicePaired", "ContactCreated", "TemplateCreated", "ScheduleCreated"])
+        expect(calls[0]!.body.data.map((e: any) => e.event_name)).toEqual(["PageView", "CompleteRegistration", "DevicePaired", "ContactCreated", "TemplateCreated", "ScheduleCreated", "OnboardingQuestionnaire", "OnboardingTest", "OnboardingDone"])
         expect(calls[0]!.body.data[0].user_data).toMatchObject({ client_ip_address: "203.0.113.7", client_user_agent: CHROME, fbc: expect.stringMatching(/^fb\.1\.\d{13}\.admin_test$/) })
         expect(testCookie(res)).toContain("TEST74627")
         expect(res.headers.getSetCookie().join()).toContain("Max-Age=3600")

@@ -23,7 +23,7 @@ test("the dashboard is a thin shell: a mount point, the embedded initial state a
     expect(html).toMatch(/src="\/build\/main\.js(\?v=[0-9A-Za-z]{16})?"/)
     expect(html).not.toContain("private_key") // only the public web config reaches the page
     const boot = bootOf(html)
-    expect(Object.keys(boot).sort()).toEqual(["apps", "contacts", "credit_packs", "credits", "devices", "env", "group_schedules", "groups", "limits", "me", "schedules", "templates"])
+    expect(Object.keys(boot).sort()).toEqual(["apps", "contacts", "credit_packs", "credits", "devices", "env", "group_schedules", "groups", "limits", "me", "onboarding", "schedules", "templates"])
     expect(boot.me).toEqual({ timezone: "UTC" })
     expect(boot.credits).toEqual({ balance: 42, granted: 42, low: false, sent_30d: 0, days_left: null, footer: true })
     expect(boot.limits).toMatchObject({ max_contacts: 50 })

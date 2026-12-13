@@ -3,6 +3,7 @@
 import { sql } from "kysely"
 import { db } from "../db"
 import { ADMIN_ERRORS_LISTED, ADMIN_QUEUE_LATE_MS, ANALYTICS_DAYS } from "./limits"
+import { OnboardingStep } from "./onboarding"
 import { hasResult } from "./runs"
 
 export async function getSystemStats(now = new Date()) {
@@ -51,5 +52,30 @@ export async function getSystemStats(now = new Date()) {
         paying_users: n("paying_users"),
         opt_outs: n("opt_outs"),
         errors: top.rows.map((r) => ({ error: r.error, count: Number(r.count) })),
+    }
+}
+
+/** Users created in the last ANALYTICS_DAYS days, and how many of them reached each onboarding step (one query). */
+export async function getOnboardingFunnel(now = new Date()) {
+    const since = new Date(now.getTime() - ANALYTICS_DAYS * 86_400_000)
+    const reached = (step: number) => sql`count(*) filter (where exists (select 1 from onboarding_steps o where o.user_id = u.user_id and o.step = ${step}))`
+    const { rows } = await sql<Record<string, string>>`select
+        count(*) as signed_up,
+        count(*) filter (where exists (select 1 from devices d where d.user_id = u.user_id and d.paired_at is not null)) as paired,
+        ${reached(OnboardingStep.Questionnaire)} as questionnaire,
+        ${reached(OnboardingStep.QuestionnaireSkipped)} as questionnaire_skipped,
+        ${reached(OnboardingStep.TestSent)} as test_sent,
+        ${reached(OnboardingStep.TestSkipped)} as test_skipped,
+        ${reached(OnboardingStep.Done)} as done
+        from users u where u.created_at >= ${since}`.execute(db)
+    const r = rows[0]!
+    return {
+        signed_up: Number(r.signed_up),
+        paired: Number(r.paired),
+        questionnaire: Number(r.questionnaire),
+        questionnaire_skipped: Number(r.questionnaire_skipped),
+        test_sent: Number(r.test_sent),
+        test_skipped: Number(r.test_skipped),
+        done: Number(r.done),
     }
 }

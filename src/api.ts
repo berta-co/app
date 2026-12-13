@@ -135,16 +135,6 @@ export async function deletePushToken(userId: number, input: unknown): Promise<{
 }
 
 /** Thrown when an id matches none of the user's rows (HTTP 404). */
-/** Whether the user has ever paired a device (a logged-out one keeps its number): until then nothing can be written. */
-export async function isSetUp(userId: number): Promise<boolean> {
-    return !!(await db.selectFrom("devices").select("device_id").where("user_id", "=", userId).where((eb) => eb.or([eb("paired", "=", true), eb("phone_number", "is not", null)])).executeTakeFirst());
-}
-
-/** Guards adding and editing contacts, templates and images. Reading and deleting stay open. */
-async function assertSetUp(userId: number) {
-    if (!(await isSetUp(userId))) throw new SetupRequiredError();
-}
-
 export class NotFoundError extends Error {
     constructor() {
         super("not found");
@@ -181,7 +171,6 @@ export async function listContacts(userId: number) {
 
 export const addContact = pinging(["contacts"], async function addContact(userId: number, input: unknown) {
     const values = addContactInput.parse(input);
-    await assertSetUp(userId);
     const row = await withRoom(userId, "contacts", 1, (trx) =>
         trx
             .insertInto("contacts")
@@ -203,7 +192,6 @@ export const addContactsInput = z.object({ contacts: z.array(z.unknown()).min(1)
  */
 export const addContacts = pinging(["contacts"], async function addContacts(userId: number, input: unknown) {
     const { contacts } = addContactsInput.parse(input);
-    await assertSetUp(userId);
     const invalid: { index: number; error: string }[] = [];
     const duplicates: { index: number; phone: string }[] = [];
     const seen = new Set<string>();
@@ -239,7 +227,6 @@ export const addContacts = pinging(["contacts"], async function addContacts(user
 
 export const editContact = pinging(["contacts", "schedules"], async function editContact(userId: number, input: unknown) {
     const { contact_id, ...values } = editContactInput.parse(input);
-    await assertSetUp(userId);
     try {
         const row = await db
             .updateTable("contacts")
@@ -439,7 +426,11 @@ const deviceId = z.coerce.number().int().positive();
 export const pairDeviceInput = z.object({ device_id: deviceId, method: z.enum(["browser", "code"]), phone: phoneSchema.optional() });
 export const pairingStatusInput = z.object({ device_id: deviceId });
 
-export class PairingError extends Error {}
+export class PairingError extends Error {
+    constructor(message: string, readonly code = "") {
+        super(message);
+    }
+}
 
 const PAIRING_ERRORS: Record<string, string> = {
     already_paired: "this device is already paired",
@@ -457,7 +448,7 @@ const pairingRequest = async <T>(request: Promise<T>): Promise<T> => {
     } catch (e) {
         const code = e instanceof WorkerError ? e.code : "";
         if (code === "not_found") throw new NotFoundError();
-        if (Object.hasOwn(PAIRING_ERRORS, code)) throw new PairingError(PAIRING_ERRORS[code]);
+        if (Object.hasOwn(PAIRING_ERRORS, code)) throw new PairingError(PAIRING_ERRORS[code]!, code);
         throw new WhatsAppUnavailableError();
     }
 };
@@ -472,7 +463,7 @@ const ownDevice = async (userId: number, device_id: number) => {
 export async function pairDevice(userId: number, input: unknown, baseUrl: string) {
     const { device_id, method, phone } = pairDeviceInput.parse(input);
     const device = await ownDevice(userId, device_id);
-    if (device.paired) throw new PairingError(PAIRING_ERRORS.already_paired);
+    if (device.paired) throw new PairingError(PAIRING_ERRORS.already_paired!, "already_paired");
     if (method === "browser") return { method, url: pairUrl(baseUrl, device_id) };
     // The dashboard asks for the terms itself; a code pairs without it. Connections made before the consent screen asked, or before new terms, end up here.
     if (!(await termsAccepted(userId))) throw new PairingError(`accept the terms of service first: open ${baseUrl}/dash, accept them, then try again`);
@@ -513,14 +504,12 @@ export async function listTemplates(userId: number, baseUrl: string) {
 
 export const addTemplate = pinging(["templates"], async function addTemplate(userId: number, input: unknown, baseUrl: string) {
     const values = addTemplateInput.parse(input);
-    await assertSetUp(userId);
     const row = await withRoom(userId, "templates", 1, (trx) => trx.insertInto("templates").values({ user_id: userId, ...values }).returning(templateColumns).executeTakeFirstOrThrow());
     return { ...row, url: dashboardUrl(baseUrl, "templates") };
 });
 
 export const editTemplate = pinging(["templates", "schedules"], async function editTemplate(userId: number, input: unknown) {
     const { template_id, ...values } = editTemplateInput.parse(input);
-    await assertSetUp(userId);
     const row = await db
         .updateTable("templates")
         .set(values)
@@ -556,7 +545,6 @@ export const createTemplateImageUploadInput = z.object({ template_id: templateId
 /** A short-lived URL the client PUTs the raw image bytes to (curl -T), instead of pasting base64. */
 export async function createTemplateImageUpload(userId: number, input: unknown, baseUrl: string) {
     const { template_id } = createTemplateImageUploadInput.parse(input);
-    await assertSetUp(userId);
     const owned = await db.selectFrom("templates").select("template_id").where("user_id", "=", userId).where("template_id", "=", template_id).executeTakeFirst();
     if (!owned) throw new NotFoundError();
     const upload_url = `${baseUrl}/upload/template-image/${signUpload(userId, template_id)}`;
@@ -565,7 +553,6 @@ export async function createTemplateImageUpload(userId: number, input: unknown, 
 
 /** Same as setTemplateImage for raw bytes (validated and re-encoded as AVIF; MediaError → 400). */
 export const setTemplateImageBytes = pinging(["templates", "schedules"], async function setTemplateImageBytes(userId: number, template_id: number, bytes: Buffer): Promise<{ template_id: number; media: string; url: string }> {
-    await assertSetUp(userId);
     const owned = await db.selectFrom("templates").select("template_id").where("user_id", "=", userId).where("template_id", "=", template_id).executeTakeFirst();
     if (!owned) throw new NotFoundError();
     const avif = await encodeImage(bytes);
@@ -601,14 +588,6 @@ export const deleteTemplateImage = pinging(["templates", "schedules"], async fun
 export class DeviceNotPairedError extends Error {
     constructor() {
         super("device is not paired")
-    }
-}
-
-/** The user never paired a device. Answered like any unpaired device (409 `device_not_paired`). */
-export class SetupRequiredError extends DeviceNotPairedError {
-    constructor() {
-        super();
-        this.message = "pair a WhatsApp device first, in the Setup tab of the web app";
     }
 }
 
@@ -676,14 +655,12 @@ export async function sendMessage(userId: number, input: unknown) {
 
 /** A short-lived URL the client PUTs raw image bytes to; the response's `image_id` goes to send_message. */
 export async function createMessageImageUpload(userId: number, baseUrl: string) {
-    await assertSetUp(userId)
     const upload_url = `${baseUrl}/upload/message-image/${signMessageUpload(userId)}`
     return { upload_url, expires_in: UPLOAD_TTL_S, example: `curl -fsS -X PUT --data-binary @image.jpg '${upload_url}'` }
 }
 
 /** Validates and stores an image for a later send_message (unsent ones are removed by the sweeper). MediaError → 400. */
 export async function uploadMessageImage(userId: number, bytes: Buffer): Promise<{ image_id: string; expires_in: number }> {
-    await assertSetUp(userId)
     const avif = await encodeImage(bytes)
     const image: MediaRef = { hash: mediaHash(avif), type: "avif" }
     await db.transaction().execute(async (trx) => {

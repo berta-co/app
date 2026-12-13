@@ -6,7 +6,7 @@ import type { Child } from "hono/jsx"
 import { z } from "zod"
 import { sql } from "kysely"
 import { db } from "../db"
-import { getSystemStats } from "./admin-stats"
+import { getOnboardingFunnel, getSystemStats } from "./admin-stats"
 import { grantCredits } from "./credits"
 import { Layout } from "./layout"
 import { ADMIN_ACTIVE_USERS_MAX, ADMIN_GRANT_MAX, ADMIN_LIMIT_MAX, ADMIN_NOTE_MAX, ADMIN_QUEUE_LATE_MS, ANALYTICS_DAYS, BASE, META_TEST_CODE_MAX } from "./limits"
@@ -89,6 +89,34 @@ const SystemStats = ({ s }: { s: Awaited<ReturnType<typeof getSystemStats>> }) =
     </>
 )
 
+/** Onboarding funnel (src/onboarding.ts): users of the last ANALYTICS_DAYS days that reached each step. */
+const OnboardingFunnel = ({ f }: { f: Awaited<ReturnType<typeof getOnboardingFunnel>> }) => {
+    const rows: [string, number][] = [
+        ["Signed up", f.signed_up],
+        ["Paired", f.paired],
+        ["Questionnaire answered", f.questionnaire],
+        ["Questionnaire skipped", f.questionnaire_skipped],
+        ["Test sent", f.test_sent],
+        ["Test skipped", f.test_skipped],
+        ["Done", f.done],
+    ]
+    return (
+        <>
+            <h2>Onboarding, signed up in the last {ANALYTICS_DAYS} days</h2>
+            <table>
+                <thead>
+                    <tr><th>Step</th><th>Users</th><th>% of signed up</th></tr>
+                </thead>
+                <tbody>
+                    {rows.map(([label, n]) => (
+                        <tr><td>{label}</td><td>{n}</td><td>{f.signed_up ? Math.round((n / f.signed_up) * 100) : 0}%</td></tr>
+                    ))}
+                </tbody>
+            </table>
+        </>
+    )
+}
+
 /** Facebook ads (src/meta.ts): is it on, and test events for Events Manager. */
 const FacebookAds = ({ status, code }: { status: ReturnType<typeof metaStatus>; code: string | null }) => (
     <>
@@ -162,6 +190,7 @@ admin.use("*", async (c, next) => {
 admin.get("/", async (c) => {
     const status = await waitlistStatus()
     const stats = await getSystemStats()
+    const funnel = await getOnboardingFunnel()
     const users = await db
         .selectFrom("users")
         .select(["user_id", "email", "activated_at", "created_at", owned("devices").as("devices"), owned("contacts").as("contacts"), sql<string>`${owned("schedules")} + ${owned("group_schedules")}`.as("schedules")])
@@ -174,6 +203,7 @@ admin.get("/", async (c) => {
             <p class="muted small">Your IP address as the server sees it: {clientIp(c) ?? "unknown"}, country: {clientCountry(c) ?? "unknown"}</p>
             <Outcome c={c} />
             <SystemStats s={stats} />
+            <OnboardingFunnel f={funnel} />
             <Surveys o={await surveyOverview()} />
             <FacebookAds status={metaStatus(c)} code={testCode(c)} />
             <h2>Active users</h2>

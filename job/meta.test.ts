@@ -6,6 +6,7 @@ import { config } from "../config"
 import app from "../src/app"
 import { META_FUNNEL_MAX_AGE_MS, META_FUNNEL_RETRY_MS, META_FUNNEL_TRIES } from "../src/limits"
 import { setMeta } from "../src/meta"
+import { OnboardingStep } from "../src/onboarding"
 import { seedSchedule } from "../src/test-seed"
 import { cookieFor, makeUser, trackUser } from "../src/test-util"
 import { setMaxActive, waitlistStatus } from "../src/waitlist"
@@ -204,5 +205,49 @@ test("opening the dashboard from Europe or with Global Privacy Control stops the
 
 test("the privacy policy says that new accounts' first steps go to Meta", async () => {
     const html = await (await request("/en/privacy")).text()
-    for (const part of ["a hash of your email address", "first paired a device", "stop these reports"]) expect(html).toContain(part)
+    for (const part of ["a hash of your email address", "first paired a device", "sent the setup test message", "stop these reports"]) expect(html).toContain(part)
+})
+
+/** Writes onboarding steps for an enrolled account. */
+const steps = (user_id: number, ...list: number[]) => db.insertInto("onboarding_steps").values(list.map((step) => ({ user_id, step }))).execute()
+
+test("the onboarding questionnaire, answered or skipped, is reported once; a test only when sent; the end when done", async () => {
+    const { user_id } = await signUp()
+    events = []
+    await steps(user_id, OnboardingStep.Questionnaire)
+    await sendMetaFunnel()
+    expect(names(user_id)).toEqual(["OnboardingQuestionnaire"])
+    await sendMetaFunnel()
+    expect(names(user_id)).toEqual(["OnboardingQuestionnaire"])
+
+    const skipper = await signUp()
+    events = []
+    await steps(skipper.user_id, OnboardingStep.QuestionnaireSkipped, OnboardingStep.TestSkipped)
+    await sendMetaFunnel()
+    expect(names(skipper.user_id)).toEqual(["OnboardingQuestionnaire"])
+
+    await steps(skipper.user_id, OnboardingStep.Done)
+    await steps(user_id, OnboardingStep.TestSent, OnboardingStep.Done)
+    await sendMetaFunnel()
+    expect(names(skipper.user_id)).toEqual(["OnboardingDone", "OnboardingQuestionnaire"])
+    expect(names(user_id)).toEqual(["OnboardingDone", "OnboardingTest"])
+    await sendMetaFunnel()
+    expect(names(skipper.user_id)).toHaveLength(2)
+    expect(names(user_id)).toHaveLength(2)
+})
+
+test("onboarding steps of an account with Global Privacy Control are not reported", async () => {
+    const { user_id } = await signUp("/login", { "sec-gpc": "1" })
+    expect(await enrolled(user_id)).toBeNull()
+    await steps(user_id, OnboardingStep.Questionnaire, OnboardingStep.Done)
+    await sendMetaFunnel()
+    expect(about(user_id)).toEqual([])
+})
+
+test("onboarding steps of an account that is not kept (Europe, Global Privacy Control) are not reported", async () => {
+    const { user_id } = await signUp("/login", { "cf-ipcountry": "DE" })
+    expect(await enrolled(user_id)).toBeNull()
+    await steps(user_id, OnboardingStep.Questionnaire, OnboardingStep.TestSent, OnboardingStep.Done)
+    await sendMetaFunnel()
+    expect(about(user_id)).toEqual([])
 })

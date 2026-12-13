@@ -127,6 +127,8 @@ try {
     await grantFreeCredits(user.user_id);
     const { acceptTerms } = await import("../src/terms");
     await acceptTerms(user.user_id);
+    // The onboarding gate (src/onboarding.ts) closes the dashboard for a new account: the walkthrough user has been through it.
+    await db.insertInto("onboarding_steps").values([2, 4, 5, 6].map((step) => ({ user_id: user.user_id, step }))).execute();
     if (script.device) await db.insertInto("devices").values({ user_id: user.user_id, name: words?.text["My phone"] ?? "My phone", phone_number: script.device, paired: true }).execute();
 
     await Bun.$`bun run build:client`.quiet();

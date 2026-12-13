@@ -10,11 +10,12 @@ import { admin } from "./admin";
 import { apiRoutes } from "./api-routes";
 import { blogPages } from "./blog/pages";
 import { blogPosts } from "./blog/store";
-import { DeviceNotPairedError, isSetUp, NotFoundError, setTemplateImageBytes, uploadMessageImage } from "./api";
+import { NotFoundError, setTemplateImageBytes, uploadMessageImage } from "./api";
 import { MediaError } from "./media";
 import { verifyMessageUpload, verifyUpload } from "./upload-token";
 import { dash, dashPage } from "./dash";
 import { InAppBrowserPage, isInAppBrowser, LoginDonePage } from "./login";
+import { dummyOnboardingPage } from "./dummy-onboarding";
 import { feedbackPage } from "./feedback-page";
 import { surveyPage } from "./survey-page";
 import { notifyDiscord, reportError } from "./discord";
@@ -104,7 +105,7 @@ for (const path of ASSET_PATHS) app.use(path.endsWith("/") ? `${path}*` : path, 
 // Pages live under /<lang>/ (the URL says the language; see src/i18n). A page opened without a language goes to the visitor's:
 // the `lang` cookie, else Accept-Language, else English. API, MCP, OAuth, webhooks and the JSON under /dash stay unprefixed.
 const langOf = (c: Context): Lang => pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"));
-const PAGES = ["/", "/about", "/guide", "/mcp-setup", "/pricing", "/privacy", "/terms", "/privacy.txt", "/terms.txt", "/feedback", "/dash", "/waitlist", "/blog", "/blog/feed.xml"];
+const PAGES = ["/", "/about", "/guide", "/mcp-setup", "/pricing", "/privacy", "/terms", "/privacy.txt", "/terms.txt", "/feedback", "/dash", "/waitlist", "/dummy-onboarding", "/blog", "/blog/feed.xml"];
 // A post's address: which ones exist is in the database, so any is redirected (an unknown one is then not found).
 const POST_PATH = /^\/blog\/[a-z0-9-]+$/;
 const isPage = (path: string) => PAGES.includes(path) || POST_PATH.test(path);
@@ -144,6 +145,7 @@ localized.use("*", async (c, next) => {
 });
 localized.route("/dash", dashPage);
 localized.route("/waitlist", waitlistPage);
+localized.route("/dummy-onboarding", dummyOnboardingPage);
 localized.route("/feedback", feedbackPage);
 localized.route("/survey", surveyPage);
 localized.route("/", pages);
@@ -189,7 +191,7 @@ const LOGIN_POPUP = "login_popup";
 const googleStart = async (c: Context) => {
     // "Import from Google" on the Contacts tab: opened in a new tab by a logged-in user, reuses /login as the redirect URI.
     const session = getSession(c);
-    if (c.req.query("contacts") === "1" && session) return (await isSetUp(session.user_id)) ? startContactsImport(c, redirectUri(c)) : c.redirect(`/${langOf(c)}/dash#setup`);
+    if (c.req.query("contacts") === "1" && session) return startContactsImport(c, redirectUri(c));
     const next = safeNext(c.req.query("next"));
     const popup = c.req.query("popup") === "1";
     const lang = langOf(c);
@@ -285,7 +287,6 @@ async function upload<T>(c: Context, claims: T | null, store: (claims: T, bytes:
     } catch (e) {
         if (e instanceof MediaError) return c.json({ error: "invalid_image", message: e.message }, 400);
         if (e instanceof NotFoundError) return c.json({ error: "not_found" }, 404);
-        if (e instanceof DeviceNotPairedError) return c.json({ error: "device_not_paired" }, 409);
         throw e;
     }
 }

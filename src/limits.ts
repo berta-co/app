@@ -46,7 +46,7 @@ export const INVITE_EMAIL_PAUSE_MS = 600
 // ---------------------------------------------------------------------------
 
 /** How long after the previous step the reminder for the next one is sent. */
-export const REMINDER_DELAY_DAYS = { pair: 1, contacts: 1, schedule: 1, app: 7, referral: 2 }
+export const REMINDER_DELAY_DAYS = { pair: 1, contacts: 1, schedule: 1, app: 7, referral: 2, questionnaire: 1, test: 1 }
 /** A reminder that is due is only sent for this long: older accounts and long outages get nothing. */
 export const REMINDER_WINDOW_DAYS = 7
 /** The referral reminder is the exception: it is sent to whoever sent a first message within this many days past its delay, so active users hear of it too. */
@@ -211,6 +211,12 @@ export const ENQUEUE_TIMEOUT_MS = 10_000
 export const TEST_SEND_TIMEOUT_MS = 60_000
 /** Between two test messages of one device. */
 export const TEST_COOLDOWN_MS = 30_000
+/** The onboarding test step may be skipped this long after a test message failed. */
+export const ONBOARDING_SKIP_AFTER_FAILURE_MS = 10 * 60_000
+/** How often the onboarding asks whether a link code was entered (the pairing status), while one is shown. */
+export const ONBOARDING_PAIR_POLL_MS = 3000
+/** The public dummy onboarding (/dummy-onboarding) pretends the phone pairs this long after a code or QR is shown. */
+export const DUMMY_PAIR_MS = 6000
 /** Waits between tries to write a send's result (the last repeats until it is written): the message is never sent again meanwhile. */
 export const RECORD_RETRY_MS = [1000, 5000, 15_000, 30_000] as const
 /** A stopping worker waits this long for the sends in progress. Below the platform's grace period (app.yml, `termination`). */

@@ -1,0 +1,87 @@
+{
+    "title": "Te damos la bienvenida a Berta",
+    "intro": "Unas preguntas rápidas para adaptar Berta a ti.",
+    "credits": 0,
+    "lang": "es",
+    "questions": [
+        {
+            "id": "want",
+            "type": "single",
+            "text": "¿Qué quieres enviar?",
+            "required": true,
+            "options": [
+                {
+                    "id": "birthdays",
+                    "text": "Felicitaciones de cumpleaños"
+                },
+                {
+                    "id": "reminders",
+                    "text": "Recordatorios"
+                },
+                {
+                    "id": "business",
+                    "text": "Novedades de mi negocio"
+                },
+                {
+                    "id": "other",
+                    "text": "Otra cosa",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "audience",
+            "type": "single",
+            "text": "¿A quién se lo enviarás?",
+            "required": true,
+            "options": [
+                {
+                    "id": "family",
+                    "text": "A mi familia"
+                },
+                {
+                    "id": "friends",
+                    "text": "A mis amigos"
+                },
+                {
+                    "id": "customers",
+                    "text": "A mis clientes"
+                },
+                {
+                    "id": "other",
+                    "text": "A alguien más",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "found",
+            "type": "single",
+            "text": "¿Cómo nos conociste?",
+            "required": true,
+            "options": [
+                {
+                    "id": "search",
+                    "text": "Buscando en internet"
+                },
+                {
+                    "id": "social",
+                    "text": "Redes sociales"
+                },
+                {
+                    "id": "friend",
+                    "text": "Por un conocido"
+                },
+                {
+                    "id": "ai",
+                    "text": "Un asistente de IA"
+                },
+                {
+                    "id": "other",
+                    "text": "En otro lugar",
+                    "other": true
+                }
+            ]
+        }
+    ]
+}

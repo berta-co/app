@@ -6,6 +6,7 @@ import { notifyDiscord } from "./discord"
 import { afterGift, recordGift } from "./credits"
 import { LANGS } from "./i18n/langs"
 import { SURVEY_ANSWER_MAX } from "./limits"
+import { field, otherField } from "./survey-fields"
 
 const text = z.string().trim().min(1).max(SURVEY_ANSWER_MAX)
 const id = z.string().regex(/^[a-z0-9_]{1,32}$/)
@@ -52,9 +53,7 @@ export async function unavailable(survey: NonNullable<SurveyRow>, userId: number
 
 const countResponses = async (surveyId: number) => Number((await db.selectFrom("survey_responses").select(db.fn.countAll().as("n")).where("survey_id", "=", surveyId).executeTakeFirstOrThrow()).n)
 
-/** Form field names: the answer to a question is `q_<id>` (an option id, several for multiple choice, or the text) and an "other" text is `q_<id>_other`. */
-export const field = (q: SurveyQuestion) => `q_${q.id}`
-export const otherField = (q: SurveyQuestion) => `q_${q.id}_other`
+export { field, otherField } from "./survey-fields"
 
 const asList = (v: unknown): string[] => (Array.isArray(v) ? v : v === undefined ? [] : [v]).filter((x): x is string => typeof x === "string")
 

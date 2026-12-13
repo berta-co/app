@@ -22,11 +22,28 @@ export const sentCount = (credits: CreditsView): number => credits.granted - cre
 
 export const deviceScheduleCount = (schedules: { device_id: number }[], device_id: number): number => schedules.filter((s) => s.device_id === device_id).length
 
-/** Whether a device was ever paired (a logged-out one keeps its number): the server's rule for writing (`isSetUp`). Until then the dashboard offers no way to connect an assistant. */
-export const isSetUp = (devices: { paired: boolean; phone_number: string | null }[]): boolean => devices.some((d) => d.paired || d.phone_number !== null)
+export type OnbStep = "pair" | "questionnaire" | "test"
 
-/** The tab to show for the URL hash (#contacts, ...). Everything but Setup is locked until a device was paired; unknown hashes are Setup too. */
-export const openTab = (hash: string, setUp: boolean): TabId => (setUp && TAB_IDS.find((id) => id === hash.slice(1))) || "setup"
+/** The onboarding step to keep showing although the server says `serverStep`: the test screen, once the server marked the test done, until the user continues or skips (`released`). Else null (follow the server). */
+export const holdStep = (rendered: OnbStep | null, serverStep: OnbStep | "done", released: boolean): "test" | null =>
+    rendered === "test" && serverStep === "done" && !released ? "test" : null
+
+/** The dashboard gate's lifecycle: what the onboarding last showed and whether the user already left the test screen (Continue or Skip, possibly before the server said "done"). Released stays set until the server really goes back to an earlier step (logout, re-pair). */
+export type Gate = { rendered: OnbStep | null; released: boolean }
+
+/** The step the gate shows now: the server's, the held test screen, or null (the dashboard). */
+export const gateShows = (gate: Gate, server: OnbStep | "done" | undefined): OnbStep | null =>
+    !server ? null : server !== "done" ? server : holdStep(gate.rendered, server, gate.released)
+
+/** The gate after a server update or a "release" event (Continue, Skip). */
+export const gateNext = (prev: Gate, server: OnbStep | "done" | undefined, event?: "release"): Gate => {
+    const released = (event === "release" && (gateShows(prev, server) === "test" || prev.rendered === "test")) || (prev.released && server !== "pair" && server !== "questionnaire")
+    const next = { rendered: prev.rendered, released }
+    return { rendered: gateShows(next, server), released }
+}
+
+/** The tab to show for the URL hash (#contacts, ...); an unknown or empty hash is Contacts. */
+export const openTab = (hash: string): TabId => TAB_IDS.find((id) => id === hash.slice(1)) ?? "contacts"
 
 /** The unpaired device the page's `?pair=<id>` names (the link pair_device gives): its QR dialog opens at once. */
 export function pairTarget<D extends { device_id: number; paired: boolean }>(search: string, devices: D[]): D | null {

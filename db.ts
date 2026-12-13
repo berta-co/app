@@ -131,6 +131,12 @@ export interface NotificationsTable {
     tries: Generated<number>;
 }
 
+export interface OnboardingStepsTable {
+    user_id: number;
+    step: number; // smallint, app-level enum (OnboardingStep in src/onboarding.ts)
+    at: Generated<Date>;
+}
+
 export interface DevicesTable {
     device_id: Generated<number>;
     user_id: number;
@@ -452,6 +458,7 @@ export interface Database {
     users: UsersTable;
     waitlist: WaitlistTable;
     notifications: NotificationsTable;
+    onboarding_steps: OnboardingStepsTable;
     emails: EmailsTable;
     referrals: ReferralsTable;
     meta_users: MetaUsersTable;

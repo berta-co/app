@@ -201,11 +201,11 @@ test("a planner run pings schedules once per user, however many schedules it pla
     expect(seen.filter(([u]) => u === s.user_id)).toEqual([[s.user_id, ["schedules"]]])
 })
 
-test("a device WhatsApp logs out pings devices (only on the paired → unpaired transition)", async () => {
+test("a device WhatsApp logs out pings devices and onboarding (back to pairing; only on the paired → unpaired transition)", async () => {
     const s = await seedSchedule()
     seen = []
     await markDeviceLoggedOut(s.device_id)
-    expect(storesOf(s.user_id)).toEqual(["devices"])
+    expect(storesOf(s.user_id)).toEqual(["devices", "onboarding"])
     seen = []
     await markDeviceLoggedOut(s.device_id)
     none(s.user_id)
@@ -224,7 +224,7 @@ test("devices over JSON: create pings devices; rename and delete also ping sched
     expect(storesOf(u.user_id)).toEqual(["devices", "groups", "schedules"])
     seen = []
     await dashCall(u.user_id, "DELETE", `/dash/devices/${dev.device_id}`)
-    expect(storesOf(u.user_id)).toEqual(["devices", "groups", "schedules"])
+    expect(storesOf(u.user_id)).toEqual(["devices", "groups", "onboarding", "schedules"])
     seen = []
     expect((await dashCall(u.user_id, "POST", "/dash/devices", { name: "" })).status).toBe(400)
     expect((await dashCall(u.user_id, "DELETE", "/dash/devices/999999999")).status).toBe(404)

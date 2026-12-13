@@ -39,6 +39,7 @@ export type Boot = {
     credits: Ok<typeof dashApi.credits.$get>
     credit_packs: Ok<typeof dashApi["credit-packs"]["$get"]>
     limits: Ok<typeof dashApi.limits.$get>
+    onboarding: Ok<typeof dashApi.onboarding.$get>
     env: Env
 }
 
@@ -67,6 +68,7 @@ export const makeStores = (boot: Boot) => ({
     credits: createStore(async () => unwrap(await dashApi.credits.$get()), { seed: boot.credits }),
     credit_packs: createStore(async () => unwrap(await dashApi["credit-packs"].$get()), { seed: boot.credit_packs }),
     limits: createStore(async () => unwrap(await dashApi.limits.$get()), { seed: boot.limits }),
+    onboarding: createStore(async () => unwrap(await dashApi.onboarding.$get()), { seed: boot.onboarding }),
 })
 export type Stores = ReturnType<typeof makeStores>
 

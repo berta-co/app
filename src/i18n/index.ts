@@ -86,6 +86,10 @@ export interface Translation {
             contacts: ReminderText
             schedule: ReminderText
             app: ReminderText
+            /** After pairing, until the onboarding questionnaire is answered or skipped. */
+            questionnaire: ReminderText
+            /** After the questionnaire, until the test message is sent or skipped. */
+            test: ReminderText
             /** Sent after the first message went out: invites the user to refer friends (job/reminders.ts). */
             referral: ReminderText
         }
@@ -366,9 +370,65 @@ export interface Translation {
     }
 
     dash: {
+        onboarding: {
+            /** The name of the device created when a new user starts pairing. */
+            deviceName: string
+            /** Above each step: sign-in counts as step 1. */
+            progress(n: number, total: number): string
+            /** The preview page (/dummy-onboarding): a banner, and the screen after the last step. */
+            dummyNotice: string
+            dummyTitle: string
+            dummyDoneTitle: string
+            dummyDoneBody: string
+            dummyRestart: string
+            pair: {
+                title: string
+                lead: string
+                phoneLabel: string
+                /** An example number, with the country code. */
+                phonePlaceholder: string
+                getCode: string
+                gettingCode: string
+                codeTitle: string
+                /** The last pairing step after `dash.pairing.steps` 1 to 3 (same format). */
+                codeStep: string
+                /** Under the code: never share it. */
+                codeWarning: string
+                waiting: string
+                newCode: string
+                /** The code is no longer pending (expired, or the worker restarted). */
+                expired: string
+                qrTitle: string
+                useQr: string
+                useCode: string
+                retry: string
+                /** The codes of the pairing routes and of the QR WebSocket and the link-code status. */
+                errors: Record<string, string>
+            }
+            questionnaire: {
+                title: string
+                lead: string
+                continue: string
+                skip: string
+                invalid: string
+                failed: string
+            }
+            test: {
+                title: string
+                lead(phone: string | null): string
+                send: string
+                sending: string
+                sent: string
+                continue: string
+                retry: string
+                skip: string
+                /** Offered with Skip after a failure. */
+                skipHint: string
+                errors: Record<string, string>
+            }
+        }
         tabs: Record<TabId, string>
         /** On the Setup tab (and the locked menu items) until a device is paired. */
-        setupNeeded: string
         signOut: string
         lowCredits: string
         /** Shown on phones, where the dashboard only displays (src/client/read-only.ts). */
