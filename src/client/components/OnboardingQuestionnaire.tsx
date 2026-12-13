@@ -1,4 +1,4 @@
-// The onboarding's questionnaire: the user's language survey, one card per question (multiple choice, all required). The user cannot
+// The onboarding's questionnaire: the user's language survey, one question per screen (multiple choice, all required). The user cannot
 // skip it; only when there is no survey to answer (or it went away) is the step skipped, and the server records that.
 import { useEffect, useState } from "hono/jsx/dom"
 import type { SurveyQuestion } from "../../../db"
@@ -23,7 +23,11 @@ function readForm(form: HTMLFormElement, questions: SurveyQuestion[]): Record<st
     return out
 }
 
-const Question = ({ q }: { q: SurveyQuestion }) => {
+type Answers = Record<string, string | string[]>
+
+const Question = ({ q, given }: { q: SurveyQuestion; given: Answers }) => {
+    const chosen = [given[field(q)] ?? []].flat()
+    const other = given[otherField(q)]
     const t = tr().survey
     const hint = tr().dash.onboarding.questionnaire.chooseAll
     return (
@@ -33,13 +37,13 @@ const Question = ({ q }: { q: SurveyQuestion }) => {
             </legend>
             {q.type === "multi" && <p class="muted small">{hint}</p>}
             {q.type === "text" ? (
-                <textarea name={field(q)} rows={3} maxlength={SURVEY_ANSWER_MAX} required={q.required}></textarea>
+                <textarea name={field(q)} rows={3} maxlength={SURVEY_ANSWER_MAX} required={q.required}>{chosen[0] ?? ""}</textarea>
             ) : (
                 q.options.map((o) => (
                     <label class="survey-choice">
-                        <input type={q.type === "single" ? "radio" : "checkbox"} name={field(q)} value={o.id} required={q.required && q.type === "single"} />
+                        <input type={q.type === "single" ? "radio" : "checkbox"} name={field(q)} value={o.id} checked={chosen.includes(o.id)} required={q.required && q.type === "single"} />
                         <span>{o.text}</span>
-                        {o.other && <input type="text" class="survey-other" name={otherField(q)} maxlength={SURVEY_ANSWER_MAX} placeholder={t.otherPlaceholder} aria-label={`${o.text}: ${t.otherPlaceholder}`} />}
+                        {o.other && <input type="text" class="survey-other" name={otherField(q)} value={typeof other === "string" ? other : ""} maxlength={SURVEY_ANSWER_MAX} placeholder={t.otherPlaceholder} aria-label={`${o.text}: ${t.otherPlaceholder}`} />}
                     </label>
                 ))
             )}
@@ -52,6 +56,8 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
     const [questions, setQuestions] = useState<SurveyQuestion[] | null>(null)
     const [busy, setBusy] = useState(false)
     const [error, setError] = useState("")
+    const [index, setIndex] = useState(0)
+    const [answers, setAnswers] = useState<Answers>({})
 
     // Only asked on this step: the server records a skip when there is nothing to answer.
     useEffect(() => {
@@ -79,12 +85,7 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
         }
     }
 
-    const submit = async (e: Event) => {
-        e.preventDefault()
-        if (!questions) return
-        const values = readForm(e.currentTarget as HTMLFormElement, questions)
-        // A checkbox group cannot be `required` in HTML: at least one choice in each required question is checked here (the server checks too).
-        if (questions.some((q) => q.required && q.type === "multi" && !values[field(q)]?.length)) return void setError(t.invalid)
+    const send = async (values: Answers) => {
         setBusy(true)
         setError("")
         try {
@@ -98,15 +99,42 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
         }
     }
 
+    // Continue keeps this question's answer and shows the next one; the last one sends them all.
+    const submit = (e: Event) => {
+        e.preventDefault()
+        if (!questions) return
+        const q = questions[index]!
+        const values = { ...answers, ...readForm(e.currentTarget as HTMLFormElement, [q]) }
+        // A checkbox group cannot be `required` in HTML: at least one choice in each required question is checked here (the server checks too).
+        if (q.required && q.type === "multi" && !values[field(q)]?.length) return void setError(t.invalid)
+        setAnswers(values)
+        setError("")
+        if (index < questions.length - 1) setIndex(index + 1)
+        else void send(values)
+    }
+
+    // Going back keeps what was typed on this screen too.
+    const back = (e: Event) => {
+        const form = (e.currentTarget as HTMLElement).closest("form") as HTMLFormElement
+        setAnswers({ ...answers, ...readForm(form, [questions![index]!]) })
+        setError("")
+        setIndex(index - 1)
+    }
+
     return (
         <section class="onb-step">
             <h1>{t.title}</h1>
             <p class="muted">{t.lead}</p>
-            <form class="survey-form onb-form" onSubmit={submit}>
-                {questions?.map((q) => <Question q={q} />)}
-                {error && <p class="onb-error" role="alert">{error}</p>}
-                {questions && <button type="submit" class="onb-primary" disabled={busy} aria-busy={busy ? "true" : undefined}>{t.continue}</button>}
-            </form>
+            {questions && <p class="muted small onb-position">{t.position(index + 1, questions.length)}</p>}
+            {questions && (
+                <form class="survey-form onb-form" key={index} onSubmit={submit}>
+                    <Question q={questions[index]!} given={answers} />
+                    {error && <p class="onb-error" role="alert">{error}</p>}
+                    <button type="submit" class="onb-primary" disabled={busy} aria-busy={busy ? "true" : undefined}>{t.continue}</button>
+                    {index > 0 && <button type="button" class="onb-link" disabled={busy} onClick={back}>{t.back}</button>}
+                </form>
+            )}
+            {!questions && error && <p class="onb-error" role="alert">{error}</p>}
         </section>
     )
 }

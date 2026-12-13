@@ -741,5 +741,6 @@ button.icon-only { flex: none; width: var(--button-height, 2.25rem); height: var
 .onb-wait { color: var(--muted); font-weight: 600; }
 .onb-sent { padding-block: 1rem; font-size: 1.25rem; font-weight: 700; text-align: center; }
 .onb-question { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
-.onb-form { margin: 0; }
+.onb-form { margin: 0; display: grid; gap: 1rem; }
+.onb-position { margin: 0; }
 @media (min-width: 40rem) { .onboarding { align-items: center; padding-block: 2rem; } .onb-card { padding: 2rem; } }

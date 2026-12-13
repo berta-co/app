@@ -410,6 +410,9 @@ export interface Translation {
                 lead: string
                 /** Under a multiple-choice question. */
                 chooseAll: string
+                back: string
+                /** "Question 1 of 2". */
+                position: (n: number, of: number) => string
                 continue: string
                 invalid: string
                 failed: string

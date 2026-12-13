@@ -600,6 +600,8 @@ export const en: Translation = {
                 title: "A few quick questions",
                 lead: "They help us make berta.co better for you.",
                 chooseAll: "Choose all that apply.",
+                back: "Back",
+                position: (n, of) => `Question ${n} of ${of}`,
                 continue: "Continue",
                 invalid: "Answer all the questions.",
                 failed: "Could not save your answers. Try again.",

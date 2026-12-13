@@ -623,6 +623,8 @@ export const pt: Translation = {
                 title: "Algumas perguntas rápidas",
                 lead: "Elas nos ajudam a melhorar o berta.co para você.",
                 chooseAll: "Escolha todas as que se aplicam.",
+                back: "Voltar",
+                position: (n, of) => `Pergunta ${n} de ${of}`,
                 continue: "Continuar",
                 invalid: "Responda a todas as perguntas.",
                 failed: "Não foi possível salvar suas respostas. Tente de novo.",

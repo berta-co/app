@@ -604,6 +604,8 @@ export const he: Translation = {
                 title: "כמה שאלות קצרות",
                 lead: "הן עוזרות לנו לשפר את berta.co בשבילכם.",
                 chooseAll: "אפשר לבחור כמה תשובות.",
+                back: "חזרה",
+                position: (n, of) => `שאלה ${n} מתוך ${of}`,
                 continue: "המשך",
                 invalid: "ענו על כל השאלות.",
                 failed: "לא הצלחנו לשמור את התשובות. נסו שוב.",
