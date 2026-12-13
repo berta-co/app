@@ -1,5 +1,5 @@
-// The onboarding's questionnaire: the user's language survey, one card per question, with a visible Skip. No survey to answer means
-// the step is skipped (the server records it).
+// The onboarding's questionnaire: the user's language survey, one card per question (multiple choice, all required). The user cannot
+// skip it; only when there is no survey to answer (or it went away) is the step skipped, and the server records that.
 import { useEffect, useState } from "hono/jsx/dom"
 import type { SurveyQuestion } from "../../../db"
 import { SURVEY_ANSWER_MAX } from "../../limits"
@@ -25,11 +25,13 @@ function readForm(form: HTMLFormElement, questions: SurveyQuestion[]): Record<st
 
 const Question = ({ q }: { q: SurveyQuestion }) => {
     const t = tr().survey
+    const hint = tr().dash.onboarding.questionnaire.chooseAll
     return (
         <fieldset class="survey-question onb-question">
             <legend>
                 {q.text} <span class="muted small">({q.required ? t.required : t.optional})</span>
             </legend>
+            {q.type === "multi" && <p class="muted small">{hint}</p>}
             {q.type === "text" ? (
                 <textarea name={field(q)} rows={3} maxlength={SURVEY_ANSWER_MAX} required={q.required}></textarea>
             ) : (
@@ -80,10 +82,13 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
     const submit = async (e: Event) => {
         e.preventDefault()
         if (!questions) return
+        const values = readForm(e.currentTarget as HTMLFormElement, questions)
+        // A checkbox group cannot be `required` in HTML: at least one choice in each required question is checked here (the server checks too).
+        if (questions.some((q) => q.required && q.type === "multi" && !values[field(q)]?.length)) return void setError(t.invalid)
         setBusy(true)
         setError("")
         try {
-            await api.answer(readForm(e.currentTarget as HTMLFormElement, questions))
+            await api.answer(values)
             onAdvance()
         } catch (err) {
             // The survey went away meanwhile (404): nothing to answer, so the step is skipped.
@@ -102,7 +107,6 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
                 {error && <p class="onb-error" role="alert">{error}</p>}
                 {questions && <button type="submit" class="onb-primary" disabled={busy} aria-busy={busy ? "true" : undefined}>{t.continue}</button>}
             </form>
-            <button type="button" class="onb-link" disabled={busy} onClick={skip}>{t.skip}</button>
         </section>
     )
 }

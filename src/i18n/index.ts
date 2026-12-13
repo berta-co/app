@@ -408,8 +408,9 @@ export interface Translation {
             questionnaire: {
                 title: string
                 lead: string
+                /** Under a multiple-choice question. */
+                chooseAll: string
                 continue: string
-                skip: string
                 invalid: string
                 failed: string
             }

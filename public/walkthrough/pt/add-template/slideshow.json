@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "fill",
-      "image": "E3RFQA3tQV2KwuKr.avif",
+      "image": "EnCOmBnLRDnpkVH6.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Na aba Modelos, dê um Nome ao modelo, escreva a Mensagem e aperte Adicionar. As variáveis como {{first_name}} são preenchidas para cada contato.",
@@ -135,7 +135,7 @@
     },
     {
       "id": "image",
-      "image": "URyT5qzcLsbv2oC2.avif",
+      "image": "Bw0c91rA1KTK3xd5.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Para enviar uma imagem com a mensagem, aperte Adicionar imagem e escolha um arquivo (JPEG, PNG ou WebP, de até 1 MB e 1024 px por lado).",
@@ -169,7 +169,7 @@
     },
     {
       "id": "done",
-      "image": "abTddABOAtz467Z3.avif",
+      "image": "oad30psyGEMOnCAu.avif",
       "width": 2560,
       "height": 1600,
       "alt": "A imagem vai com o texto como legenda. Você pode trocar ou remover.",

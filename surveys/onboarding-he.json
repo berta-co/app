@@ -6,7 +6,7 @@
     "questions": [
         {
             "id": "want",
-            "type": "single",
+            "type": "multi",
             "text": "מה תרצו לשלוח?",
             "required": true,
             "options": [
@@ -31,7 +31,7 @@
         },
         {
             "id": "audience",
-            "type": "single",
+            "type": "multi",
             "text": "למי תשלחו?",
             "required": true,
             "options": [
@@ -50,35 +50,6 @@
                 {
                     "id": "other",
                     "text": "למישהו אחר",
-                    "other": true
-                }
-            ]
-        },
-        {
-            "id": "found",
-            "type": "single",
-            "text": "איך הגעתם אלינו?",
-            "required": true,
-            "options": [
-                {
-                    "id": "search",
-                    "text": "חיפוש באינטרנט"
-                },
-                {
-                    "id": "social",
-                    "text": "רשתות חברתיות"
-                },
-                {
-                    "id": "friend",
-                    "text": "חבר או חברה"
-                },
-                {
-                    "id": "ai",
-                    "text": "עוזר בינה מלאכותית"
-                },
-                {
-                    "id": "other",
-                    "text": "ממקום אחר",
                     "other": true
                 }
             ]

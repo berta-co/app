@@ -130,7 +130,7 @@ export const pt: Translation = {
             questionnaire: {
                 subject: "Responda algumas perguntas rápidas sobre o berta.co",
                 title: "Algumas perguntas rápidas",
-                body: "Seu dispositivo está conectado. Antes de começar, conte para que você vai usar o berta.co. Responder leva menos de um minuto e você pode pular.",
+                body: "Seu dispositivo está conectado. Antes de começar, conte para que você vai usar o berta.co. Responder leva menos de um minuto.",
                 cta: "Responder às perguntas",
             },
             test: {
@@ -621,11 +621,11 @@ export const pt: Translation = {
             },
             questionnaire: {
                 title: "Algumas perguntas rápidas",
-                lead: "Elas nos ajudam a melhorar o berta.co para você. Pode pular, se preferir.",
+                lead: "Elas nos ajudam a melhorar o berta.co para você.",
+                chooseAll: "Escolha todas as que se aplicam.",
                 continue: "Continuar",
-                skip: "Pular",
-                invalid: "Responda as perguntas obrigatórias, ou pule.",
-                failed: "Não foi possível salvar suas respostas. Tente de novo, ou pule.",
+                invalid: "Responda a todas as perguntas.",
+                failed: "Não foi possível salvar suas respostas. Tente de novo.",
             },
             test: {
                 title: "Envie uma mensagem de teste",

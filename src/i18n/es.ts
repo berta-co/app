@@ -129,7 +129,7 @@ export const es: Translation = {
             questionnaire: {
                 subject: "Responde unas preguntas rápidas sobre berta.co",
                 title: "Unas preguntas rápidas",
-                body: "Tu dispositivo está vinculado. Antes de empezar, cuéntanos para qué usarás berta.co. Responder lleva menos de un minuto y puedes omitirlo.",
+                body: "Tu dispositivo está vinculado. Antes de empezar, cuéntanos para qué usarás berta.co. Responder lleva menos de un minuto.",
                 cta: "Responder las preguntas",
             },
             test: {
@@ -620,11 +620,11 @@ export const es: Translation = {
             },
             questionnaire: {
                 title: "Unas preguntas rápidas",
-                lead: "Nos ayudan a mejorar berta.co para ti. Puedes omitirlas.",
+                lead: "Nos ayudan a mejorar berta.co para ti.",
+                chooseAll: "Elige todas las que correspondan.",
                 continue: "Continuar",
-                skip: "Omitir",
-                invalid: "Responde las preguntas obligatorias, u omítelas.",
-                failed: "No se pudieron guardar tus respuestas. Inténtalo de nuevo, u omítelas.",
+                invalid: "Responde todas las preguntas.",
+                failed: "No se pudieron guardar tus respuestas. Inténtalo de nuevo.",
             },
             test: {
                 title: "Envía un mensaje de prueba",

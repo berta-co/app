@@ -1,0 +1,21 @@
+TODO:
+    Onboarding:
+        A new user should go through a step by step onboarding:
+        1. Signin
+        2. Questionnaire:
+        3. Pair a device (make sure it is mobile friendly, and can use the pair with code by default for mobile users)
+        4. Send a test message to the user's device
+
+        Onboarding should work on both mobile and desktop devices but must be optimized for mobile users.
+        Pairing should be possible with both QR code and manual code and should use manual code by default for mobile users.
+
+        Make a dummy onboarding page at /dummy-onboarding (that is identical to the real onboarding page) but without writing andy data and with a dummy pairing.
+        The  dummy page should be public and on the production server.
+        The goal of the dummy page is for me to review it.
+    
+        Questionnaire should be simple and use our existing infrastructure for surveys.
+        Ask only the most important questions to avoid overwhelming the user.
+
+        Each step in the onboarding process should send a CAPI event to meta and we should have a clear funnel analytics either with post hog or any other solution.
+        We should be able to optimize our future campaigns based on each step of the onboarding.
+        When users drop the onboarding in the middle, they should continue from where they left off when they return and we should ping them with emails to do so.

@@ -61,10 +61,10 @@ stop are resumed and emailed.
 
 1. **Sign-in** is the existing flow; its end redirects to the dashboard, which shows the next step.
 2. **Questionnaire**: one survey per language (en, he, es, pt) on the existing `surveys` tables, id kept in
-   `config.ts` per language, at most three questions (proposal: what you want to send, who to, how you found
-   us; the wording is for the dummy-page review). Answers go through `submitSurvey` (one transaction, the
+   `config.ts` per language, two required multiple-choice questions (what you want to send, who to; the third, how you found
+   us, was dropped). Answers go through `submitSurvey` (one transaction, the
    locked survey row, no credits). The step renders the survey's questions with the existing field helpers
-   in a card-per-question mobile layout, not the standalone survey page. A visible Skip records `QuestionnaireSkipped`.
+   in a card-per-question mobile layout, not the standalone survey page. There is no Skip button; `QuestionnaireSkipped` is recorded only when there is no survey to answer.
 3. **Pair**: the existing pairing WebSocket and slots. New mobile-first UI: code by default when
    the user agent is a phone, otherwise QR; a toggle for the other. Pairing with a phone number code is a
    Baileys capability (`requestPairingCode`); the worker side is an addition to `worker/` and its pairing

@@ -107,7 +107,7 @@ export const en: Translation = {
             questionnaire: {
                 subject: "Answer a few quick questions about berta.co",
                 title: "A few quick questions",
-                body: "Your device is paired. Before you start, tell us what you plan to use berta.co for. Answering takes under a minute, and you can skip it.",
+                body: "Your device is paired. Before you start, tell us what you plan to use berta.co for. Answering takes under a minute.",
                 cta: "Answer the questions",
             },
             test: {
@@ -598,11 +598,11 @@ export const en: Translation = {
             },
             questionnaire: {
                 title: "A few quick questions",
-                lead: "They help us make berta.co better for you. Skip them if you like.",
+                lead: "They help us make berta.co better for you.",
+                chooseAll: "Choose all that apply.",
                 continue: "Continue",
-                skip: "Skip",
-                invalid: "Answer the required questions, or skip.",
-                failed: "Could not save your answers. Try again, or skip.",
+                invalid: "Answer all the questions.",
+                failed: "Could not save your answers. Try again.",
             },
             test: {
                 title: "Send a test message",

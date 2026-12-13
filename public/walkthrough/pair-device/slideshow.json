@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "add",
-      "image": "0CxzZjcB3upK68zG.avif",
+      "image": "5XEoZB8afzNroAhl.avif",
       "width": 2560,
       "height": 1600,
       "alt": "In the Setup tab give the device a name and click Add.",
@@ -37,7 +37,7 @@
           "duration": 1400,
           "center": [
             0.396,
-            0.3987
+            0.459
           ],
           "zoom": 2.4
         },
@@ -53,7 +53,7 @@
           "inset": 0.01141,
           "box": [
             0.2477,
-            0.3734,
+            0.4337,
             0.2965,
             0.0506
           ]
@@ -64,7 +64,7 @@
           "duration": 1400,
           "center": [
             0.574,
-            0.3987
+            0.459
           ],
           "zoom": 2.4
         },
@@ -74,11 +74,11 @@
           "duration": 800,
           "from": [
             0.4604,
-            0.2734
+            0.3337
           ],
           "to": [
             0.5504,
-            0.3734
+            0.4337
           ],
           "seed": 9
         }
@@ -86,7 +86,7 @@
     },
     {
       "id": "pair",
-      "image": "IVOWFvjQ6TFt0BW8.avif",
+      "image": "G5RMuZG4gFQa8n0Y.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Click Pair on the new device.",
@@ -98,7 +98,7 @@
           "duration": 1400,
           "center": [
             0.5879,
-            0.4893
+            0.5975
           ],
           "zoom": 2.4
         },
@@ -108,11 +108,11 @@
           "duration": 800,
           "from": [
             0.4795,
-            0.3693
+            0.4775
           ],
           "to": [
             0.5695,
-            0.4693
+            0.5775
           ],
           "seed": 14
         }
@@ -120,7 +120,7 @@
     },
     {
       "id": "scan",
-      "image": "TpXSbsblektvipfh.avif",
+      "image": "AQaWHhOwm3OUe6kH.avif",
       "width": 2560,
       "height": 1600,
       "alt": "In WhatsApp on your phone open Linked devices, tap Link a device and scan the QR code. The Camera app won't work.",
@@ -162,7 +162,7 @@
     },
     {
       "id": "done",
-      "image": "XXNvwDU4IfEYmfXm.avif",
+      "image": "yROlD4MxV51qH8BW.avif",
       "width": 2560,
       "height": 1600,
       "alt": "That's it. The device is paired and ready to send your messages.",
@@ -174,7 +174,7 @@
           "duration": 1400,
           "center": [
             0.4853,
-            0.4096
+            0.5496
           ],
           "zoom": 1.5
         },
@@ -184,7 +184,7 @@
           "duration": 800,
           "box": [
             0.2477,
-            0.3856,
+            0.5256,
             0.4751,
             0.048
           ],
