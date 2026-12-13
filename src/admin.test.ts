@@ -1,4 +1,5 @@
 // The admin panel (/admin): only the account in ADMIN_EMAIL, per-user quotas and the limit on active users.
+import { emailLimits } from "./email-limits"
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
 import { CreditSource, db } from "../db"
 import app from "./app"
@@ -84,7 +85,7 @@ test("the home page has the waitlist numbers, and is never cached or indexed", a
     const html = await res.text()
     expect(html).toContain(`name="max"`)
     expect(html).toContain(`value="${max}"`)
-    expect(html).not.toContain("<table")
+    expect(html.match(/<table/g)).toHaveLength(1) // the emails: no lists of users
 })
 
 test("a user is opened by email", async () => {
@@ -185,4 +186,17 @@ describe("a user's quotas", () => {
         expect((await post("/admin/users/999999999/credits", { credits: "5" })).status).toBe(404)
         expect((await post("/admin/users/999999999/limits", {})).status).toBe(404)
     })
+})
+
+test("the home page lists the emails, and their daily limits are saved from it; a bad number changes nothing", async () => {
+    const home = await (await get("/admin", admin)).text()
+    expect(home).toContain("Set up from your phone")
+    expect(home).toContain('name="limit_0"')
+    expect(home).toContain('target="_blank"')
+    expect((await post("/admin/emails", { limit_0: "90", limit_14: "50" })).headers.get("location")).toBe("/admin?saved=1")
+    expect([...(await emailLimits())].sort()).toEqual([[0, 90], [14, 50]])
+    expect((await post("/admin/emails", { limit_0: "", limit_14: "-1" })).headers.get("location")).toBe("/admin?error=1")
+    expect((await emailLimits()).get(0)).toBe(90)
+    expect((await post("/admin/emails", { limit_0: "1" }, (await makeUser()).user_id)).status).toBe(404)
+    await db.deleteFrom("email_limits").execute()
 })

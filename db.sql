@@ -545,3 +545,9 @@ CREATE TABLE email_sends (
 );
 CREATE INDEX email_sends_user_idx ON email_sends (user_id);
 CREATE INDEX email_sends_sent_idx ON email_sends (sent_at);
+
+-- Daily email limits, set on /admin/emails (src/email-limits.ts).
+CREATE TABLE email_limits (
+    kind    smallint PRIMARY KEY, -- EmailKind in src/funnel.ts; 0 = all kinds together
+    per_day int      CHECK (per_day >= 0) -- NULL = no limit
+);

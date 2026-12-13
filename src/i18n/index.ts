@@ -82,7 +82,7 @@ export interface Translation {
         reminders: {
             footer: string
             unsubscribe: string
-            /** Sent once, by hand (scripts/phone-email.ts), to accounts that never paired while phones could not. */
+            /** Sent once (job/reminders.ts), to accounts that never paired while phones could not. */
             phone: ReminderText
             pair: ReminderText
             contacts: ReminderText

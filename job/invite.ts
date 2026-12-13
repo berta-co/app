@@ -5,6 +5,7 @@ import { sql } from "kysely"
 import { db } from "../db"
 import { notifyDiscord, reportError } from "../src/discord"
 import { sendEmail, type EmailInput } from "../src/email"
+import { emailBudget } from "../src/email-limits"
 import { inviteEmail } from "../src/email-templates"
 import { EmailKind, logEmail, tagEmail } from "../src/funnel"
 import { inviteUrl } from "../src/invite-token"
@@ -25,7 +26,9 @@ async function sendInvitations(now: Date, send: (e: EmailInput) => Promise<unkno
     const spots = await freeSpotCount()
     if (spots <= 0) return result
     const next = await db.selectFrom("users").select("user_id").where(eligible(now)).orderBy("created_at").orderBy("user_id").limit(spots).execute()
+    const take = await emailBudget(now)
     for (const [i, { user_id }] of next.entries()) {
+        if (!take(EmailKind.Invite)) break
         if (i > 0) await Bun.sleep(pauseMs)
         // Claimed before sending, so a click that misses (which clears it) cannot be overwritten afterwards.
         const user = await db.updateTable("users").set({ invited_at: now, invite_sent: false }).where("user_id", "=", user_id).where(eligible(now)).returning(["email", "lang"]).executeTakeFirst()

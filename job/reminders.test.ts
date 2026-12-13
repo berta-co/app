@@ -2,6 +2,7 @@
 import { expect, setDefaultTimeout, test } from "bun:test"
 import { db } from "../db"
 import type { EmailInput, SendResult } from "../src/email"
+import { EmailKind } from "../src/funnel"
 import { OnboardingStep } from "../src/onboarding"
 import { REMINDER_TRIES } from "../src/limits"
 import { bearerFor, makeUser, quietConsole, spendCredits, untagged } from "../src/test-util"
@@ -234,4 +235,22 @@ test("a user still in onboarding gets no schedule reminder; once done they do", 
 test("a user who never paired still gets the pair reminder", async () => {
     const [e] = await run(await makeAt({ activated: 5, steps: { [OnboardingStep.Questionnaire]: 1.1 } }))
     expect(e!.text).toContain("utm_campaign=pair#setup")
+})
+
+test("the phone email waits for a daily number, then goes once to never-paired accounts, in their language", async () => {
+    const yes = await makeAt({ lang: "es" })
+    const no = await makeAt({ paired: 3 })
+    await db.updateTable("users").set({ created_at: ago(30) }).where("user_id", "in", [yes.user_id, no.user_id]).execute()
+    const phone = async (u: { email: string }) => (await run(u)).filter((e) => e.text.includes("utm_campaign=phone"))
+
+    expect(await phone(yes)).toHaveLength(0)
+    await db.insertInto("email_limits").values({ kind: EmailKind.PhoneReady, per_day: 100_000 }).execute()
+    const sent = await phone(yes)
+    expect(sent).toHaveLength(1)
+    expect(sent[0]!.subject).toBe("Ahora puedes configurar berta.co desde tu teléfono")
+    expect(sent[0]!.headers!["List-Unsubscribe"]).toContain("/unsubscribe/")
+    expect(await typesOf(yes.user_id)).toContain(ReminderEmail.PhoneReady)
+    expect(await phone(yes)).toHaveLength(0)
+    expect(await typesOf(no.user_id)).not.toContain(ReminderEmail.PhoneReady)
+    await db.deleteFrom("email_limits").execute()
 })

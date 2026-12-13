@@ -5,11 +5,13 @@ import { Hono, type Context } from "hono"
 import type { Child } from "hono/jsx"
 import { z } from "zod"
 import { db } from "../db"
+import { emailStats, type EmailRow } from "./admin-emails"
 import { getFunnel, getSystemStats } from "./admin-stats"
 import { asset } from "./assets"
 import { grantCredits } from "./credits"
+import { ALL_EMAILS, emailLimits, PACED_KINDS, setEmailLimits } from "./email-limits"
 import { Layout } from "./layout"
-import { ADMIN_ACTIVE_USERS_MAX, ADMIN_GRANT_MAX, ADMIN_LIMIT_MAX, ADMIN_NOTE_MAX, ANALYTICS_DAYS, BASE, META_TEST_CODE_MAX } from "./limits"
+import { ADMIN_ACTIVE_USERS_MAX, ADMIN_GRANT_MAX, ADMIN_LIMIT_MAX, ADMIN_NOTE_MAX, ANALYTICS_DAYS, BASE, EMAIL_DAILY_MAX, META_TEST_CODE_MAX, REMINDER_WINDOW_DAYS } from "./limits"
 import { metaStatus, sendTestEvents, setTestCode, testCode } from "./meta"
 import { getUsage, LABELS, setLimits, type Resource } from "./quota"
 import { getSession } from "./session"
@@ -122,38 +124,104 @@ admin.get("/", async (c) => {
     const status = await waitlistStatus()
     const stats = await getSystemStats()
     const funnel = await getFunnel()
+    const mail = await emailStats()
+    const allLimit = (await emailLimits()).get(ALL_EMAILS) ?? null
     const emails = await db.selectFrom("users").select("email").orderBy("email").execute()
     return c.html(
         <Page title="Admin" home>
             <SystemStats s={stats} />
             <Outcome c={c} />
-            <Funnel f={funnel} />
-            <div class="admin-bar">
-                <form method="get" action="/admin/users" class="admin-form">
-                    <label>
-                        User (limits, credits)
-                        <input type="email" name="email" list="emails" required autocomplete="off" />
-                    </label>
-                    <datalist id="emails">
-                        {emails.map((u) => <option value={u.email} />)}
-                    </datalist>
-                    <button type="submit">Open</button>
-                </form>
-                <form method="post" action="/admin/max-users" class="admin-form">
-                    <label title="Waiting users are emailed an activation button once a day while spots are free; new accounts take a free spot at once. Lowering the number removes nobody.">
-                        Max active users ({status.active} active, {status.waiting} waiting)
-                        <input type="number" name="max" value={String(status.max)} min="0" max={String(ADMIN_ACTIVE_USERS_MAX)} required />
-                    </label>
-                    <button type="submit">Save</button>
-                </form>
-                <Surveys o={await surveyOverview()} />
-                <FacebookAds status={metaStatus(c)} code={testCode(c)} ip={clientIp(c)} country={clientCountry(c)} />
-                <p class="muted small">
-                    Last {ANALYTICS_DAYS} days, without your own account. {funnel.visitsSince ? `Visitors and sign-ups counted since ${funnel.visitsSince}.` : "Visitors are not counted yet."} Click a source to filter, Esc for all.
-                </p>
+            <div class="admin-columns">
+                <div class="admin-left">
+                    <Funnel f={funnel} />
+                    <p class="muted small">
+                        Last {ANALYTICS_DAYS} days, without your own account. {funnel.visitsSince ? `Visitors and sign-ups counted since ${funnel.visitsSince}.` : "Visitors are not counted yet."} Click a source to filter, Esc for all.
+                    </p>
+                </div>
+                <div class="admin-right">
+                    <form method="get" action="/admin/users" target="_blank" class="admin-form">
+                        <label>
+                            User (limits, credits), opens in a new tab
+                            <input type="email" name="email" list="emails" required autocomplete="off" />
+                        </label>
+                        <datalist id="emails">
+                            {emails.map((u) => <option value={u.email} />)}
+                        </datalist>
+                        <button type="submit">Open</button>
+                    </form>
+                    <form method="post" action="/admin/max-users" class="admin-form">
+                        <label title="Waiting users are emailed an activation button once a day while spots are free; new accounts take a free spot at once. Lowering the number removes nobody.">
+                            Max active users ({status.active} active, {status.waiting} waiting)
+                            <input type="number" name="max" value={String(status.max)} min="0" max={String(ADMIN_ACTIVE_USERS_MAX)} required />
+                        </label>
+                        <button type="submit">Save</button>
+                    </form>
+                    <EmailTable rows={mail} allLimit={allLimit} />
+                    <div class="admin-pops">
+                        <Surveys o={await surveyOverview()} />
+                        <FacebookAds status={metaStatus(c)} code={testCode(c)} ip={clientIp(c)} country={clientCountry(c)} />
+                    </div>
+                </div>
             </div>
         </Page>,
     )
+})
+
+/** How many emails wait and went, and the daily limits (src/email-limits.ts). */
+const EmailTable = ({ rows, allLimit }: { rows: EmailRow[]; allLimit: number | null }) => {
+    const limitInput = (kind: number, value: number | null, name: string) => (
+        <input type="number" name={`limit_${kind}`} value={value === null ? "" : String(value)} min="0" max={String(EMAIL_DAILY_MAX)} placeholder="no limit" aria-label={`${name}: emails a day`} />
+    )
+    const sum = (of: (r: EmailRow) => number) => rows.reduce((t, r) => t + of(r), 0)
+    return (
+        <form method="post" action="/admin/emails" class="admin-emails">
+            <table>
+                <thead>
+                    <tr><th>Email</th><th>Waiting</th><th>Today</th><th>In all</th><th>Per day</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">All emails</th>
+                        <td class="num">{sum((r) => r.pending ?? 0)}</td>
+                        <td class="num">{sum((r) => r.today)}</td>
+                        <td class="num">{sum((r) => r.total)}</td>
+                        <td>{limitInput(ALL_EMAILS, allLimit, "All emails")}</td>
+                    </tr>
+                    {rows.map((r) => (
+                        <tr>
+                            <td>{r.name}</td>
+                            <td class="num">{r.pending ?? "-"}</td>
+                            <td class="num">{r.today}</td>
+                            <td class="num">{r.total}</td>
+                            <td>{r.paced ? limitInput(r.kind, r.limit, r.name) : <span class="muted small">sent at once</span>}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            <button type="submit">Save email limits</button>
+            <p class="muted small">
+                Per UTC day; empty = no limit, 0 = stop. "All emails" holds back only those with a field of their own. A setup reminder still waiting after {REMINDER_WINDOW_DAYS} days is dropped. "Today" counts from 2026-12-13.
+            </p>
+        </form>
+    )
+}
+
+admin.post("/emails", async (c) => {
+    const body = await c.req.parseBody()
+    const limits: { kind: number; per_day: number | null }[] = []
+    for (const kind of [ALL_EMAILS, ...PACED_KINDS]) {
+        const typed = body[`limit_${kind}`]
+        if (typed === undefined) continue
+        if (typed === "") {
+            limits.push({ kind, per_day: null })
+            continue
+        }
+        const value = whole(0, EMAIL_DAILY_MAX).safeParse(typed)
+        if (!value.success) return c.redirect("/admin?error=1", 303)
+        limits.push({ kind, per_day: value.data })
+    }
+    await setEmailLimits(limits)
+    return c.redirect("/admin?saved=1", 303)
 })
 
 /** The user looked up by email on the home page. */

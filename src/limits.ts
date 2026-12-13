@@ -55,6 +55,8 @@ export const REFERRAL_EMAIL_WINDOW_DAYS = 30
 export const REMINDER_TRIES = 3
 export const REMINDER_RETRY_MS = 30 * 60_000
 /** Resend takes up to this many emails in one batch call (src/email.ts), and answers two calls per second at most. */
+/** The highest daily email limit that can be typed on /admin/emails. */
+export const EMAIL_DAILY_MAX = 100_000
 export const EMAIL_BATCH_MAX = 100
 /** Between two calls to Resend when sending many emails. */
 export const EMAIL_BATCH_PAUSE_MS = 600

@@ -472,10 +472,17 @@ export interface EmailSendsTable {
     clicked_at: ColumnType<Date | null, Date | null | undefined, Date | null>;
 }
 
+/** Daily email limits (src/email-limits.ts). */
+export interface EmailLimitsTable {
+    kind: number; // smallint: EmailKind in src/funnel.ts, or 0 for all together
+    per_day: number | null;
+}
+
 export interface Database {
     visit_salts: VisitSaltsTable;
     visits: VisitsTable;
     email_sends: EmailSendsTable;
+    email_limits: EmailLimitsTable;
     blog_posts: BlogPostsTable;
     blog_revisions: BlogRevisionsTable;
     removals: RemovalsTable;

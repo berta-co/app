@@ -64,6 +64,7 @@ Sent by `job/reminders.ts`, once per user and step, only to users who have not u
 | How long a due reminder stays due | 7 days; 30 days for the referral one | `REMINDER_WINDOW_DAYS`, `REFERRAL_EMAIL_WINDOW_DAYS` | Older accounts and long outages get nothing |
 | Tries per reminder | 3, at least 30 min apart | `REMINDER_TRIES`, `REMINDER_RETRY_MS` | |
 | Check for due reminders | every hour | `app.yml` | |
+| Highest daily email limit the admin can type | 100,000 | `EMAIL_DAILY_MAX` | The limits themselves are set on `/admin` (`email_limits`, none by default, 0 for the phone email) |
 | Emails per Resend batch call, and pause between calls | 100, 600 ms | `EMAIL_BATCH_MAX`, `EMAIL_BATCH_PAUSE_MS` | Reminders and survey invitations are sent in batches (`sendEmails`); a refused batch is retried one email at a time |
 
 ## Text

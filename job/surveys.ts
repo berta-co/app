@@ -5,6 +5,7 @@
 import { sql, type RawBuilder } from "kysely"
 import { db, type SurveyAudience } from "../db"
 import { reportError } from "../src/discord"
+import { emailBudget } from "../src/email-limits"
 import { sendEmails, type EmailInput, type SendResult } from "../src/email"
 import { surveyInviteEmail } from "../src/email-templates"
 import { EmailKind, logEmail, tagEmail } from "../src/funnel"
@@ -24,7 +25,7 @@ const AUDIENCES: Record<SurveyAudience, RawBuilder<unknown>> = {
 }
 
 /** Every (survey, user) invitation due now. A user with several is given the oldest survey: the others wait until the gap has passed. */
-async function due(now: Date): Promise<Due[]> {
+export async function due(now: Date): Promise<Due[]> {
     const gap = new Date(now.getTime() - SURVEY_INVITE_GAP_DAYS * DAY_MS)
     const rows: Due[] = []
     for (const audience of Object.keys(AUDIENCES) as SurveyAudience[]) {
@@ -76,7 +77,9 @@ export async function sendSurveyInvites(now = new Date(), opts: Options = {}): P
     if (!sendMany) return result
     // Everything due is claimed first, then sent in Resend batches (src/email.ts) rather than one call per email.
     const claimed: { survey_id: number; user_id: number; token: string; email: EmailInput }[] = []
+    const take = await emailBudget(now)
     for (const invite of await due(now)) {
+        if (!take(EmailKind.Survey)) break
         if (!(await claim(invite.survey_id, invite.user_id, now))) continue
         const url = unsubscribeUrl(invite.user_id)
         const { email, token } = tagEmail({ to: invite.email, ...surveyInviteEmail(invite.lang, invite, url), headers: { "List-Unsubscribe": `<${url}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } })

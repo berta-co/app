@@ -6,6 +6,7 @@ import { sql, type RawBuilder } from "kysely"
 import { db } from "../db"
 import { reportError } from "../src/discord"
 import { sendEmails, type EmailInput, type SendResult } from "../src/email"
+import { emailBudget } from "../src/email-limits"
 import { reminderEmail, type Reminder } from "../src/email-templates"
 import { EmailKind, logEmail, tagEmail } from "../src/funnel"
 import type { Lang } from "../src/i18n"
@@ -17,10 +18,13 @@ import { runJob } from "../src/job"
 /** App-level enum stored in `emails.type` (smallint). Never renumber; only append. */
 export const ReminderEmail = { PairDevice: 1, AddContacts: 2, CreateSchedule: 3, ConnectApp: 4, Referral: 5, OnboardingQuestionnaire: 6, OnboardingTest: 7, PhoneReady: 8 } as const
 
-/** The reminders this job sends by itself; `phone` goes out by hand (scripts/phone-email.ts). */
+/** The reminders with a delay after the step before; `phone` has none (`duePhone`). */
 type Step = Exclude<Reminder, "phone">
 
-const TYPES: Record<Step, number> = {
+/** Accounts made from then on never saw the read-only phone dashboard. */
+const PHONE_BEFORE = new Date("2026-12-14T00:00:00Z")
+
+const TYPES: Record<Reminder, number> = {
     pair: ReminderEmail.PairDevice,
     contacts: ReminderEmail.AddContacts,
     schedule: ReminderEmail.CreateSchedule,
@@ -28,9 +32,10 @@ const TYPES: Record<Step, number> = {
     referral: ReminderEmail.Referral,
     questionnaire: ReminderEmail.OnboardingQuestionnaire,
     test: ReminderEmail.OnboardingTest,
+    phone: ReminderEmail.PhoneReady,
 }
 
-const KINDS: Record<Step, number> = {
+const KINDS: Record<Reminder, number> = {
     pair: EmailKind.Pair,
     contacts: EmailKind.Contacts,
     schedule: EmailKind.Schedule,
@@ -38,11 +43,26 @@ const KINDS: Record<Step, number> = {
     referral: EmailKind.Referral,
     questionnaire: EmailKind.Questionnaire,
     test: EmailKind.Test,
+    phone: EmailKind.PhoneReady,
 }
 
 type Due = { user_id: number; email: string; lang: Lang }
 
 const DAY_MS = 86_400_000
+
+const unsent = (step: Reminder) => sql`not exists (select 1 from emails e where e.user_id = u.user_id and e.type = ${TYPES[step]} and (e.sent_at is not null or e.tries >= ${REMINDER_TRIES}))`
+
+/** "You can now set up from your phone", once, to accounts that never paired while that needed a computer. */
+async function duePhone(before = PHONE_BEFORE): Promise<Due[]> {
+    const { rows } = await sql<Due>`
+        select u.user_id, u.email, u.lang from users u
+        where u.activated_at is not null and u.email_opt_out_at is null and u.created_at < ${before}
+          and not exists (select 1 from devices d where d.user_id = u.user_id and (d.paired or d.paired_at is not null))
+          and ${unsent("phone")}
+        order by u.user_id
+    `.execute(db)
+    return rows
+}
 
 /**
  * The users whose reminder is due: the previous step (`since`) is between its delay and the window past it, the step
@@ -78,14 +98,24 @@ async function due(step: Step, now: Date): Promise<Due[]> {
         where u.activated_at is not null and u.email_opt_out_at is null
           and ${since} <= ${latest} and ${since} > ${earliest}
           and ${missing}
-          and not exists (select 1 from emails e where e.user_id = u.user_id and e.type = ${TYPES[step]} and (e.sent_at is not null or e.tries >= ${REMINDER_TRIES}))
-        order by u.user_id
+          and ${unsent(step)}
+        order by ${since}, u.user_id
     `.execute(db)
     return rows
 }
 
+const dueFor = (step: Reminder, now: Date) => (step === "phone" ? duePhone() : due(step, now))
+
+/** How many of each reminder are due now, by EmailKind (/admin/emails). */
+export async function pendingReminders(now = new Date()): Promise<Map<number, number>> {
+    const steps = Object.keys(TYPES) as Reminder[]
+    const counts: [number, number][] = []
+    for (const step of steps) counts.push([KINDS[step], (await dueFor(step, now)).length])
+    return new Map(counts)
+}
+
 /** Takes the right to send this email now: false when another run holds it, or the last try was too recent. */
-export async function claim(user_id: number, type: number, now: Date): Promise<boolean> {
+async function claim(user_id: number, type: number, now: Date): Promise<boolean> {
     const retryable = new Date(now.getTime() - REMINDER_RETRY_MS)
     const row = await db
         .insertInto("emails")
@@ -112,9 +142,12 @@ export async function sendReminders(now = new Date(), opts: Options = {}): Promi
     if (!sendMany) return result
     // Everything due is claimed first, then sent in Resend batches (src/email.ts) rather than one call per email.
     const claimed: { user_id: number; type: number; kind: number; token: string; email: EmailInput }[] = []
-    for (const step of Object.keys(TYPES) as Step[]) {
+    const take = await emailBudget(now)
+    for (const step of Object.keys(TYPES) as Reminder[]) {
         const type = TYPES[step]
-        for (const user of await due(step, now)) {
+        for (const user of await dueFor(step, now)) {
+            // No room today: it stays due (a step's reminder only until its window ends).
+            if (!take(KINDS[step])) break
             if (!(await claim(user.user_id, type, now))) continue
             const url = unsubscribeUrl(user.user_id)
             const { email, token } = tagEmail({ to: user.email, ...reminderEmail(user.lang, step, url), headers: { "List-Unsubscribe": `<${url}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } })
