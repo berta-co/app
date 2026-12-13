@@ -41,7 +41,7 @@
             const sent = sum(chosen, (r) => r.mail[k][0]), clicked = sum(chosen, (r) => r.mail[k][1])
             const ctr = sent ? Math.round((100 * clicked) / sent) : 0
             const y = top + step * h + h / 2, a = W[step] / 2, b = W[step + 1] / 2
-            const edge = cx - (a + b) / 2 + (a - b) * 0.07, lane = -92 - k * 22, up = -16 - k * 12, into = 42 + k * 22, r = 10
+            const edge = cx - (a + b) / 2 + (a - b) * 0.07, lane = -40 - k * 16, up = -16 - k * 12, into = 42 + k * 22, r = 10
             const width = 2.5 + (total ? Math.min(6, (30 * clicked) / total) : 0)
             out += `<g class="back"><title>${STAGES[step][0]}: ${num(sent)} emails sent (${names}), ${num(clicked)} clicked</title><path stroke-width="${width}" marker-end="url(#tip)" d="M${edge} ${y} H${lane + r} Q${lane} ${y} ${lane} ${y - r} V${up + r} Q${lane} ${up} ${lane + r} ${up} H${into - r} Q${into} ${up} ${into} ${up + r} V0"/><text x="${lane + 12}" y="${y - 8}">${sent ? `<tspan font-weight="600">${ctr}% CTR</tspan> · ${num(clicked)} of ${num(sent)}` : "no emails yet"}</text><text class="sub" x="${lane + 12}" y="${y + 18}">${names}</text></g>`
         })

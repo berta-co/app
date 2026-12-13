@@ -556,13 +556,13 @@ body.app .admin { width: 100%; max-width: 90rem; margin: 0 auto; padding: 1.5rem
 .admin-form label { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; }
 .admin-saved { font-weight: 600; }
 /* The home page fits one screen: the numbers, the funnel in what is left, one row of tools. */
-body.app .admin-home { display: flex; flex-direction: column; gap: .5rem; height: 100dvh; box-sizing: border-box; padding: .75rem 1rem; }
+body.app .admin-home { max-width: none; display: flex; flex-direction: column; gap: .5rem; height: 100dvh; box-sizing: border-box; padding: .75rem 1rem; }
 .admin-home > * { flex: none; }
 /* Two columns: the funnel, and the controls, which scroll by themselves when the screen is short. */
 .admin-home > .admin-columns { flex: 1 1 0; min-height: 0; display: flex; gap: 1.5rem; }
 .admin-left { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: .5rem; }
 .admin-left > p { margin: 0; }
-.admin-right { flex: 0 0 30rem; overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; }
+.admin-right { flex: 0 0 26rem; overflow-y: auto; display: flex; flex-direction: column; gap: .5rem; }
 .admin-right > * { flex: none; }
 .admin-right .admin-form { flex-wrap: nowrap; margin: 0; }
 .admin-right .admin-form label { flex: 1; min-width: 0; }
@@ -570,9 +570,9 @@ body.app .admin-home { display: flex; flex-direction: column; gap: .5rem; height
 .admin-right input[type="email"] { width: 100%; }
 .admin-emails { margin: 0; }
 .admin-right .admin-emails table { margin: 0 0 .5rem; font-size: .8125rem; }
-.admin-right .admin-emails th, .admin-right .admin-emails td { padding: .1rem .35rem; }
-.admin-right .admin-emails td input { width: 6rem; padding: 0 .4rem; font-size: .8125rem; }
-.admin-emails p { margin: .25rem 0 0; }
+.admin-right .admin-emails th, .admin-right .admin-emails td { padding: .1rem .35rem; white-space: nowrap; }
+.admin-right .admin-emails td input { width: 5rem; padding: 0 .4rem; font-size: .8125rem; }
+.admin-emails p { margin: .25rem 0 0; font-size: .75rem; }
 .admin-pops { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 .admin-pops .admin-pop[open] { flex-basis: 100%; }
 .admin-right .admin-pop > div { position: static; width: auto; max-width: none; max-height: none; }
