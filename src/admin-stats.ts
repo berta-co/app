@@ -24,7 +24,7 @@ export async function getSystemStats(now = new Date()) {
 
 /** The emails of the funnel, by the step their reader is at: signed up, paired, created a schedule, sent a message. */
 const EMAIL_STEPS: number[][] = [
-    [EmailKind.Welcome, EmailKind.Invite, EmailKind.Questionnaire, EmailKind.Pair],
+    [EmailKind.Welcome, EmailKind.Invite, EmailKind.Questionnaire, EmailKind.Pair, EmailKind.PhoneReady],
     [EmailKind.Test, EmailKind.Contacts, EmailKind.Schedule, EmailKind.LoggedOut],
     [EmailKind.App],
     [EmailKind.Referral, EmailKind.Survey, EmailKind.Runway, EmailKind.OutOfCredits],

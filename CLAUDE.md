@@ -41,7 +41,7 @@ Monitoring (`docs/monitoring.md`): `/healthz` (process only), `/healthz/deep` (d
 - Schedule changes lock the schedule row in one transaction. Only the user resumes a paused schedule.
 - Only `src/rrule.ts` imports `rrule`.
 - A dashboard write calls `notifyUser` after commit; components don't reload after saving.
-- Phones are read-only: new write or buy controls hide via `useReadOnly`.
+- Phones write contacts, templates and schedules; elsewhere they are read-only: a new write or buy control there hides via `useReadOnly`.
 - Promotional emails respect `email_opt_out_at` and carry the unsubscribe link.
 - A new cookie, storage, third-party script or tracker goes in `docs/cookies.md` and the privacy policy.
 - Rerun walkthroughs in every language after UI changes.

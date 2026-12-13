@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "hono/jsx/dom"
 import { ApiError, api, unwrap } from "../api"
 import { stores, type Boot } from "../stores"
-import { useReadOnly } from "../read-only"
 import { tr } from "../i18n"
 import { ask } from "./Confirm"
 import { GoogleIcon } from "./Icon"
@@ -36,7 +35,6 @@ function Row({ c, note }: { c: Contact; note: Note }) {
     // `draft` holds what the user is typing; while it is set, store refreshes do not overwrite the row.
     const [draft, setDraft] = useState<Draft | null>(null)
     const shown = draft ?? draftOf(c)
-    const readOnly = useReadOnly()
     const edit = (patch: Partial<Draft>) => setDraft({ ...shown, ...patch })
     const cancelled = useRef(false) // Escape: the blur it causes must not save
     const save = async (next: Draft) => {
@@ -74,13 +72,6 @@ function Row({ c, note }: { c: Contact; note: Note }) {
             note(explain(err))
         }
     }
-    if (readOnly)
-        return (
-            <li class="contact read">
-                <strong>{c.name}</strong>
-                <span class="phone" dir="ltr">+{c.phone}</span>
-            </li>
-        )
     return (
         <li class="contact">
             <input value={shown.first_name} maxlength={CONTACT_NAME_MAX} required aria-label={t.dash.contacts.firstName} onInput={(e) => edit({ first_name: (e.target as HTMLInputElement).value })} onBlur={leave} onKeyDown={keys} />
@@ -109,7 +100,6 @@ export function Contacts() {
     const contacts = stores.contacts.use().data ?? []
     const [status, note] = useStatus()
     const [gender, setGender] = useState("")
-    const readOnly = useReadOnly()
     useEffect(() => {
         if (!("BroadcastChannel" in window)) return
         const channel = new BroadcastChannel("berta-auth")
@@ -141,24 +131,20 @@ export function Contacts() {
     }
     return (
         <>
-            {!readOnly && (
-                <>
-                    <div class="group">
-                        <p><a class="button google" href="/login?contacts=1" onClick={importGoogle} title={t.dash.contacts.importGoogleTitle}><GoogleIcon />{t.dash.contacts.importGoogle}</a></p>
-                    </div>
-                    <div class="group">
-                        <h2>{t.dash.contacts.newTitle}</h2>
-                        <form class="inline add wide" onSubmit={add}>
-                            <input name="first_name" placeholder={t.dash.contacts.firstName} maxlength={CONTACT_NAME_MAX} required aria-label={t.dash.contacts.firstName} />
-                            <input name="last_name" placeholder={t.dash.contacts.lastName} maxlength={CONTACT_NAME_MAX} aria-label={t.dash.contacts.lastName} />
-                            <input name="phone" placeholder={t.dash.contacts.phonePlaceholder} required aria-label={t.dash.contacts.phone} dir="ltr" />
-                            <GenderSelect value={gender} label={t.dash.contacts.gender} onInput={setGender} />
-                            <button type="submit">{t.common.add}</button>
-                        </form>
-                        <Status text={status} />
-                    </div>
-                </>
-            )}
+            <div class="group">
+                <p><a class="button google" href="/login?contacts=1" onClick={importGoogle} title={t.dash.contacts.importGoogleTitle}><GoogleIcon />{t.dash.contacts.importGoogle}</a></p>
+            </div>
+            <div class="group">
+                <h2>{t.dash.contacts.newTitle}</h2>
+                <form class="inline add wide" onSubmit={add}>
+                    <input name="first_name" placeholder={t.dash.contacts.firstName} maxlength={CONTACT_NAME_MAX} required aria-label={t.dash.contacts.firstName} />
+                    <input name="last_name" placeholder={t.dash.contacts.lastName} maxlength={CONTACT_NAME_MAX} aria-label={t.dash.contacts.lastName} />
+                    <input name="phone" placeholder={t.dash.contacts.phonePlaceholder} required aria-label={t.dash.contacts.phone} dir="ltr" />
+                    <GenderSelect value={gender} label={t.dash.contacts.gender} onInput={setGender} />
+                    <button type="submit">{t.common.add}</button>
+                </form>
+                <Status text={status} />
+            </div>
             <div class="group">
                 {contacts.length === 0 && <p class="muted">{t.dash.contacts.empty}</p>}
                 <ul class="devices contacts">

@@ -6,7 +6,6 @@ import {
     FREQ_ORDER, PATTERNS, REPEATS, buildSchedule, canToggle, defaultDraft, draftOf, editedTiming, freqOf, inListOrder, monthDays, normalizeDraft, skipNote,
     type Built, type Draft, type Edited, type Pattern, type Repeat,
 } from "../schedule-view"
-import { useReadOnly } from "../read-only"
 import { tr } from "../i18n"
 import { stores, type Schedule } from "../stores"
 import { ask } from "./Confirm"
@@ -252,7 +251,6 @@ function EditCard({ s, note, onClose }: { s: Schedule; note: Note; onClose: () =
 /** One schedule: the message as it will be sent, when it repeats and goes out next, and what can be done with it. */
 function Card({ s, note }: { s: Schedule; note: Note }) {
     const t = tr()
-    const readOnly = useReadOnly()
     const zone = stores.me.use().data?.timezone ?? "UTC"
     const [editing, setEditing] = useState(false)
     const done = s.completed && <span class="badge done"><Icon icon={Check} size={14} />{t.dash.scheduling.done}</span>
@@ -273,7 +271,7 @@ function Card({ s, note }: { s: Schedule; note: Note }) {
             note(explain(err))
         }
     }
-    if (editing && !readOnly && !s.completed) return <EditCard s={s} note={note} onClose={() => setEditing(false)} />
+    if (editing && !s.completed) return <EditCard s={s} note={note} onClose={() => setEditing(false)} />
     const next = s.active && s.next_run ? new Date(s.next_run) : null
     const when = next && new Intl.DateTimeFormat(t.locale, { dateStyle: "medium", timeStyle: "short", timeZone: zone }).format(next)
     // The bubble's time: of the next send, else of the start (already the user's wall clock).
@@ -292,18 +290,14 @@ function Card({ s, note }: { s: Schedule; note: Note }) {
                 <span class="muted small">{s.template_name}</span>
                 <span class="small sched-timing">{t.dash.scheduling.describe(s.rrule, s.dtstart, s.description)}</span>
                 {!s.completed && s.kind === "contact" && s.opted_out && <p class="pause-error small">{t.dash.scheduling.optedOut}</p>}
-                {readOnly ? (
-                    done || (!s.active && <span class="badge paused">{t.common.paused}</span>)
-                ) : (
-                    <div class="actions">
-                        {done}
-                        {canToggle(s, zone, new Date()) && <button type="button" onClick={toggle}>{s.active ? t.common.pause : t.common.resume}</button>}
-                        {!s.completed && (
-                            <EditButton onClick={() => setEditing(true)} />
-                        )}
-                        <TrashButton onClick={remove} />
-                    </div>
-                )}
+                <div class="actions">
+                    {done}
+                    {canToggle(s, zone, new Date()) && <button type="button" onClick={toggle}>{s.active ? t.common.pause : t.common.resume}</button>}
+                    {!s.completed && (
+                        <EditButton onClick={() => setEditing(true)} />
+                    )}
+                    <TrashButton onClick={remove} />
+                </div>
             </div>
         </article>
     )
@@ -313,17 +307,14 @@ export function Scheduling() {
     const t = tr()
     const schedules = stores.schedules.use().data ?? []
     const [status, note] = useStatus()
-    const readOnly = useReadOnly()
     const { shown, more } = useBatches(schedules.length)
     return (
         <>
-            {!readOnly && (
-                <div class="group">
-                    <h2>{t.dash.scheduling.newTitle}</h2>
-                    <ScheduleForm note={note} />
-                    <Status text={status} />
-                </div>
-            )}
+            <div class="group">
+                <h2>{t.dash.scheduling.newTitle}</h2>
+                <ScheduleForm note={note} />
+                <Status text={status} />
+            </div>
             <div class="group">
                 <div class="legend small muted" aria-label={t.dash.scheduling.legend}>
                     {FREQ_ORDER.map((v) => <span class={`chip freq-${v}`}>{t.dash.scheduling.repeats[v]}</span>)}

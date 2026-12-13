@@ -15,9 +15,12 @@ import { unsubscribeUrl } from "../src/unsubscribe"
 import { runJob } from "../src/job"
 
 /** App-level enum stored in `emails.type` (smallint). Never renumber; only append. */
-export const ReminderEmail = { PairDevice: 1, AddContacts: 2, CreateSchedule: 3, ConnectApp: 4, Referral: 5, OnboardingQuestionnaire: 6, OnboardingTest: 7 } as const
+export const ReminderEmail = { PairDevice: 1, AddContacts: 2, CreateSchedule: 3, ConnectApp: 4, Referral: 5, OnboardingQuestionnaire: 6, OnboardingTest: 7, PhoneReady: 8 } as const
 
-const TYPES: Record<Reminder, number> = {
+/** The reminders this job sends by itself; `phone` goes out by hand (scripts/phone-email.ts). */
+type Step = Exclude<Reminder, "phone">
+
+const TYPES: Record<Step, number> = {
     pair: ReminderEmail.PairDevice,
     contacts: ReminderEmail.AddContacts,
     schedule: ReminderEmail.CreateSchedule,
@@ -27,7 +30,7 @@ const TYPES: Record<Reminder, number> = {
     test: ReminderEmail.OnboardingTest,
 }
 
-const KINDS: Record<Reminder, number> = {
+const KINDS: Record<Step, number> = {
     pair: EmailKind.Pair,
     contacts: EmailKind.Contacts,
     schedule: EmailKind.Schedule,
@@ -45,7 +48,7 @@ const DAY_MS = 86_400_000
  * The users whose reminder is due: the previous step (`since`) is between its delay and the window past it, the step
  * itself is still `missing`, and the email was neither sent nor given up on.
  */
-async function due(step: Reminder, now: Date): Promise<Due[]> {
+async function due(step: Step, now: Date): Promise<Due[]> {
     const paired = sql`exists (select 1 from devices d where d.user_id = u.user_id and d.paired)`
     const contacts = sql`exists (select 1 from contacts c where c.user_id = u.user_id)`
     const schedules = sql`(exists (select 1 from schedules s where s.user_id = u.user_id) or exists (select 1 from group_schedules g where g.user_id = u.user_id))`
@@ -55,7 +58,7 @@ async function due(step: Reminder, now: Date): Promise<Due[]> {
     // Users still in onboarding get the onboarding emails only.
     const finished = step_(OnboardingStep.Done)
     const apps = sql`exists (select 1 from oauth_tokens t where t.user_id = u.user_id)`
-    const rules: Record<Reminder, { since: RawBuilder<unknown>; missing: RawBuilder<unknown> }> = {
+    const rules: Record<Step, { since: RawBuilder<unknown>; missing: RawBuilder<unknown> }> = {
         // The questionnaire comes first, then the pairing. Never paired: a device that was logged out has its own email (src/device-alerts.ts).
         pair: { since: sql`(select min(o.at) from onboarding_steps o where o.user_id = u.user_id and o.step in (${sql.join([OnboardingStep.Questionnaire, OnboardingStep.QuestionnaireSkipped])}))`, missing: sql`${questionnaireDone} and not ${paired} and not exists (select 1 from devices d where d.user_id = u.user_id and d.paired_at is not null)` },
         // The dashboard shows the onboarding until a device is paired, so the later steps ask for one.
@@ -82,7 +85,7 @@ async function due(step: Reminder, now: Date): Promise<Due[]> {
 }
 
 /** Takes the right to send this email now: false when another run holds it, or the last try was too recent. */
-async function claim(user_id: number, type: number, now: Date): Promise<boolean> {
+export async function claim(user_id: number, type: number, now: Date): Promise<boolean> {
     const retryable = new Date(now.getTime() - REMINDER_RETRY_MS)
     const row = await db
         .insertInto("emails")
@@ -109,7 +112,7 @@ export async function sendReminders(now = new Date(), opts: Options = {}): Promi
     if (!sendMany) return result
     // Everything due is claimed first, then sent in Resend batches (src/email.ts) rather than one call per email.
     const claimed: { user_id: number; type: number; kind: number; token: string; email: EmailInput }[] = []
-    for (const step of Object.keys(TYPES) as Reminder[]) {
+    for (const step of Object.keys(TYPES) as Step[]) {
         const type = TYPES[step]
         for (const user of await due(step, now)) {
             if (!(await claim(user.user_id, type, now))) continue

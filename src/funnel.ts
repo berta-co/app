@@ -18,7 +18,7 @@ export const Source = { Emails: 1, Ads: 2, Search: 3, Referrals: 4, Social: 5, D
 /** App-level enum stored in `email_sends.kind` (smallint). Never renumber; only append. */
 export const EmailKind = {
     Welcome: 1, Invite: 2, Questionnaire: 3, Pair: 4, Test: 5, Contacts: 6, Schedule: 7, LoggedOut: 8,
-    App: 9, Referral: 10, Survey: 11, Runway: 12, OutOfCredits: 13,
+    App: 9, Referral: 10, Survey: 11, Runway: 12, OutOfCredits: 13, PhoneReady: 14,
 } as const
 
 const PAID = ["paid", "cpc", "ppc", "ads"]

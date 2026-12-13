@@ -82,6 +82,8 @@ export interface Translation {
         reminders: {
             footer: string
             unsubscribe: string
+            /** Sent once, by hand (scripts/phone-email.ts), to accounts that never paired while phones could not. */
+            phone: ReminderText
             pair: ReminderText
             contacts: ReminderText
             schedule: ReminderText
@@ -435,7 +437,7 @@ export interface Translation {
         /** On the Setup tab (and the locked menu items) until a device is paired. */
         signOut: string
         lowCredits: string
-        /** Shown on phones, where the dashboard only displays (src/client/read-only.ts). */
+        /** Shown on phones, on the tabs that only display there (src/client/read-only.ts). */
         readOnly: string
         status: {
             aria: string

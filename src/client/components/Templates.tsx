@@ -3,7 +3,6 @@ import { ApiError, api, unwrap } from "../api"
 import { imageError } from "../image-error"
 import { fitImage, IMAGE_TYPES } from "../fit-image"
 import { stores, type Boot } from "../stores"
-import { useReadOnly } from "../read-only"
 import { tr } from "../i18n"
 import { LANGS, langs } from "../../i18n/langs"
 import type { Lang } from "../../i18n"
@@ -54,7 +53,6 @@ function Card({ t: tpl, note }: { t: Template; note: Note }) {
     const [draft, setDraft] = useState<{ name: string; body: string; lang: Lang } | null>(null) // set while editing
     const [uploading, setUploading] = useState(false)
     const pick = useRef<HTMLInputElement>(null)
-    const readOnly = useReadOnly()
     const [testing, setTesting] = useState(false)
     // Why a picture was refused is said on its card: the tab's own status line may be far off screen.
     const [imageStatus, imageNote] = useStatus()
@@ -107,17 +105,6 @@ function Card({ t: tpl, note }: { t: Template; note: Note }) {
         }
     }
 
-    if (readOnly)
-        return (
-            <article class="tpl">
-                <div class="tpl-head">
-                    <strong>{tpl.name}</strong>
-                </div>
-                <div class="wa-chat">
-                    <WaBubble body={tpl.body} image_url={tpl.image_url} time={clock()} ticks highlight />
-                </div>
-            </article>
-        )
     if (draft)
         return (
             <article class="tpl">
@@ -166,7 +153,6 @@ export function Templates() {
     const templates = stores.templates.use().data ?? []
     const [status, note] = useStatus()
     const [body, setBody] = useState("") // of the new template, for its counter
-    const readOnly = useReadOnly()
     const add = async (e: Event) => {
         e.preventDefault()
         const form = e.currentTarget as HTMLFormElement
@@ -185,31 +171,29 @@ export function Templates() {
     }
     return (
         <>
-            {!readOnly && (
-                <div class="group">
-                    <h2>{t.dash.templates.newTitle}</h2>
-                    <div class="tpl-new">
-                        <form class="tpl-form" onSubmit={add}>
-                            <input name="name" placeholder={t.dash.templates.labelPlaceholder} maxlength={TEMPLATE_NAME_MAX} required aria-label={t.dash.templates.label} />
-                            <textarea name="body" dir="auto" placeholder={t.dash.templates.bodyPlaceholder} maxlength={MESSAGE_MAX} rows={4} required aria-label={t.dash.templates.message} onInput={(e) => setBody((e.target as HTMLTextAreaElement).value)}></textarea>
-                            <Counter body={body} />
-                            <LangSelect value={t.lang} />
-                            <div><button type="submit">{t.common.add}</button></div>
-                        </form>
-                        <aside class="cheat" aria-label={t.dash.templates.placeholders}>
-                            <h3>{t.dash.templates.placeholders}</h3>
-                            <dl>
-                                <dt><code>{"{{first_name}}"}</code></dt>
-                                <dd>{t.dash.templates.firstName}</dd>
-                                <dt><code>{"{{full_name}}"}</code></dt>
-                                <dd>{t.dash.templates.fullName}</dd>
-                            </dl>
-                            <p class="muted small">{t.dash.templates.placeholdersNote}</p>
-                        </aside>
-                    </div>
-                    <Status text={status} />
+            <div class="group">
+                <h2>{t.dash.templates.newTitle}</h2>
+                <div class="tpl-new">
+                    <form class="tpl-form" onSubmit={add}>
+                        <input name="name" placeholder={t.dash.templates.labelPlaceholder} maxlength={TEMPLATE_NAME_MAX} required aria-label={t.dash.templates.label} />
+                        <textarea name="body" dir="auto" placeholder={t.dash.templates.bodyPlaceholder} maxlength={MESSAGE_MAX} rows={4} required aria-label={t.dash.templates.message} onInput={(e) => setBody((e.target as HTMLTextAreaElement).value)}></textarea>
+                        <Counter body={body} />
+                        <LangSelect value={t.lang} />
+                        <div><button type="submit">{t.common.add}</button></div>
+                    </form>
+                    <aside class="cheat" aria-label={t.dash.templates.placeholders}>
+                        <h3>{t.dash.templates.placeholders}</h3>
+                        <dl>
+                            <dt><code>{"{{first_name}}"}</code></dt>
+                            <dd>{t.dash.templates.firstName}</dd>
+                            <dt><code>{"{{full_name}}"}</code></dt>
+                            <dd>{t.dash.templates.fullName}</dd>
+                        </dl>
+                        <p class="muted small">{t.dash.templates.placeholdersNote}</p>
+                    </aside>
                 </div>
-            )}
+                <Status text={status} />
+            </div>
             <div class="group">
                 {templates.length === 0 && <p class="muted">{t.dash.templates.empty}</p>}
                 <div class="tpl-grid">

@@ -136,8 +136,8 @@ Steps 1 to 3 were done on 2026-11-28; check with 4 and 5 after the deploy.
 - **In-app browsers**: most ad clicks open inside Facebook or Instagram, where Google refuses
   to sign in. `/login` there shows "open berta.co in your browser" with the address to copy
   (it includes the click id). Expect to lose people at this step; compare `signin_click` with
-  `signup` in PostHog. The dashboard also needs a computer (phones are read-only), so most
-  phone visitors cannot finish setting up: consider desktop-only placements.
+  `signup` in PostHog. Phones pair with a code and can schedule; buying, settings and groups
+  still need a computer.
 - **Domain verification** (Business settings → Brand safety → Domains): use the DNS TXT
   record, added in Cloudflare; no code.
 - Meta's rules on third parties apply to the ad text: Berta is not affiliated with WhatsApp or

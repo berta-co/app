@@ -66,6 +66,9 @@ export function App() {
     return <Shell />
 }
 
+/** The tabs a phone can change too: what it takes to get a first message scheduled. */
+const PHONE_TABS: readonly string[] = ["contacts", "templates", "scheduling"]
+
 function Shell() {
     const t = tr()
     const hash = useHash()
@@ -115,7 +118,7 @@ function Shell() {
                             </ul>
                         </details>
                     }>
-                        {readOnly && <p class="readonly-notice" role="note">{t.dash.readOnly}</p>}
+                        {readOnly && !PHONE_TABS.includes(tab) && <p class="readonly-notice" role="note">{t.dash.readOnly}</p>}
                     </LiveControls>
                     <FooterNotice />
                     <section id={tab} class="tab">

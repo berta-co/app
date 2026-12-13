@@ -1,4 +1,5 @@
-// Phones get a read-only dashboard (the notice in App.tsx says so): every component hides its controls that change something.
+// On phones the contacts, templates and scheduling tabs work as on a computer; the other tabs are read-only (the notice in
+// App.tsx says so) and hide their controls that change something.
 // A convenience for small screens, not a permission: the server treats a phone like any other browser.
 import { useEffect, useState } from "hono/jsx/dom"
 

@@ -287,7 +287,13 @@ form.inline.add { max-width: 28rem; }
 .contact input:hover, .contact select:hover { border-color: var(--line); }
 .contact input:focus, .contact select:focus { background: var(--surface); border-color: var(--line); outline: 2px solid var(--fg); outline-offset: -1px; }
 form.inline.add.wide { max-width: 52rem; }
-@media (max-width: 640px) { .contact { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .contact { grid-template-columns: 1fr 1fr; }
+  /* the new contact: two fields to a row, the button across the last */
+  form.inline.add.wide { display: grid; grid-template-columns: 1fr 1fr; }
+  form.inline.add.wide > :is(input, select) { width: 100%; min-width: 0; }
+  form.inline.add.wide > button { grid-column: 1 / -1; }
+}
 
 /* alternating row backgrounds for every list */
 .devices > li:nth-child(even), .zebra > :nth-child(even) { background: rgb(0 0 0 / .045); }
@@ -403,7 +409,7 @@ select { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: v
 .live-notice button { flex: none; }
 .live-notice.blocked button { display: none; }
 
-/* phones: the dashboard only displays (src/client/read-only.ts) */
+/* phones: some tabs only display (src/client/read-only.ts) */
 .readonly-notice { margin: 0; padding: .65rem 1rem; font-size: .875rem; font-weight: 600; background: #eef4ff; border: 1px solid #7ea2e0; border-radius: var(--radius); }
 .use-computer { display: flex; align-items: flex-start; gap: .6rem; margin-block-end: .75rem; font-size: 1rem; }
 .use-computer .icon { flex: none; margin-block-start: .15rem; }
