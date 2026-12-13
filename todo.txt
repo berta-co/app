@@ -1,3 +1,2 @@
-I want to have a funnel chart where I can see how users arrive to the site and where they drops.
-The funnel chart should also include data about the emails and emails CTR.
-Please create an artifact that demonstrates the funnel chart with the required data before planning or implementing anything.
+Create a claude code command .claude/commands/analytics.md
+The command read all available analytics data from all the sources and generate a report that identifies our bottlenecks and opportunities and suggest 1-3 actionable recommendations for improvement. 
