@@ -31,6 +31,7 @@ export function dummyOnboardingApi({ lang, fail = false, pairMs = DUMMY_PAIR_MS 
         ensureDevice: async () => ({ device_id: 1 }),
         questions: async () => ({ survey_id: 1, questions: SURVEYS[lang].questions }),
         answer: async () => {},
+        firstQuestionAnswered: async () => {},
         skipQuestionnaire: async () => {},
         async pairCode() {
             shownAt = Date.now()

@@ -18,6 +18,8 @@ export interface OnboardingApi {
     questions(): Promise<{ survey_id: number; questions: SurveyQuestion[] } | { skip: true }>
     /** The answers as survey form fields (`q_<id>`, `q_<id>_other`). Throws an ApiError (404: no survey to answer, 400: invalid). */
     answer(form: Record<string, string | string[]>): Promise<void>
+    /** The first question was answered; the answers are sent after the last one. */
+    firstQuestionAnswered(): Promise<void>
     skipQuestionnaire(): Promise<void>
     /** Throws an ApiError with the pairing error code. */
     pairCode(deviceId: number, phone: string): Promise<{ code: string; expires_in: number }>
@@ -39,6 +41,7 @@ export const realOnboardingApi: OnboardingApi = {
     ensureDevice: async () => unwrap(await dashApi.onboarding.device.$post()),
     questions: async () => unwrap(await dashApi.onboarding.questionnaire.$get()),
     answer: async (form) => void (await unwrap(await dashApi.onboarding.questionnaire.$post({ json: form }))),
+    firstQuestionAnswered: async () => void (await unwrap(await dashApi.onboarding.questionnaire.progress.$post())),
     skipQuestionnaire: async () => void (await unwrap(await dashApi.onboarding.questionnaire.skip.$post())),
     // The route reads its body itself, so its RPC type has no `json`.
     pairCode: async (deviceId, phone) => unwrap(await dashApi.devices[":id"]["pair-code"].$post({ param: { id: String(deviceId) }, json: { phone } } as { param: { id: string } })),

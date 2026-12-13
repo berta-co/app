@@ -21,7 +21,7 @@ import { CONNECT_APPS, claudeCodeCommand } from "./connect";
 
 export type LangEnv = { Variables: { lang: Lang } };
 
-const PRIVACY_UPDATED = "December 13, 2026";
+const PRIVACY_UPDATED = "December 14, 2026";
 const TERMS_UPDATED = "November 26, 2026"; // changed materially? bump TERMS_VERSION (src/terms.tsx) too
 
 const Doc = ({ title, searchTitle, description, path, lang, updated, englishOnly, children }: { title: string; /** The `<title>`, when it says more than the heading. */ searchTitle?: string; description: string; path: string; lang: Lang; updated?: string; englishOnly?: boolean; children: Child }) => (
@@ -431,7 +431,7 @@ pages.get("/privacy", staticHtml((lang) => (
                     Meta (Facebook and Instagram), to measure and improve our own ads. If you reached us through a link there that carries
                     its click identifier (our ads do): that identifier (from the page address), the pages you visited, and your IP address
                     and browser type. The identifier passes through Google's sign-in so that it reaches us back. When a new account is
-                    created, and when it has first paired a device, added a contact, made a template, created a schedule, answered or skipped the setup questions, sent the setup test message and finished the setup: which of
+                    created, and when it has first paired a device, added a contact, made a template, created a schedule, answered or skipped each setup question, sent or skipped the setup test message and finished the setup: which of
                     these happened and when, your browser type (and, for the signup, your IP address), a hash of our number for your
                     account, and the click identifier, or, if there is none, a hash of your email address, which Meta can match to a
                     Meta account that uses the same address. Never your name, your contacts, your messages or anything else in your

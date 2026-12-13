@@ -262,6 +262,13 @@ export const dashData = new Hono<Env>()
         void notifyUser(user_id, "onboarding")
         return c.json({ step: await stepAfter(c, user_id, answered ? "questionnaire" : "questionnaire_skipped", written) })
     })
+    // The first question was answered (the answers themselves arrive together, after the last): a step of its own in the funnel.
+    .post("/onboarding/questionnaire/progress", async (c) => {
+        const user_id = c.get("user_id")
+        await recordStep(user_id, OnboardingStep.FirstQuestion)
+        void notifyUser(user_id, "onboarding")
+        return c.json({ ok: true as const })
+    })
     .post("/onboarding/questionnaire/skip", async (c) => {
         const user_id = c.get("user_id")
         const written = await recordStep(user_id, OnboardingStep.QuestionnaireSkipped)

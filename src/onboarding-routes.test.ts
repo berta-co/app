@@ -208,3 +208,11 @@ test("the shipped onboarding surveys are two required multiple-choice questions,
         expect(s.questions.every((q) => q.options.some((o) => o.other))).toBe(true)
     }
 })
+
+test("questionnaire/progress records the first question once and leaves the step at the questionnaire", async () => {
+    const u = await makeUser()
+    for (let i = 0; i < 2; i++) expect((await call("POST", "/questionnaire/progress", u.user_id)).status).toBe(200)
+    const rows = await db.selectFrom("onboarding_steps").select("step").where("user_id", "=", u.user_id).execute()
+    expect(rows.map((r) => r.step)).toEqual([OnboardingStep.FirstQuestion])
+    expect(await (await call("GET", "", u.user_id)).json()).toMatchObject({ step: "questionnaire" })
+})

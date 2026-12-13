@@ -205,34 +205,38 @@ test("opening the dashboard from Europe or with Global Privacy Control stops the
 
 test("the privacy policy says that new accounts' first steps go to Meta", async () => {
     const html = await (await request("/en/privacy")).text()
-    for (const part of ["a hash of your email address", "first paired a device", "sent the setup test message", "stop these reports"]) expect(html).toContain(part)
+    for (const part of ["a hash of your email address", "first paired a device", "each setup question", "sent or skipped the setup test message", "stop these reports"]) expect(html).toContain(part)
 })
 
 /** Writes onboarding steps for an enrolled account. */
 const steps = (user_id: number, ...list: number[]) => db.insertInto("onboarding_steps").values(list.map((step) => ({ user_id, step }))).execute()
 
-test("the onboarding questionnaire, answered or skipped, is reported once; a test only when sent; the end when done", async () => {
+test("each question, the test (sent or skipped) and the end are reported once", async () => {
     const { user_id } = await signUp()
     events = []
+    await steps(user_id, OnboardingStep.FirstQuestion)
+    await sendMetaFunnel()
+    expect(names(user_id)).toEqual(["OnboardingQuestion1"])
     await steps(user_id, OnboardingStep.Questionnaire)
     await sendMetaFunnel()
-    expect(names(user_id)).toEqual(["OnboardingQuestionnaire"])
+    expect(names(user_id)).toEqual(["OnboardingQuestion1", "OnboardingQuestionnaire"])
     await sendMetaFunnel()
-    expect(names(user_id)).toEqual(["OnboardingQuestionnaire"])
+    expect(names(user_id)).toHaveLength(2)
 
     const skipper = await signUp()
     events = []
     await steps(skipper.user_id, OnboardingStep.QuestionnaireSkipped, OnboardingStep.TestSkipped)
     await sendMetaFunnel()
-    expect(names(skipper.user_id)).toEqual(["OnboardingQuestionnaire"])
+    expect(names(skipper.user_id)).toEqual(["OnboardingQuestion1", "OnboardingQuestionnaire", "OnboardingTest"])
+    events = []
 
     await steps(skipper.user_id, OnboardingStep.Done)
     await steps(user_id, OnboardingStep.TestSent, OnboardingStep.Done)
     await sendMetaFunnel()
-    expect(names(skipper.user_id)).toEqual(["OnboardingDone", "OnboardingQuestionnaire"])
+    expect(names(skipper.user_id)).toEqual(["OnboardingDone"])
     expect(names(user_id)).toEqual(["OnboardingDone", "OnboardingTest"])
     await sendMetaFunnel()
-    expect(names(skipper.user_id)).toHaveLength(2)
+    expect(names(skipper.user_id)).toHaveLength(1)
     expect(names(user_id)).toHaveLength(2)
 })
 

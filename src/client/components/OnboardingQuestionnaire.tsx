@@ -109,8 +109,10 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
         if (q.required && q.type === "multi" && !values[field(q)]?.length) return void setError(t.invalid)
         setAnswers(values)
         setError("")
-        if (index < questions.length - 1) setIndex(index + 1)
-        else void send(values)
+        if (index === questions.length - 1) return void send(values)
+        // Only for the funnel (job/meta.ts): the user never waits for it.
+        if (index === 0) api.firstQuestionAnswered().catch(() => {})
+        setIndex(index + 1)
     }
 
     // Going back keeps what was typed on this screen too.
