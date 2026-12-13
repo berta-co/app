@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "fill",
-      "image": "8WFTmYjU7FxeniYg.avif",
+      "image": "8bvm7zrhd4wEKcMj.avif",
       "width": 2560,
       "height": 1600,
       "alt": "In the Templates tab give the template a label, write the message and click Add. Placeholders such as {{first_name}} are filled in for each contact.",
@@ -135,7 +135,7 @@
     },
     {
       "id": "image",
-      "image": "ELW4B1i0GA7yf6Ep.avif",
+      "image": "Nqd3Krxl2BK3I3Wo.avif",
       "width": 2560,
       "height": 1600,
       "alt": "To send a picture with the message, click Add image and choose a file (JPEG, PNG or WebP, up to 1 MB and 1024 px per side).",
@@ -169,7 +169,7 @@
     },
     {
       "id": "done",
-      "image": "kZRJEgkqzbWiH99q.avif",
+      "image": "u8mAsYyhnIL5SJYm.avif",
       "width": 2560,
       "height": 1600,
       "alt": "The picture is sent with the text as its caption. You can replace or delete it.",

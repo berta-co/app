@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "add",
-      "image": "j4WzJeCkc2dxul9v.avif",
+      "image": "5lL68gSHh7QbwSgy.avif",
       "width": 2560,
       "height": 1600,
       "alt": "En la pestaña Configuración, ponle un nombre al dispositivo y presiona Agregar.",
@@ -37,7 +37,7 @@
           "duration": 1400,
           "center": [
             0.3852,
-            0.425
+            0.459
           ],
           "zoom": 2.4
         },
@@ -53,7 +53,7 @@
           "inset": 0.01141,
           "box": [
             0.2477,
-            0.3997,
+            0.4337,
             0.2749,
             0.0506
           ]
@@ -64,7 +64,7 @@
           "duration": 1400,
           "center": [
             0.5633,
-            0.425
+            0.459
           ],
           "zoom": 2.4
         },
@@ -74,11 +74,11 @@
           "duration": 800,
           "from": [
             0.4388,
-            0.2997
+            0.3337
           ],
           "to": [
             0.5288,
-            0.3997
+            0.4337
           ],
           "seed": 9
         }
@@ -86,7 +86,7 @@
     },
     {
       "id": "pair",
-      "image": "XXZluwTyt098yi4I.avif",
+      "image": "dch0ogUKGX0W9nnW.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Presiona Vincular junto al nuevo dispositivo.",
@@ -98,7 +98,7 @@
           "duration": 1400,
           "center": [
             0.5989,
-            0.5155
+            0.5975
           ],
           "zoom": 2.4
         },
@@ -108,11 +108,11 @@
           "duration": 800,
           "from": [
             0.4795,
-            0.3955
+            0.4775
           ],
           "to": [
             0.5695,
-            0.4955
+            0.5775
           ],
           "seed": 14
         }
@@ -120,7 +120,7 @@
     },
     {
       "id": "scan",
-      "image": "H83Xn4bjAKSuQJnD.avif",
+      "image": "fjWsiOuFISndMOVf.avif",
       "width": 2560,
       "height": 1600,
       "alt": "En WhatsApp, en tu teléfono, abre Dispositivos vinculados, toca Vincular un dispositivo y escanea el código QR. La app Cámara no sirve para esto.",
@@ -162,7 +162,7 @@
     },
     {
       "id": "done",
-      "image": "T4EmyNUh0U0nzAkg.avif",
+      "image": "sHwj8Cj38xfMn7hI.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Listo. El dispositivo está vinculado y puede enviar tus mensajes.",
@@ -174,7 +174,7 @@
           "duration": 1400,
           "center": [
             0.503,
-            0.4096
+            0.5496
           ],
           "zoom": 1.5
         },
@@ -184,7 +184,7 @@
           "duration": 800,
           "box": [
             0.2477,
-            0.3856,
+            0.5256,
             0.5105,
             0.048
           ],

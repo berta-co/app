@@ -32,6 +32,10 @@ test("the query picks the step and the pairing default", async () => {
     expect(boot(await (await app.request("/en/dummy-onboarding?step=nope&desktop=1")).text())).toMatchObject({ step: "pair", pairing: "qr", fail: false })
 })
 
+test("without a query it starts at the first step, pair", async () => {
+    expect(boot(await (await app.request("/he/dummy-onboarding")).text())).toMatchObject({ step: "pair", pairing: null, fail: false })
+})
+
 test("the unprefixed URL goes to the visitor's language page", async () => {
     const res = await app.request("/dummy-onboarding?step=test", { headers: { "accept-language": "es" } })
     expect([301, 302]).toContain(res.status)

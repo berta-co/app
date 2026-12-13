@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "add",
-      "image": "0kUtINVeOV1vOGoi.avif",
+      "image": "baBXprZnDD6i4P6O.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Na aba Configuração, dê um nome ao dispositivo e aperte Adicionar.",
@@ -37,7 +37,7 @@
           "duration": 1400,
           "center": [
             0.3815,
-            0.425
+            0.459
           ],
           "zoom": 2.4
         },
@@ -53,7 +53,7 @@
           "inset": 0.01141,
           "box": [
             0.2477,
-            0.3997,
+            0.4337,
             0.2675,
             0.0506
           ]
@@ -64,7 +64,7 @@
           "duration": 1400,
           "center": [
             0.5596,
-            0.425
+            0.459
           ],
           "zoom": 2.4
         },
@@ -74,11 +74,11 @@
           "duration": 800,
           "from": [
             0.4314,
-            0.2997
+            0.3337
           ],
           "to": [
             0.5214,
-            0.3997
+            0.4337
           ],
           "seed": 9
         }
@@ -86,7 +86,7 @@
     },
     {
       "id": "pair",
-      "image": "CJlpCIqc1b0EeQPn.avif",
+      "image": "LNKIJhWxqIhDnUxI.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Aperte Conectar ao lado do novo dispositivo.",
@@ -98,7 +98,7 @@
           "duration": 1400,
           "center": [
             0.6007,
-            0.5237
+            0.6057
           ],
           "zoom": 2.4
         },
@@ -108,11 +108,11 @@
           "duration": 800,
           "from": [
             0.4795,
-            0.4037
+            0.4857
           ],
           "to": [
             0.5695,
-            0.5037
+            0.5857
           ],
           "seed": 14
         }
@@ -120,7 +120,7 @@
     },
     {
       "id": "scan",
-      "image": "Vw6cuvA0c6p7qRmD.avif",
+      "image": "3aNoZoiWzPT3mb60.avif",
       "width": 2560,
       "height": 1600,
       "alt": "No WhatsApp do celular, abra Dispositivos conectados, toque em Conectar dispositivo e escaneie o código QR. O app Câmera não serve.",
@@ -162,7 +162,7 @@
     },
     {
       "id": "done",
-      "image": "oNFuuvpqXiIqebby.avif",
+      "image": "5vZClAKHQ5uwigmJ.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Pronto. O dispositivo está conectado e pode enviar suas mensagens.",
@@ -174,7 +174,7 @@
           "duration": 1400,
           "center": [
             0.5042,
-            0.4096
+            0.5496
           ],
           "zoom": 1.5
         },
@@ -184,7 +184,7 @@
           "duration": 800,
           "box": [
             0.2477,
-            0.3856,
+            0.5256,
             0.513,
             0.048
           ],

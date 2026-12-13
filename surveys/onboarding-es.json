@@ -6,7 +6,7 @@
     "questions": [
         {
             "id": "want",
-            "type": "single",
+            "type": "multi",
             "text": "¿Qué quieres enviar?",
             "required": true,
             "options": [
@@ -31,7 +31,7 @@
         },
         {
             "id": "audience",
-            "type": "single",
+            "type": "multi",
             "text": "¿A quién se lo enviarás?",
             "required": true,
             "options": [
@@ -50,35 +50,6 @@
                 {
                     "id": "other",
                     "text": "A alguien más",
-                    "other": true
-                }
-            ]
-        },
-        {
-            "id": "found",
-            "type": "single",
-            "text": "¿Cómo nos conociste?",
-            "required": true,
-            "options": [
-                {
-                    "id": "search",
-                    "text": "Buscando en internet"
-                },
-                {
-                    "id": "social",
-                    "text": "Redes sociales"
-                },
-                {
-                    "id": "friend",
-                    "text": "Por un conocido"
-                },
-                {
-                    "id": "ai",
-                    "text": "Un asistente de IA"
-                },
-                {
-                    "id": "other",
-                    "text": "En otro lugar",
                     "other": true
                 }
             ]

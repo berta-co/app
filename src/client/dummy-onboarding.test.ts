@@ -20,8 +20,8 @@ test("the in-memory API walks pair, questionnaire and test, and fails the first 
     await Bun.sleep(40)
     expect((await api.pairingStatus(device_id)).status).toBe("paired")
     const q = await api.questions()
-    expect("questions" in q && q.questions.length).toBe(3)
-    await api.answer({ q_want: "x" })
+    expect("questions" in q && q.questions.map((x) => [x.id, x.type])).toEqual([["want", "multi"], ["audience", "multi"]])
+    await api.answer({ q_want: ["birthdays", "other"], q_want_other: "pets", q_audience: ["family"] })
     expect(await api.sendTest()).toEqual({ error: "send_failed" })
     expect(await api.sendTest()).toEqual({ ok: true })
     await api.skipTest()
@@ -37,4 +37,19 @@ test("a forced pairing default overrides the device's", () => {
     setPairingDefault("qr")
     expect(prefersCodePairing()).toBe(false)
     setPairingDefault(null)
+})
+
+test("every language's sample questions are the two multiple-choice ones", async () => {
+    for (const lang of ["en", "he", "es", "pt"] as const) {
+        const q = await dummyOnboardingApi({ lang }).questions()
+        expect("questions" in q && q.questions.map((x) => x.type)).toEqual(["multi", "multi"])
+    }
+})
+
+test("the questionnaire has no visible Skip, and the host starts from the first step", async () => {
+    const q = await Bun.file(new URL("./components/OnboardingQuestionnaire.tsx", import.meta.url)).text()
+    expect(q).not.toMatch(/t\.skip\b/)
+    expect(q).toContain("skipQuestionnaire()")
+    const host = await Bun.file(new URL("./components/DummyOnboarding.tsx", import.meta.url)).text()
+    expect(host).toContain("pair: \"questionnaire\"")
 })

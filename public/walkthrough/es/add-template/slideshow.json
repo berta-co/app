@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "fill",
-      "image": "Py4XEeuvSuSbFF1Q.avif",
+      "image": "1DStHbEzgxv9d7Ow.avif",
       "width": 2560,
       "height": 1600,
       "alt": "En la pestaña Plantillas, ponle un Nombre a la plantilla, escribe el Mensaje y presiona Agregar. Las variables como {{first_name}} se completan para cada contacto.",
@@ -135,7 +135,7 @@
     },
     {
       "id": "image",
-      "image": "7r4qSH3kegofXKWj.avif",
+      "image": "dTinGmdACySbyrK6.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Para enviar una imagen con el mensaje, presiona Agregar imagen y elige un archivo (JPEG, PNG o WebP, de hasta 1 MB y 1024 px por lado).",
@@ -169,7 +169,7 @@
     },
     {
       "id": "done",
-      "image": "Nt3O7B83fORKhuNt.avif",
+      "image": "jc3fJaZViVFY3ku8.avif",
       "width": 2560,
       "height": 1600,
       "alt": "La imagen se envía con el texto como pie de foto. Puedes cambiarla o eliminarla.",
