@@ -130,7 +130,7 @@ export const pt: Translation = {
             questionnaire: {
                 subject: "Responda algumas perguntas rápidas sobre o berta.co",
                 title: "Algumas perguntas rápidas",
-                body: "Seu dispositivo está conectado. Antes de começar, conte para que você vai usar o berta.co. Responder leva menos de um minuto.",
+                body: "Antes de começar, conte para que você vai usar o berta.co. Responder leva menos de um minuto.",
                 cta: "Responder às perguntas",
             },
             test: {

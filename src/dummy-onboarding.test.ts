@@ -19,7 +19,7 @@ for (const lang of LANGS) {
         const data = boot(page)
         expect(data.dummy).toBe(true)
         expect(data.env.lang).toBe(lang)
-        expect(data.step).toBe("pair")
+        expect(data.step).toBe("questionnaire")
         expect(data.env.assets.qrcode).toContain("qrcode")
         expect(page).toContain("/build/main.js")
         expect(page).toContain(`<html lang="${lang}" dir="${lang === "he" ? "rtl" : "ltr"}"`)
@@ -29,11 +29,11 @@ for (const lang of LANGS) {
 test("the query picks the step and the pairing default", async () => {
     const data = boot(await (await app.request("/en/dummy-onboarding?step=test&mobile=1&fail=1")).text())
     expect(data).toMatchObject({ step: "test", pairing: "code", fail: true })
-    expect(boot(await (await app.request("/en/dummy-onboarding?step=nope&desktop=1")).text())).toMatchObject({ step: "pair", pairing: "qr", fail: false })
+    expect(boot(await (await app.request("/en/dummy-onboarding?step=nope&desktop=1")).text())).toMatchObject({ step: "questionnaire", pairing: "qr", fail: false })
 })
 
-test("without a query it starts at the first step, pair", async () => {
-    expect(boot(await (await app.request("/he/dummy-onboarding")).text())).toMatchObject({ step: "pair", pairing: null, fail: false })
+test("without a query it starts at the first step, the questionnaire", async () => {
+    expect(boot(await (await app.request("/he/dummy-onboarding")).text())).toMatchObject({ step: "questionnaire", pairing: null, fail: false })
 })
 
 test("the unprefixed URL goes to the visitor's language page", async () => {

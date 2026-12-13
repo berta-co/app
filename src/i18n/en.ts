@@ -107,7 +107,7 @@ export const en: Translation = {
             questionnaire: {
                 subject: "Answer a few quick questions about berta.co",
                 title: "A few quick questions",
-                body: "Your device is paired. Before you start, tell us what you plan to use berta.co for. Answering takes under a minute.",
+                body: "Before you start, tell us what you plan to use berta.co for. Answering takes under a minute.",
                 cta: "Answer the questions",
             },
             test: {

@@ -9,14 +9,14 @@ import { langs } from "./i18n/langs"
 import { Layout } from "./layout"
 import type { LangEnv } from "./pages"
 
-const STEPS = ["pair", "questionnaire", "test"]
+const STEPS = ["questionnaire", "pair", "test"]
 
 export const dummyOnboardingPage = new Hono<LangEnv>()
 dummyOnboardingPage.get("/", (c) => {
     const lang = c.get("lang")
     const t = langs[lang]
     const q = (k: string) => c.req.query(k)
-    const step = STEPS.includes(q("step") ?? "") ? q("step") : "pair"
+    const step = STEPS.includes(q("step") ?? "") ? q("step") : "questionnaire"
     const pairing = q("mobile") === "1" ? "code" : q("desktop") === "1" ? "qr" : null
     const boot = { dummy: true, step, pairing, fail: q("fail") === "1", env: { lang, wsUrl: "", assets: { logo: asset("/logo.svg"), qrcode: asset("/qrcode.mjs"), firebaseSdk: asset("/firebase-messaging.js"), claude: asset("/icon/claude.svg") } } }
     c.header("X-Robots-Tag", "noindex")

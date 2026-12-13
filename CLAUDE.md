@@ -32,7 +32,7 @@ Monitoring (`docs/monitoring.md`): `/healthz` (process only), `/healthz/deep` (d
 
 - Sending, planning, worker, runs: `docs/agents/sending.md`
 - Schedules, devices, test/one-time messages, removal link, recurrence, waitlist, terms, emails, imports, admin: `docs/agents/features.md`
-- Dashboard UI, sync, push (the dashboard is gated by the onboarding, `src/onboarding.ts`: no paired device means the pair step; also in `features.md`): `docs/agents/dashboard.md`
+- Dashboard UI, sync, push (the dashboard is gated by the onboarding, `src/onboarding.ts`: the questionnaire first, then no paired device means the pair step; also in `features.md`): `docs/agents/dashboard.md`
 - Public pages, SEO, analytics, walkthroughs, blog: `docs/agents/public-pages.md`
 
 ## Rules that always apply

@@ -45,14 +45,14 @@ async function due(step: Reminder, now: Date): Promise<Due[]> {
     const finished = step_(OnboardingStep.Done)
     const apps = sql`exists (select 1 from oauth_tokens t where t.user_id = u.user_id)`
     const rules: Record<Reminder, { since: RawBuilder<unknown>; missing: RawBuilder<unknown> }> = {
-        // Never paired: a device that was logged out has its own email (src/device-alerts.ts).
-        pair: { since: sql`u.activated_at`, missing: sql`not ${paired} and not exists (select 1 from devices d where d.user_id = u.user_id and d.paired_at is not null)` },
+        // The questionnaire comes first, then the pairing. Never paired: a device that was logged out has its own email (src/device-alerts.ts).
+        pair: { since: sql`(select min(o.at) from onboarding_steps o where o.user_id = u.user_id and o.step in (${sql.join([OnboardingStep.Questionnaire, OnboardingStep.QuestionnaireSkipped])}))`, missing: sql`${questionnaireDone} and not ${paired} and not exists (select 1 from devices d where d.user_id = u.user_id and d.paired_at is not null)` },
         // The dashboard shows the onboarding until a device is paired, so the later steps ask for one.
         contacts: { since: sql`(select min(d.paired_at) from devices d where d.user_id = u.user_id)`, missing: sql`${finished} and ${paired} and not ${contacts}` },
         schedule: { since: sql`(select min(c.created_at) from contacts c where c.user_id = u.user_id)`, missing: sql`${finished} and ${paired} and not ${schedules}` },
         app: { since: sql`least((select min(s.created_at) from schedules s where s.user_id = u.user_id), (select min(g.created_at) from group_schedules g where g.user_id = u.user_id))`, missing: sql`${finished} and ${paired} and not ${apps}` },
-        questionnaire: { since: sql`(select min(d.paired_at) from devices d where d.user_id = u.user_id)`, missing: sql`not ${finished} and ${paired} and not ${questionnaireDone}` },
-        test: { since: sql`(select min(o.at) from onboarding_steps o where o.user_id = u.user_id and o.step in (${sql.join([OnboardingStep.Questionnaire, OnboardingStep.QuestionnaireSkipped])}))`, missing: sql`not ${finished} and ${paired} and not ${testDone}` },
+        questionnaire: { since: sql`u.activated_at`, missing: sql`not ${finished} and not ${questionnaireDone}` },
+        test: { since: sql`(select min(d.paired_at) from devices d where d.user_id = u.user_id)`, missing: sql`not ${finished} and ${paired} and not ${testDone}` },
         // The first message that went out: a user who can refer friends (src/referrals.ts) hears of it, whatever else they did.
         referral: { since: sql`(select min(s.created_at) from sent s where s.user_id = u.user_id and s.status = 'sent')`, missing: sql`true` },
     }

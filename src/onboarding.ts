@@ -26,6 +26,14 @@ export async function recordStep(userId: number, step: number): Promise<boolean>
 export async function currentStepDetail(
     userId: number,
 ): Promise<{ step: OnboardingStepName; newlyPaired: boolean; newlyDone: boolean }> {
+    const done = new Set(
+        (await db.selectFrom("onboarding_steps").select("step").where("user_id", "=", userId).execute()).map(
+            (r) => r.step,
+        ),
+    );
+    // Signin, then the questionnaire, then a paired device (asked again whenever there is none), then the test message.
+    if (!done.has(OnboardingStep.Questionnaire) && !done.has(OnboardingStep.QuestionnaireSkipped))
+        return { step: "questionnaire", newlyPaired: false, newlyDone: false };
     const paired = await db
         .selectFrom("devices")
         .select("device_id")
@@ -35,13 +43,6 @@ export async function currentStepDetail(
         .executeTakeFirst();
     if (!paired) return { step: "pair", newlyPaired: false, newlyDone: false };
     const newlyPaired = await recordStep(userId, OnboardingStep.Paired);
-    const done = new Set(
-        (await db.selectFrom("onboarding_steps").select("step").where("user_id", "=", userId).execute()).map(
-            (r) => r.step,
-        ),
-    );
-    if (!done.has(OnboardingStep.Questionnaire) && !done.has(OnboardingStep.QuestionnaireSkipped))
-        return { step: "questionnaire", newlyPaired, newlyDone: false };
     if (!done.has(OnboardingStep.TestSent) && !done.has(OnboardingStep.TestSkipped))
         return { step: "test", newlyPaired, newlyDone: false };
     const newlyDone = await recordStep(userId, OnboardingStep.Done);

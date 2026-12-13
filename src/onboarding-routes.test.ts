@@ -52,11 +52,13 @@ async function withWorker(f: (reply: { status: number; error?: string }) => Prom
     }
 }
 
-test("GET: pair for a new user, questionnaire once a device is paired", async () => {
+test("GET: questionnaire for a new user, pair after it, test once a device is paired", async () => {
     const u = await makeUser()
+    expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "questionnaire", device_id: null, phone: null })
+    await call("POST", "/questionnaire/skip", u.user_id)
     expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "pair", device_id: null, phone: null })
     const { device_id } = await pair(u.user_id)
-    expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "questionnaire", device_id, phone: "972501234567" })
+    expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "test", device_id, phone: "972501234567" })
 })
 
 test("POST /device twice returns the same device", async () => {

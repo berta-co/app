@@ -51,5 +51,5 @@ test("the questionnaire has no visible Skip, and the host starts from the first 
     expect(q).not.toMatch(/t\.skip\b/)
     expect(q).toContain("skipQuestionnaire()")
     const host = await Bun.file(new URL("./components/DummyOnboarding.tsx", import.meta.url)).text()
-    expect(host).toContain("pair: \"questionnaire\"")
+    expect(host).toContain("questionnaire: \"pair\"")
 })

@@ -27,7 +27,7 @@ export function dummyOnboardingApi({ lang, fail = false, pairMs = DUMMY_PAIR_MS 
     let shownAt: number | null = null
     let failNext = fail
     return {
-        state: async () => ({ step: "pair", device_id: null, phone: null }),
+        state: async () => ({ step: "questionnaire", device_id: null, phone: null }),
         ensureDevice: async () => ({ device_id: 1 }),
         questions: async () => ({ survey_id: 1, questions: SURVEYS[lang].questions }),
         answer: async () => {},

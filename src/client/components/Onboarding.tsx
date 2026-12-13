@@ -8,7 +8,7 @@ import { OnboardingQuestionnaire } from "./OnboardingQuestionnaire"
 import { OnboardingTest } from "./OnboardingTest"
 
 /** Sign-in is step 1, done by the time this shows. */
-const STEP_NUMBER = { pair: 2, questionnaire: 3, test: 4 } as const
+const STEP_NUMBER = { questionnaire: 2, pair: 3, test: 4 } as const
 const STEPS = 4
 
 /** `testDone`: the host keeps the test step showing after the server marked it done, until the user continues. */

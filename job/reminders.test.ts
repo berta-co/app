@@ -56,8 +56,8 @@ async function run(u: { email: string }, now = new Date()) {
 }
 const typesOf = async (user_id: number) => (await db.selectFrom("emails").select("type").where("user_id", "=", user_id).where("sent_at", "is not", null).orderBy("type").execute()).map((r) => r.type)
 
-test("a day after signup without a paired device: pair your device, once", async () => {
-    const u = await makeAt({ activated: 1.1 })
+test("a day after the questionnaire without a paired device: pair your device, once", async () => {
+    const u = await makeAt({ activated: 5, steps: { [OnboardingStep.Questionnaire]: 1.1 } })
     const [e, ...rest] = await run(u)
     expect(rest).toEqual([])
     expect(e!.subject).toContain("Pair your device")
@@ -115,7 +115,7 @@ test("rows from before the feature (dated 1970) never count", async () => {
 })
 
 test("in the user's language, with a working opt-out link and one-click headers", async () => {
-    const u = await makeAt({ activated: 1.1, lang: "he" })
+    const u = await makeAt({ activated: 5, lang: "he", steps: { [OnboardingStep.Questionnaire]: 1.1 } })
     const [e] = await run(u)
     expect(e!.html).toContain('dir="rtl"')
     expect(e!.text).toContain("https://berta.co/he/dash?utm_source=email&utm_medium=reminder&utm_campaign=pair#setup")
@@ -181,9 +181,9 @@ test("the referral email waits up to 30 days, not longer, and skips opted-out us
     for (const u of [old, out]) expect((await run(u)).some((m) => m.subject.includes("free credits"))).toBe(false)
 })
 
-test("a day after pairing without the questionnaire: answer it, once, in the user's language, with the opt-out", async () => {
-    expect(await run(await makeAt({ paired: 0.9, done: false }))).toEqual([])
-    const u = await makeAt({ paired: 1.1, done: false, lang: "es" })
+test("a day after signup without the questionnaire: answer it, once, in the user's language, with the opt-out", async () => {
+    expect(await run(await makeAt({ activated: 0.9 }))).toEqual([])
+    const u = await makeAt({ activated: 1.1, lang: "es" })
     const [e, ...rest] = await run(u)
     expect(rest).toEqual([])
     expect(e!.subject).toContain("preguntas")
@@ -203,16 +203,16 @@ test("an opted-out user gets no onboarding reminder", async () => {
     expect(await run(v)).toEqual([])
 })
 
-test("a day after the questionnaire (answered or skipped) without a test message: send one", async () => {
+test("a day after pairing without a test message: send one", async () => {
     for (const step of [OnboardingStep.Questionnaire, OnboardingStep.QuestionnaireSkipped]) {
-        const u = await makeAt({ paired: 3, steps: { [step]: 1.1 } })
+        const u = await makeAt({ paired: 1.1, steps: { [step]: 3 } })
         const [e, ...rest] = await run(u)
         expect(rest).toEqual([])
         expect(e!.text).toContain("https://berta.co/en/dash?utm_source=email&utm_medium=reminder&utm_campaign=test\n")
         expect(await typesOf(u.user_id)).toEqual([ReminderEmail.OnboardingTest])
         expect(await run(u)).toEqual([])
     }
-    expect(await run(await makeAt({ paired: 3, steps: { [OnboardingStep.Questionnaire]: 0.5 } }))).toEqual([])
+    expect(await run(await makeAt({ paired: 0.5, steps: { [OnboardingStep.Questionnaire]: 3 } }))).toEqual([])
     for (const step of [OnboardingStep.TestSent, OnboardingStep.TestSkipped]) {
         expect(await run(await makeAt({ paired: 3, steps: { [OnboardingStep.Questionnaire]: 1.1, [step]: 1 } }))).toEqual([])
     }
@@ -232,6 +232,6 @@ test("a user still in onboarding gets no schedule reminder; once done they do", 
 })
 
 test("a user who never paired still gets the pair reminder", async () => {
-    const [e] = await run(await makeAt({ activated: 1.1 }))
+    const [e] = await run(await makeAt({ activated: 5, steps: { [OnboardingStep.Questionnaire]: 1.1 } }))
     expect(e!.text).toContain("utm_campaign=pair#setup")
 })

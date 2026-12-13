@@ -15,25 +15,29 @@ const rows = async (userId: number) =>
         .map((r) => r.step)
         .sort((a, b) => a - b);
 
-test("currentStep: a new user is at pair", async () => {
+test("currentStep: a new user is at the questionnaire, before any device", async () => {
     const u = await makeUser();
-    expect(await currentStep(u.user_id)).toBe("pair");
+    expect(await currentStep(u.user_id)).toBe("questionnaire");
     expect(await rows(u.user_id)).toEqual([]);
-});
-
-test("currentStep: paired user without rows is at questionnaire", async () => {
-    const u = await makeUser();
     await addDevice(u.user_id);
     expect(await currentStep(u.user_id)).toBe("questionnaire");
 });
 
-test("currentStep: a questionnaire row moves to test, a test row to done with one Done row", async () => {
+test("currentStep: after the questionnaire, no paired device means pair", async () => {
     for (const q of [OnboardingStep.Questionnaire, OnboardingStep.QuestionnaireSkipped]) {
         const u = await makeUser();
-        await addDevice(u.user_id);
         await recordStep(u.user_id, q);
-        expect(await currentStep(u.user_id)).toBe("test");
+        expect(await currentStepDetail(u.user_id)).toEqual({ step: "pair", newlyPaired: false, newlyDone: false });
+        await addDevice(u.user_id, false);
+        expect(await currentStep(u.user_id)).toBe("pair");
     }
+});
+
+test("currentStep: questionnaire and a paired device move to test, a test row to done with one Done row", async () => {
+    const t0 = await makeUser();
+    await recordStep(t0.user_id, OnboardingStep.Questionnaire);
+    await addDevice(t0.user_id);
+    expect(await currentStep(t0.user_id)).toBe("test");
     for (const t of [OnboardingStep.TestSent, OnboardingStep.TestSkipped]) {
         const u = await makeUser();
         await addDevice(u.user_id);
@@ -47,15 +51,15 @@ test("currentStep: a questionnaire row moves to test, a test row to done with on
     }
 });
 
-test("currentStep: records Paired once when a paired device is first seen, and never twice", async () => {
+test("currentStep: records Paired once when a paired device is first seen after the questionnaire, and never twice", async () => {
     const u = await makeUser();
-    expect(await rows(u.user_id)).toEqual([]);
+    await recordStep(u.user_id, OnboardingStep.Questionnaire);
     await addDevice(u.user_id);
     const a = await currentStepDetail(u.user_id);
-    expect(a).toEqual({ step: "questionnaire", newlyPaired: true, newlyDone: false });
+    expect(a).toEqual({ step: "test", newlyPaired: true, newlyDone: false });
     const b = await currentStepDetail(u.user_id);
     expect(b.newlyPaired).toBe(false);
-    expect(await rows(u.user_id)).toEqual([OnboardingStep.Paired]);
+    expect(await rows(u.user_id)).toEqual([OnboardingStep.Questionnaire, OnboardingStep.Paired]);
 });
 
 test("currentStep: a Done user whose device is logged out is at pair, and back at done after re-pairing, with no new rows", async () => {

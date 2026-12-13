@@ -7,7 +7,7 @@ import type { Lang } from "../../i18n"
 import { Onboarding } from "./Onboarding"
 
 type Step = OnboardingState["step"]
-const NEXT: Record<Step, Step | "end"> = { pair: "questionnaire", questionnaire: "test", test: "end" }
+const NEXT: Record<Step, Step | "end"> = { questionnaire: "pair", pair: "test", test: "end" }
 
 export function DummyOnboarding({ lang, start, fail }: { lang: Lang; start: Step; fail: boolean }) {
     const t = tr().dash.onboarding
@@ -29,7 +29,7 @@ export function DummyOnboarding({ lang, start, fail }: { lang: Lang; start: Step
                     </div>
                 </main>
             ) : (
-                <Onboarding key={`${run}-${step}`} api={api} state={{ step, device_id: step === "pair" ? null : 1, phone: step === "pair" ? null : DUMMY_PHONE }} onAdvance={() => setStep(NEXT[step])} />
+                <Onboarding key={`${run}-${step}`} api={api} state={{ step, device_id: step === "test" ? 1 : null, phone: step === "test" ? DUMMY_PHONE : null }} onAdvance={() => setStep(NEXT[step])} />
             )}
         </>
     )
