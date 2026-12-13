@@ -10,7 +10,7 @@ import { META_FUNNEL_MAX_AGE_MS, META_FUNNEL_RETRY_MS, META_FUNNEL_TRIES } from 
 import { metaLive, sendFunnelEvent, type FunnelEvent } from "../src/meta"
 
 /** App-level enum stored in `meta_events.type` (smallint). Never renumber; only append. */
-export const MetaStep = { DevicePaired: 1, ContactCreated: 2, TemplateCreated: 3, ScheduleCreated: 4 } as const
+export const MetaStep = { DevicePaired: 1, ContactCreated: 2, TemplateCreated: 3, ScheduleCreated: 4, OnboardingQuestionnaire: 5, OnboardingTest: 6, OnboardingDone: 7 } as const
 
 /** When the account `m` first did each step, or null. */
 const FIRST: Record<FunnelEvent, RawBuilder<unknown>> = {
@@ -18,6 +18,10 @@ const FIRST: Record<FunnelEvent, RawBuilder<unknown>> = {
     ContactCreated: sql`(select min(c.created_at) from contacts c where c.user_id = m.user_id)`,
     TemplateCreated: sql`(select min(t.created_at) from templates t where t.user_id = m.user_id)`,
     ScheduleCreated: sql`least((select min(s.created_at) from schedules s where s.user_id = m.user_id), (select min(g.created_at) from group_schedules g where g.user_id = m.user_id))`,
+    // onboarding_steps.step: Questionnaire 1, QuestionnaireSkipped 2, TestSent 3, TestSkipped 4 (not a test), Done 5.
+    OnboardingQuestionnaire: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step in (1, 2))`,
+    OnboardingTest: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step = 3)`,
+    OnboardingDone: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step = 5)`,
 }
 
 type Due = { user_id: number; email: string; fbc: string | null; user_agent: string; at: Date | string }

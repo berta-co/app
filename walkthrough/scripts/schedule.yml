@@ -1,18 +1,13 @@
 id: schedule
 title: Schedule a message
+device: "972501234567"
 steps:
   - id: who
     caption: In the <b>Scheduling</b> tab give the schedule a <b>title</b> and choose the <b>template</b>, the <b>contact</b> (or switch to a <b>group</b>) and the paired <b>device</b> that sends it.
     url: "/{lang}/dash"
-    wait: "nav a[data-tab=setup]"
-    # A new account has nothing to schedule yet: a paired device, a contact and a template are added first.
+    wait: "nav a[data-tab=contacts]"
+    # A new account has nothing to schedule yet: a contact and a template are added first (the account starts with a paired device).
     before:
-      - { action: click, el: "nav a[data-tab=setup]" }
-      - { action: type, el: "form.add input[name=name]", value: My phone }
-      - { action: click, el: "form.add button[type=submit]" }
-      - { action: click, el: "li.device .actions button" }
-      - { action: pair, el: "#pair-qr svg", value: "972501234567" }
-      - { action: scroll, el: "li.device:has-text('+972501234567')" }
       - { action: click, el: "nav a[data-tab=contacts]" }
       - { action: type, el: "form.add input[name=first_name]", value: Dana }
       - { action: type, el: "form.add input[name=last_name]", value: Levi }

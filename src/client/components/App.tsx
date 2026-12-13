@@ -1,4 +1,4 @@
-import { useEffect, useState } from "hono/jsx/dom"
+import { useEffect, useRef, useState } from "hono/jsx/dom"
 import { useReadOnly } from "../read-only"
 import { switchHref, tr } from "../i18n"
 import { env } from "../env"
@@ -17,7 +17,9 @@ import { Queue } from "./Queue"
 import { Referral } from "./Referral"
 import { Scheduling } from "./Scheduling"
 import { Setup } from "./Setup"
-import { isSetUp, openTab } from "../derived"
+import { gateNext, gateShows, openTab, type Gate } from "../derived"
+import { Onboarding } from "./Onboarding"
+import { realOnboardingApi, type OnboardingState } from "../onboarding-api"
 import { LiveControls } from "./LiveControls"
 import { FooterNotice } from "./FooterNotice"
 import { Usage } from "./Usage"
@@ -37,11 +39,37 @@ function useHash(): string {
 /** Tab bodies other tasks fill in: until then a placeholder. */
 const BODIES: Partial<Record<TabId, () => unknown>> = { contacts: Contacts, groups: Groups, templates: Templates, scheduling: Scheduling, queue: Queue, analytics: Analytics, usage: Usage, referral: Referral, setup: Setup }
 
+/** The onboarding stands in for the shell until the server says "done"; the test step's success screen stays until its Continue. */
 export function App() {
+    const raw = stores.onboarding.use().data
+    const server = raw?.step
+    const [gate, setGate] = useState<Gate>({ rendered: null, released: false })
+    const lastState = useRef<OnboardingState | null>(null) // the last onboarding state shown, for the held test screen
+    const shows = gateShows(gate, server)
+    const state = shows && raw && raw.step !== "done" ? (raw as OnboardingState) : shows ? lastState.current : null
+    useEffect(() => {
+        if (raw && raw.step !== "done") lastState.current = raw as OnboardingState
+        setGate((g) => gateNext(g, server))
+    }, [raw])
+    if (state && shows) {
+        return (
+            <>
+                <Onboarding api={realOnboardingApi} state={state} testDone={server === "done"} onAdvance={() => {
+                    setGate((g) => gateNext(g, server, "release"))
+                    void stores.onboarding.refetch()
+                }} />
+                <ConfirmDialog />
+                <CrashFeedback />
+            </>
+        )
+    }
+    return <Shell />
+}
+
+function Shell() {
     const t = tr()
     const hash = useHash()
-    const setUp = isSetUp(stores.devices.use().data ?? [])
-    const tab = openTab(hash, setUp)
+    const tab = openTab(hash)
     const label = t.dash.tabs[tab]
     useEffect(() => void (document.title = t.pageTitle(label)), [label])
     const credits = stores.credits.use().data
@@ -57,8 +85,7 @@ export function App() {
                     </a>
                     <nav>
                         {TAB_IDS.map((id) => {
-                            const locked = !setUp && id !== "setup"
-                            return <a href={locked ? undefined : `#${id}`} aria-disabled={locked ? "true" : undefined} title={locked ? t.dash.setupNeeded : undefined} data-tab={id} class={id === tab ? "active" : undefined} aria-current={id === tab ? "page" : undefined}>
+                            return <a href={`#${id}`} data-tab={id} class={id === tab ? "active" : undefined} aria-current={id === tab ? "page" : undefined}>
                                 <Icon icon={TAB_ICONS[id]} />
                                 {t.dash.tabs[id]}
                                 {id === "usage" && credits?.low && <span class="dot" title={t.dash.lowCredits} aria-label={t.dash.lowCredits}></span>}

@@ -1,0 +1,87 @@
+{
+    "title": "Welcome to Berta",
+    "intro": "A few quick questions to help us get Berta right for you.",
+    "credits": 0,
+    "lang": "en",
+    "questions": [
+        {
+            "id": "want",
+            "type": "single",
+            "text": "What do you want to send?",
+            "required": true,
+            "options": [
+                {
+                    "id": "birthdays",
+                    "text": "Birthday wishes"
+                },
+                {
+                    "id": "reminders",
+                    "text": "Reminders"
+                },
+                {
+                    "id": "business",
+                    "text": "Business updates"
+                },
+                {
+                    "id": "other",
+                    "text": "Something else",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "audience",
+            "type": "single",
+            "text": "Who will you send to?",
+            "required": true,
+            "options": [
+                {
+                    "id": "family",
+                    "text": "Family"
+                },
+                {
+                    "id": "friends",
+                    "text": "Friends"
+                },
+                {
+                    "id": "customers",
+                    "text": "Customers"
+                },
+                {
+                    "id": "other",
+                    "text": "Someone else",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "found",
+            "type": "single",
+            "text": "How did you find us?",
+            "required": true,
+            "options": [
+                {
+                    "id": "search",
+                    "text": "Web search"
+                },
+                {
+                    "id": "social",
+                    "text": "Social media"
+                },
+                {
+                    "id": "friend",
+                    "text": "A friend"
+                },
+                {
+                    "id": "ai",
+                    "text": "An AI assistant"
+                },
+                {
+                    "id": "other",
+                    "text": "Somewhere else",
+                    "other": true
+                }
+            ]
+        }
+    ]
+}

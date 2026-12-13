@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { ZodError } from "zod";
-import { getTimezone, setTimezone } from "./api";
+import { addContact, getTimezone, setTimezone } from "./api";
 import { makeUser, timezoneOf } from "./test-util";
 
 test("setTimezone accepts IANA names and trims", async () => {
@@ -34,4 +34,10 @@ test("setTimezone canonicalizes case", async () => {
     const u = await makeUser();
     expect(await setTimezone(u.user_id, { timezone: "asia/jerusalem" })).toEqual({ timezone: "Asia/Jerusalem" });
     expect(await timezoneOf(u.user_id)).toBe("Asia/Jerusalem");
+});
+
+test("a user with no device can add a contact", async () => {
+    const { user_id } = await makeUser();
+    const c = await addContact(user_id, { first_name: "Dana", phone: "+972541234567" });
+    expect(c.first_name).toBe("Dana");
 });

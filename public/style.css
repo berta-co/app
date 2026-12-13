@@ -217,8 +217,7 @@ main.doc .guide-toc li { margin: 0; }
 }
 .sidebar nav a:hover, .sidebar nav a.active { background: var(--hover); }
 .sidebar nav a.active { font-weight: 600; }
-.sidebar nav a[aria-disabled="true"], a.meter:not([href]) { opacity: .4; cursor: default; }
-.sidebar nav a[aria-disabled="true"]:hover { background: none; }
+a.meter:not([href]) { opacity: .4; cursor: default; }
 .sidebar nav .icon, .sidebar button.signout .icon { flex: none; }
 .sidebar form { margin: 0; }
 .sidebar button.signout {
@@ -344,7 +343,6 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
 /* Settings */
 .group p.mcp-lead { margin-block-end: .5rem; }
 .group h3 { margin: 1.25rem 0 .5rem; font-size: .9375rem; }
-.setup-needed { margin: 0 0 1.25rem; padding: .65rem 1rem; font-size: .875rem; font-weight: 600; background: #fff6dd; border: 1px solid #e0a100; border-radius: var(--radius); }
 div.inline.copy input { font-family: ui-monospace, monospace; font-size: .8125rem; }
 div.inline.copy { max-width: 48rem; margin-block-end: 1rem; }
 div.inline.copy button { min-width: 6.5rem; }
@@ -711,3 +709,37 @@ button.icon-only { flex: none; width: var(--button-height, 2.25rem); height: var
 .runway.yellow { background: #fff6db; border-color: #e0a100; }
 .runway.red { background: #fdeaea; border-color: #d93a3a; }
 .runway.red .balance, .runway.red .headline { color: #b42323; }
+
+/* Onboarding (src/client/components/Onboarding.tsx): full screen, one column, mobile first, big touch targets, logical properties so Hebrew mirrors. */
+.onboarding { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding-block: 1rem 2rem; padding-inline: .75rem; }
+.onb-dummy { margin: 0; padding: .5rem 1rem; text-align: center; font-size: .875rem; background: var(--surface); border-block-end: 1px solid currentColor; }
+.onb-card { inline-size: 100%; max-inline-size: 30rem; padding: 1.25rem; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); }
+.onb-head { margin-block-end: 1.25rem; }
+.onb-brand { margin: 0 0 .75rem; font-weight: 700; }
+.onb-progress { margin: 0 0 .4rem; }
+.onb-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.onb-bar li { block-size: .35rem; border-radius: 999px; background: var(--hover); }
+.onb-bar li.on { background: #25d366; }
+.onb-step { display: flex; flex-direction: column; gap: 1rem; }
+.onb-step h1 { margin: 0; font-size: 1.5rem; }
+.onb-step h2 { margin: 0; font-size: 1.125rem; text-align: center; }
+.onb-step > p, .onb-pair p { margin: 0; }
+.onb-pair { display: flex; flex-direction: column; gap: 1rem; }
+.onb-pair .qr { inline-size: min(100%, 17rem); margin-inline: auto; }
+.onb-field { display: flex; flex-direction: column; gap: .4rem; font-weight: 600; }
+.onb-field input { flex: none; min-block-size: 3rem; font-size: 1.125rem; text-align: start; }
+.onb-step button { min-block-size: 3rem; font-size: 1rem; white-space: normal; }
+.onb-primary { inline-size: 100%; }
+.onb-primary:disabled { opacity: .6; cursor: default; }
+.onb-link { align-self: center; background: none; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.onb-link:hover { background: var(--hover); }
+.onb-link:disabled { opacity: .5; cursor: default; }
+/* Two groups of four fit a 320px screen: the size follows the width, and the groups wrap if they still don't fit. */
+.onb-code { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .25rem .5rem; min-inline-size: 0; padding: 1rem .5rem; border: 1px solid var(--line); border-radius: var(--radius); font: 700 clamp(1.5rem, 8vw, 2.25rem)/1.1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; overflow-wrap: anywhere; user-select: all; }
+.onb-code-sep { color: var(--muted); letter-spacing: 0; }
+.onb-error { color: var(--radish-dark); font-weight: 600; }
+.onb-wait { color: var(--muted); font-weight: 600; }
+.onb-sent { padding-block: 1rem; font-size: 1.25rem; font-weight: 700; text-align: center; }
+.onb-question { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.onb-form { margin: 0; }
+@media (min-width: 40rem) { .onboarding { align-items: center; padding-block: 2rem; } .onb-card { padding: 2rem; } }

@@ -35,7 +35,7 @@ export const makeUser = async ({ acceptTerms: accepted = true, active = true } =
     return u;
 };
 
-/** A user who has paired a device, so may add contacts, templates and images. */
+/** A user with a paired device, as sending and testing need. */
 export const makeSetUpUser = async () => {
     const u = await makeUser();
     await db.insertInto("devices").values({ user_id: u.user_id, name: "setup", paired: true }).execute();

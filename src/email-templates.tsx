@@ -168,8 +168,8 @@ export function inviteEmail(lang: Lang, url: string): Email {
     }
 }
 
-export type Reminder = "pair" | "contacts" | "schedule" | "app" | "referral"
-const REMINDER_TABS: Record<Reminder, string> = { pair: "#setup", contacts: "#contacts", schedule: "#scheduling", app: "#setup", referral: "#referral" }
+export type Reminder = "pair" | "contacts" | "schedule" | "app" | "referral" | "questionnaire" | "test"
+const REMINDER_TABS: Record<Reminder, string> = { pair: "#setup", contacts: "#contacts", schedule: "#scheduling", app: "#setup", referral: "#referral", questionnaire: "", test: "" }
 
 /** An onboarding reminder (job/reminders.ts): promotional, so it ends with the opt-out link. */
 export function reminderEmail(lang: Lang, step: Reminder, unsubscribeUrl: string): Email {

@@ -2,7 +2,8 @@
 import { expect, test } from "bun:test"
 import { db, type SentStatus } from "../db"
 import { seedRun, seedSchedule } from "./test-seed"
-import { getSystemStats } from "./admin-stats"
+import { getOnboardingFunnel, getSystemStats } from "./admin-stats"
+import { OnboardingStep } from "./onboarding"
 import app from "./app"
 import { cookieFor, makeUser, spendCredits } from "./test-util"
 
@@ -68,6 +69,27 @@ test("payments without refunds, and opt-outs", async () => {
     expect(after.opt_outs - before.opt_outs).toBe(1)
 })
 
+test("onboarding funnel: users of the last 30 days that reached each step", async () => {
+    const before = await getOnboardingFunnel(NOW)
+    const step = (user_id: number, ...steps: number[]) =>
+        Promise.all(steps.map((s) => db.insertInto("onboarding_steps").values({ user_id, step: s }).execute()))
+    const a = await makeUser()
+    await step(a.user_id, OnboardingStep.Paired, OnboardingStep.Questionnaire, OnboardingStep.TestSent, OnboardingStep.Done)
+    const b = await makeUser()
+    await step(b.user_id, OnboardingStep.Paired, OnboardingStep.QuestionnaireSkipped, OnboardingStep.TestSkipped)
+    await makeUser() // signed up only
+    const c = await makeUser() // paired a device (for example through MCP) but the Paired marker was never written
+    await db.insertInto("devices").values({ user_id: c.user_id, name: "P", paired_at: new Date() }).execute()
+    for (const u of [a, b]) await db.insertInto("devices").values({ user_id: u.user_id, name: "P", paired_at: new Date() }).execute()
+    const old = await makeUser() // outside the window
+    await db.updateTable("users").set({ created_at: ago(40 * DAY) }).where("user_id", "=", old.user_id).execute()
+    await step(old.user_id, OnboardingStep.Paired, OnboardingStep.Done)
+    const after = await getOnboardingFunnel(NOW)
+    const grew = (k: keyof typeof after) => after[k] - before[k]
+    expect([grew("signed_up"), grew("paired"), grew("questionnaire"), grew("questionnaire_skipped")]).toEqual([4, 3, 1, 1])
+    expect([grew("test_sent"), grew("test_skipped"), grew("done")]).toEqual([1, 1, 1])
+})
+
 test("the admin home page shows them", async () => {
     const admin = await makeUser()
     const { email } = await db.selectFrom("users").select("email").where("user_id", "=", admin.user_id).executeTakeFirstOrThrow()
@@ -75,7 +97,7 @@ test("the admin home page shows them", async () => {
     process.env.ADMIN_EMAIL = email
     try {
         const html = await (await app.request("/admin", { headers: { cookie: cookieFor(admin.user_id) } })).text()
-        for (const label of ["Messages, last 30 days", "Queue", "Purchases", "Paired devices"]) expect(html).toContain(label)
+        for (const label of ["Messages, last 30 days", "Queue", "Purchases", "Paired devices", "Onboarding", "Questionnaire skipped"]) expect(html).toContain(label)
     } finally {
         if (old === undefined) delete process.env.ADMIN_EMAIL
         else process.env.ADMIN_EMAIL = old

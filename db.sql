@@ -336,6 +336,15 @@ CREATE TABLE notifications (
 CREATE INDEX notifications_pending_idx ON notifications (notification_id) WHERE data IS NOT NULL AND sent_at IS NULL;
 CREATE INDEX notifications_user_type_idx ON notifications (user_id, type, created_at DESC);
 
+-- onboarding_steps: the onboarding steps a user finished (src/onboarding.ts); `step` is an app-level enum (OnboardingStep).
+-- Pairing is not a row for the gate: it is devices.paired. `Paired` is only a marker for the funnel.
+CREATE TABLE onboarding_steps (
+    user_id int         NOT NULL REFERENCES users ON DELETE CASCADE,
+    step    smallint    NOT NULL,
+    at      timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, step)
+);
+
 -- emails: promotional emails (job/reminders.ts), at most one per user and `type` (app-level enum ReminderEmail).
 -- A row is claimed before sending; sent_at stays NULL when the send failed, and it is retried up to REMINDER_TRIES.
 CREATE TABLE emails (

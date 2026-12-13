@@ -1,22 +1,28 @@
 // JSON data for the dashboard's web-only stores (apps, credits, credit packs, limits) and, below, the device and app writes.
 // Cookie auth only (mounted under /dash, behind the session check in src/dash.tsx); none of this is in the API or MCP.
-import { Hono } from "hono"
+import { Hono, type Context } from "hono"
 import { getCookie } from "hono/cookie"
 import { z } from "zod"
 import { creditSourceName, db } from "../db"
-import { addDevice, addDeviceInput as deviceName, detectTimezone, setTimezoneInput } from "./api"
+import { addDevice, addDeviceInput as deviceName, detectTimezone, getPairingStatus, NotFoundError, pairDevice, PairingError, phoneSchema, setTimezoneInput, ValidationError, WhatsAppUnavailableError } from "./api"
 import { noteChanged } from "./changes"
 import { hasFooter, withFooter } from "./footer"
 import { LANG_COOKIE, langs, pickLang } from "./i18n/langs"
 import { mediaKey } from "./media"
 import { renderTemplate, usesName } from "./template"
 import { BillingError, confirmCheckout, createCheckout, dodoMode, isSku } from "./billing"
-import { getUsage, LimitError } from "./quota"
+import { assertCanAdd, getUsage, LimitError, lockLimits } from "./quota"
 import { origin } from "./origin"
 import { getRunway } from "./runway"
 import { notifyUser } from "./push"
+import type { Lang } from "./i18n"
+import type { OnboardingStepName } from "./onboarding"
 import { WorkerError, sendTest } from "./worker-client"
-import { CONTACT_NAME_MAX, CREDIT_PACKS_LISTED } from "./limits"
+import { CONTACT_NAME_MAX, CREDIT_PACKS_LISTED, ONBOARDING_SKIP_AFTER_FAILURE_MS } from "./limits"
+import { currentStepDetail, OnboardingStep, recordStep } from "./onboarding"
+import { track } from "./posthog"
+import { getSurvey, submitSurvey, unavailable } from "./surveys"
+import { config } from "../config"
 
 type Env = { Variables: { user_id: number } }
 
@@ -38,6 +44,66 @@ async function testSend(input: Parameters<typeof sendTest>[0]): Promise<{ error:
         if (code === "device_unpaired") return { error: "device_not_paired", status: 409 }
         return { error: "send_failed", status: 502 }
     }
+}
+
+/** Sends a device's test message to its own number: null when sent, else the route's error. Shared by the Devices tab and onboarding. */
+async function sendDeviceTest(userId: number, deviceId: number, lang: Lang): Promise<{ error: string; status: 404 | 409 | 429 | 502 } | null> {
+    const device = await db.selectFrom("devices").select(["name", "phone_number", "paired"]).where("device_id", "=", deviceId).where("user_id", "=", userId).executeTakeFirst()
+    if (!device) return { ...notFound, status: 404 }
+    if (!device.paired || !device.phone_number) return { error: "device_not_paired", status: 409 }
+    return testSend({ device_id: deviceId, to: device.phone_number, message: langs[lang].dash.devices.testMessage(device.name) })
+}
+
+/** The route error of a failed code pairing request: the codes the pairing UI needs (what the worker can say, and no more). */
+function pairingFailure(e: unknown): { error: string; status: 400 | 404 | 409 | 429 | 502 | 503 } {
+    if (e instanceof NotFoundError) return { ...notFound, status: 404 }
+    if (e instanceof ValidationError) return { ...invalid, status: 400 }
+    if (e instanceof PairingError) {
+        if (e.code === "already_paired") return { error: "already_paired", status: 409 }
+        if (e.code === "number_limit" || e.code === "rate") return { error: "rate", status: 429 }
+        if (e.code === "busy") return { error: "busy", status: 429 }
+        if (e.code === "full") return { error: "full", status: 503 }
+        if (e.code === "pairing_failed") return { error: "pairing_failed", status: 502 }
+        if (e.code === "") return { error: "terms", status: 409 } // the terms are not accepted (the one PairingError without a code)
+    }
+    if (!(e instanceof WhatsAppUnavailableError)) console.error("pairing:", e)
+    return { error: "unavailable", status: 502 }
+}
+
+/** When each user's last onboarding test message failed (ms): only then may the step be skipped. In memory: a restart just hides the skip until the next failure. */
+const testFailures = new Map<number, number>()
+
+export type OnboardingView = { step: OnboardingStepName; device_id: number | null; phone: string | null }
+
+/** Where the user is in onboarding, with their first device (a paired one preferred). */
+export async function getOnboarding(userId: number): Promise<OnboardingView> {
+    return (await getOnboardingDetail(userId)).view
+}
+
+/** `getOnboarding`, plus whether this call recorded the pairing or the end for the first time (reported by `reportOnboarding`). */
+export async function getOnboardingDetail(userId: number): Promise<{ view: OnboardingView; newlyPaired: boolean; newlyDone: boolean }> {
+    const [{ step, newlyPaired, newlyDone }, device] = await Promise.all([
+        currentStepDetail(userId),
+        db.selectFrom("devices").select(["device_id", "phone_number"]).where("user_id", "=", userId).orderBy("paired", "desc").orderBy("device_id").limit(1).executeTakeFirst(),
+    ])
+    return { view: { step, device_id: device?.device_id ?? null, phone: device?.phone_number ?? null }, newlyPaired, newlyDone }
+}
+
+type OnboardingReport = "questionnaire" | "questionnaire_skipped" | "test" | "test_skipped"
+
+/** Tells PostHog about onboarding progress made by this request (no account data: the step and the language only). Steps are sent only when newly recorded. */
+export function reportOnboarding(c: Context, news: { newlyPaired?: boolean; newlyDone?: boolean; step?: OnboardingReport }): void {
+    const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))
+    if (news.newlyPaired) track(c, "onboarding_step", { step: "pair", lang })
+    if (news.step) track(c, "onboarding_step", { step: news.step, lang })
+    if (news.newlyDone) track(c, "onboarding_done", { lang })
+}
+
+/** The step after a write: reports the pairing and the end if this call was the first to see them. */
+async function stepAfter(c: Context, userId: number, step?: OnboardingReport, written = true) {
+    const { step: now, newlyPaired, newlyDone } = await currentStepDetail(userId)
+    reportOnboarding(c, { newlyPaired, newlyDone, step: written ? step : undefined })
+    return now
 }
 
 /** OAuth apps (MCP clients) connected to the user, oldest first. */
@@ -142,18 +208,120 @@ export const dashData = new Hono<Env>()
         const user_id = c.get("user_id")
         const res = await db.deleteFrom("devices").where("device_id", "=", id).where("user_id", "=", user_id).executeTakeFirst()
         if (Number(res.numDeletedRows) === 0) return c.json(notFound, 404)
-        void notifyUser(user_id, ["devices", "groups", "schedules"])
+        void notifyUser(user_id, ["devices", "groups", "schedules", "onboarding"]) // onboarding: with no paired device the user is back at pairing
         return c.json({ deleted: true as const })
+    })
+    .get("/onboarding", async (c) => {
+        const { view, newlyPaired, newlyDone } = await getOnboardingDetail(c.get("user_id"))
+        reportOnboarding(c, { newlyPaired, newlyDone })
+        return c.json(view)
+    })
+    // Web-only: the user's first device, created unpaired when they have none, so the onboarding can show its QR code.
+    .post("/onboarding/device", async (c) => {
+        const user_id = c.get("user_id")
+        const name = langs[pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))].dash.onboarding.deviceName
+        // Look and insert under the limits lock, so parallel calls (two tabs) end with one device; the limit still applies.
+        const { device_id, created } = await db.transaction().execute(async (trx) => {
+            await lockLimits(user_id, trx)
+            const existing = await trx.selectFrom("devices").select("device_id").where("user_id", "=", user_id).orderBy("paired", "desc").orderBy("device_id").limit(1).executeTakeFirst()
+            if (existing) return { device_id: existing.device_id, created: false }
+            await assertCanAdd(user_id, "devices", 1, trx)
+            const row = await trx.insertInto("devices").values({ user_id, name }).returning("device_id").executeTakeFirstOrThrow()
+            return { device_id: row.device_id, created: true }
+        })
+        if (!created) return c.json({ device_id })
+        void notifyUser(user_id, ["devices", "onboarding"])
+        return c.json({ device_id })
+    })
+    // The onboarding questionnaire: the user's language survey, or { skip: true } (recorded as skipped) when there is none to answer.
+    .get("/onboarding/questionnaire", async (c) => {
+        const user_id = c.get("user_id")
+        const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))
+        const id = config.onboardingSurveys[lang]
+        const survey = id === null ? undefined : await getSurvey(id)
+        const why = survey && survey.lang === lang ? await unavailable(survey, user_id) : undefined
+        if (survey && survey.lang === lang && !why) return c.json({ survey_id: survey.survey_id, questions: survey.questions })
+        // Already answered counts as done; the other reasons (none configured, closed, full) skip.
+        if (why === "answered") {
+            if (await recordStep(user_id, OnboardingStep.Questionnaire)) reportOnboarding(c, { step: "questionnaire" })
+        } else if (await recordStep(user_id, OnboardingStep.QuestionnaireSkipped)) reportOnboarding(c, { step: "questionnaire_skipped" })
+        void notifyUser(user_id, "onboarding")
+        return c.json({ skip: true as const })
+    })
+    .post("/onboarding/questionnaire", async (c) => {
+        const user_id = c.get("user_id")
+        const id = config.onboardingSurveys[pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))]
+        if (id === null) return c.json(notFound, 404)
+        const form = await c.req.json().catch(() => undefined)
+        if (typeof form !== "object" || form === null || Array.isArray(form)) return c.json({ error: "invalid" }, 400)
+        const result = await submitSurvey(user_id, id, form as Record<string, unknown>)
+        if (result === "invalid") return c.json({ error: "invalid" }, 400)
+        // Answered already counts as done; a closed or full survey cannot be answered, so the step is skipped.
+        const answered = result === "done" || result === "answered"
+        const written = await recordStep(user_id, answered ? OnboardingStep.Questionnaire : OnboardingStep.QuestionnaireSkipped)
+        void notifyUser(user_id, "onboarding")
+        return c.json({ step: await stepAfter(c, user_id, answered ? "questionnaire" : "questionnaire_skipped", written) })
+    })
+    .post("/onboarding/questionnaire/skip", async (c) => {
+        const user_id = c.get("user_id")
+        const written = await recordStep(user_id, OnboardingStep.QuestionnaireSkipped)
+        void notifyUser(user_id, "onboarding")
+        return c.json({ step: await stepAfter(c, user_id, "questionnaire_skipped", written) })
+    })
+    .post("/onboarding/test", async (c) => {
+        const user_id = c.get("user_id")
+        const device = await db.selectFrom("devices").select("device_id").where("user_id", "=", user_id).where("paired", "=", true).orderBy("device_id").limit(1).executeTakeFirst()
+        if (!device) return c.json({ error: "device_not_paired" }, 409)
+        const failed = await sendDeviceTest(user_id, device.device_id, pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language")))
+        if (failed) {
+            if (failed.error !== "too_soon") testFailures.set(user_id, Date.now())
+            return c.json({ error: failed.error }, failed.status)
+        }
+        testFailures.delete(user_id)
+        const written = await recordStep(user_id, OnboardingStep.TestSent)
+        void notifyUser(user_id, "onboarding")
+        return c.json({ step: await stepAfter(c, user_id, "test", written) })
+    })
+    .post("/onboarding/test/skip", async (c) => {
+        const user_id = c.get("user_id")
+        const at = testFailures.get(user_id)
+        if (at === undefined || Date.now() - at > ONBOARDING_SKIP_AFTER_FAILURE_MS) return c.json({ error: "not_failed" }, 409)
+        const written = await recordStep(user_id, OnboardingStep.TestSkipped)
+        void notifyUser(user_id, "onboarding")
+        return c.json({ step: await stepAfter(c, user_id, "test_skipped", written) })
+    })
+    // Web-only: starts pairing an unpaired device by link code (the worker keeps the attempt open); the phone is the one the code is typed on.
+    .post("/devices/:id/pair-code", async (c) => {
+        const id = parseId(c.req.param("id"))
+        if (id === null) return c.json(notFound, 404)
+        const body = z.object({ phone: phoneSchema }).safeParse(await c.req.json().catch(() => null))
+        if (!body.success) return c.json(invalid, 400)
+        try {
+            const r = await pairDevice(c.get("user_id"), { device_id: id, method: "code", phone: body.data.phone }, origin(c))
+            if (r.method !== "code") return c.json(invalid, 400)
+            return c.json({ code: r.code, expires_in: r.expires_in })
+        } catch (e) {
+            const f = pairingFailure(e)
+            return c.json({ error: f.error }, f.status)
+        }
+    })
+    // Web-only: whether the device paired, and how its last link-code attempt went.
+    .get("/devices/:id/pairing", async (c) => {
+        const id = parseId(c.req.param("id"))
+        if (id === null) return c.json(notFound, 404)
+        try {
+            const r = await getPairingStatus(c.get("user_id"), { device_id: id })
+            return c.json(r.status === "failed" ? { status: "failed" as const, error: r.code } : { status: r.status })
+        } catch (e) {
+            const f = pairingFailure(e)
+            return c.json({ error: f.error }, f.status)
+        }
     })
     // Web-only: sends an informative test message from the device to its own number (through the worker, not the queue: no schedule, run or credit).
     .post("/devices/:id/test", async (c) => {
         const id = parseId(c.req.param("id"))
         if (id === null) return c.json(notFound, 404)
-        const device = await db.selectFrom("devices").select(["name", "phone_number", "paired"]).where("device_id", "=", id).where("user_id", "=", c.get("user_id")).executeTakeFirst()
-        if (!device) return c.json(notFound, 404)
-        if (!device.paired || !device.phone_number) return c.json({ error: "device_not_paired" }, 409)
-        const message = langs[pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))].dash.devices.testMessage(device.name)
-        const failed = await testSend({ device_id: id, to: device.phone_number, message })
+        const failed = await sendDeviceTest(c.get("user_id"), id, pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language")))
         return failed ? c.json({ error: failed.error }, failed.status) : c.json({ ok: true as const })
     })
     // Web-only: a template, filled with the given name, sent from a device to its own number, as a recipient would get it

@@ -1,6 +1,6 @@
 import { Clock, Send, Smartphone } from "lucide"
 import { TAB_ICONS } from "../../tabs"
-import { isSetUp, meters, type Meter } from "../derived"
+import { meters, type Meter } from "../derived"
 import { tr } from "../i18n"
 import { stores } from "../stores"
 import { Icon } from "./Icon"
@@ -25,7 +25,7 @@ export function StatusBar() {
                 const label = m.key === "credits" ? t.messages : t[m.key]
                 const used = m.key === "credits" ? t.messagesTitle(m.used, m.max) : t.usedTitle(m.used, m.max)
                 return (
-                    <a class={`meter ${m.level}`} href={isSetUp(devices) ? "#usage" : undefined} title={`${label.charAt(0).toLocaleUpperCase()}${label.slice(1)}: ${used}`}>
+                    <a class={`meter ${m.level}`} href="#usage" title={`${label.charAt(0).toLocaleUpperCase()}${label.slice(1)}: ${used}`}>
                         <span class="meter-head">
                             <Icon icon={ICONS[m.key]} size={16} />
                             <span class="meter-label">{label}</span>

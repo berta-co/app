@@ -1,0 +1,87 @@
+{
+    "title": "ברוכים הבאים לברטה",
+    "intro": "כמה שאלות קצרות שיעזרו לנו להתאים את ברטה בשבילך.",
+    "credits": 0,
+    "lang": "he",
+    "questions": [
+        {
+            "id": "want",
+            "type": "single",
+            "text": "מה תרצו לשלוח?",
+            "required": true,
+            "options": [
+                {
+                    "id": "birthdays",
+                    "text": "ברכות יום הולדת"
+                },
+                {
+                    "id": "reminders",
+                    "text": "תזכורות"
+                },
+                {
+                    "id": "business",
+                    "text": "עדכונים עסקיים"
+                },
+                {
+                    "id": "other",
+                    "text": "משהו אחר",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "audience",
+            "type": "single",
+            "text": "למי תשלחו?",
+            "required": true,
+            "options": [
+                {
+                    "id": "family",
+                    "text": "למשפחה"
+                },
+                {
+                    "id": "friends",
+                    "text": "לחברים"
+                },
+                {
+                    "id": "customers",
+                    "text": "ללקוחות"
+                },
+                {
+                    "id": "other",
+                    "text": "למישהו אחר",
+                    "other": true
+                }
+            ]
+        },
+        {
+            "id": "found",
+            "type": "single",
+            "text": "איך הגעתם אלינו?",
+            "required": true,
+            "options": [
+                {
+                    "id": "search",
+                    "text": "חיפוש באינטרנט"
+                },
+                {
+                    "id": "social",
+                    "text": "רשתות חברתיות"
+                },
+                {
+                    "id": "friend",
+                    "text": "חבר או חברה"
+                },
+                {
+                    "id": "ai",
+                    "text": "עוזר בינה מלאכותית"
+                },
+                {
+                    "id": "other",
+                    "text": "ממקום אחר",
+                    "other": true
+                }
+            ]
+        }
+    ]
+}

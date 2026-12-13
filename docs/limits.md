@@ -60,7 +60,7 @@ Sent by `job/reminders.ts`, once per user and step, only to users who have not u
 
 | Limit | Value | Constant | Notes |
 |---|---|---|---|
-| Delay after the previous step | 1 day (pair, contacts, schedule), 7 days (app), 2 days after the first sent message (referral) | `REMINDER_DELAY_DAYS` | |
+| Delay after the previous step | 1 day (pair, contacts, schedule, questionnaire, test), 7 days (app), 2 days after the first sent message (referral) | `REMINDER_DELAY_DAYS` | |
 | How long a due reminder stays due | 7 days; 30 days for the referral one | `REMINDER_WINDOW_DAYS`, `REFERRAL_EMAIL_WINDOW_DAYS` | Older accounts and long outages get nothing |
 | Tries per reminder | 3, at least 30 min apart | `REMINDER_TRIES`, `REMINDER_RETRY_MS` | |
 | Check for due reminders | every hour | `app.yml` | |
@@ -180,6 +180,9 @@ One image per template, and one per one-time message.
 | Worker pairing server request body | 1 KB | `PAIR_REQUEST_MAX_BYTES` | The public port only opens the pairing WebSocket |
 | Enqueue / test send request timeout | 10 s / 60 s | `ENQUEUE_TIMEOUT_MS`, `TEST_SEND_TIMEOUT_MS` | |
 | Test message cooldown (device and template tests share it) | 30 s per device | `TEST_COOLDOWN_MS` | 429 |
+| Onboarding: skipping the test step | allowed for 10 min after a test message failed | `ONBOARDING_SKIP_AFTER_FAILURE_MS` | 409 `not_failed` |
+| Onboarding: checking a link code's pairing | every 3 s while the code is shown | `ONBOARDING_PAIR_POLL_MS` | Dashboard only |
+| Dummy onboarding page: pretend pairing time | 6 s after a code or QR is shown | `DUMMY_PAIR_MS` | Preview only, nothing is saved |
 | A send whose result cannot be written | written again after 1, 5, 15, then every 30 s, until it works | `RECORD_RETRY_MS` | The message is not sent again, and its number sends nothing more meanwhile |
 | A stopping worker | waits up to 90 s for the sends in progress, then up to 5 s for each closing step | `SHUTDOWN_DRAIN_MS`, `SHUTDOWN_STEP_MS` | Below the 120 s grace period in `app.yml`. The steps: saving the keys (before and after closing the connections), releasing the send lock |
 | Send lock (one sending worker) | asked every 1 s, checked every 10 s, 5 s per query; alert after 3 min of waiting | `LEADER_POLL_MS`, `LEADER_CHECK_MS`, `LEADER_QUERY_TIMEOUT_MS`, `LEADER_WAITING_ALERT_MS` | |

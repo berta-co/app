@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { deviceScheduleCount, isSetUp, meters, openTab, pairTarget, sentCount } from "./derived"
+import { deviceScheduleCount, gateNext, gateShows, holdStep, meters, openTab, pairTarget, sentCount } from "./derived"
 
 const limits = { max_contacts: 50, max_groups: 10, bought_groups: 0, max_templates: 5, max_schedules: 50, bought_contacts: 0, bought_templates: 0, bought_schedules: 0, max_devices: 2, bought_devices: 0, max_daily_messages: 50, bought_daily_messages: 0, sent_24h: 0 }
 const credits = { balance: 30, granted: 30, low: false }
@@ -62,24 +62,74 @@ test("the 24 hour meter: sent of the limit, full when over it or when the limit 
     expect(m(0, 0)).toMatchObject({ pct: 100, level: "red" })
 })
 
-test("isSetUp: some device was paired, even if it is logged out now", () => {
-    const never = { paired: false, phone_number: null }
-    expect(isSetUp([])).toBe(false)
-    expect(isSetUp([never])).toBe(false)
-    expect(isSetUp([never, { paired: true, phone_number: null }])).toBe(true)
-    expect(isSetUp([{ paired: false, phone_number: "972500000000" }])).toBe(true)
-})
-
-test("openTab: the tab the hash names once a device was paired, else (and for unknown hashes) Setup", () => {
-    expect(openTab("#contacts", true)).toBe("contacts")
-    expect(openTab("#setup", true)).toBe("setup")
-    expect(openTab("#queue", true)).toBe("queue")
-    for (const hash of ["", "#nope", "#devices", "#settings"]) expect(openTab(hash, true)).toBe("setup")
-    for (const hash of ["#contacts", "#usage", "#scheduling", ""]) expect(openTab(hash, false)).toBe("setup")
+test("openTab: the tab the hash names, else (unknown or empty hash) Contacts", () => {
+    expect(openTab("#contacts")).toBe("contacts")
+    expect(openTab("#setup")).toBe("setup")
+    expect(openTab("#queue")).toBe("queue")
+    for (const hash of ["", "#nope", "#devices", "#settings"]) expect(openTab(hash)).toBe("contacts")
 })
 
 test("pairTarget: the unpaired device ?pair names, else nothing", () => {
     const devices = [{ device_id: 1, paired: false }, { device_id: 2, paired: true }]
     expect(pairTarget("?pair=1", devices)).toBe(devices[0]!)
     for (const s of ["", "?pair=2", "?pair=3", "?pair=x", "?pair=1.5", "?pair="]) expect(pairTarget(s, devices)).toBeNull()
+})
+
+test("holdStep: only the test screen outlives the server's done, until released", () => {
+    expect(holdStep("test", "done", false)).toBe("test")
+    expect(holdStep("test", "done", true)).toBeNull() // Continue or Skip
+    expect(holdStep("pair", "done", false)).toBeNull()
+    expect(holdStep("questionnaire", "done", false)).toBeNull()
+    expect(holdStep(null, "done", false)).toBeNull() // a fresh load
+    expect(holdStep("test", "test", false)).toBeNull()
+    expect(holdStep("test", "pair", false)).toBeNull()
+})
+
+// Drives the gate like the component: each server ping (`s`), then render, then the commit that records what was shown.
+function run(steps: (string | undefined)[]): (string | null)[] {
+    let gate = { rendered: null, released: false } as ReturnType<typeof gateNext>
+    const shown: (string | null)[] = []
+    for (const step of steps) {
+        if (step === "release") {
+            gate = gateNext(gate, last, "release")
+            shown.push(gateShows(gate, last))
+            continue
+        }
+        last = step as typeof last
+        shown.push(gateShows(gate, last))
+        gate = gateNext(gate, last)
+    }
+    return shown
+}
+let last: "pair" | "questionnaire" | "test" | "done" | undefined
+
+test("gate: Send, store done, Continue -> dashboard", () => {
+    expect(run(["test", "done", "release", "done"])).toEqual(["test", "test", null, null])
+})
+test("gate: the store is done before the response, Continue -> dashboard", () => {
+    expect(run(["test", "done", "done", "release"])).toEqual(["test", "test", "test", null])
+})
+test("gate: a fresh load with done -> dashboard", () => {
+    expect(run(["done", "done"])).toEqual([null, null])
+})
+test("gate: more pings after Continue stay on the dashboard", () => {
+    expect(run(["test", "done", "release", "done", "done", "done"])).toEqual(["test", "test", null, null, null, null])
+})
+test("gate: done, logout, re-pair, done -> no test screen", () => {
+    expect(run(["pair", "questionnaire", "test", "done", "release", "pair", "done"])).toEqual(["pair", "questionnaire", "test", "test", null, "pair", null])
+    expect(run(["test", "done", "pair", "done"])).toEqual(["test", "test", "pair", null])
+})
+test("gate: Skip while the server says test, then done -> dashboard, never the success screen", () => {
+    expect(run(["test", "release", "done"])).toEqual(["test", "test", null])
+})
+test("gate: Continue before the server reaches done, then done -> dashboard with one tap", () => {
+    expect(run(["test", "release", "test", "done"])).toEqual(["test", "test", "test", null])
+})
+test("gate: a release then a real logout lets the next test be held again", () => {
+    expect(run(["test", "release", "done", "pair", "test", "done"])).toEqual(["test", "test", null, "pair", "test", "test"])
+})
+test("gate: a release on an earlier step does not drop the test success screen", () => {
+    expect(run(["questionnaire", "release", "test", "done"])).toEqual(["questionnaire", "questionnaire", "test", "test"])
+    expect(run(["pair", "release", "questionnaire", "release", "test", "done"])).toEqual(["pair", "pair", "questionnaire", "questionnaire", "test", "test"])
+    expect(run(["pair", "release", "questionnaire", "release", "test", "done", "release", "done"])).toEqual(["pair", "pair", "questionnaire", "questionnaire", "test", "test", null, null])
 })

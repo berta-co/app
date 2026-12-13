@@ -5,6 +5,7 @@ import { config } from "../config"
 import app from "./app"
 import { removePosts, seedPost } from "./blog/test-posts"
 import { setPostHog } from "./posthog"
+import { setWorkerUrl } from "./worker-client"
 import { cookieFor, makeUser, trackUser } from "./test-util"
 import { setMaxActive, waitlistStatus } from "./waitlist"
 
@@ -125,4 +126,67 @@ test("the privacy policy names PostHog", async () => {
     const html = await (await request("/en/privacy")).text()
     expect(html).toContain("PostHog (in the EU)")
     expect(html).toContain("the page language, the type of device, whether you are signed in")
+    expect(html).toContain("how far a new account gets in the first-use setup (which step, and the language)")
+})
+
+const post = (user_id: number, path: string) =>
+    app.request(`/dash/onboarding${path}`, { method: "POST", headers: { "content-type": "application/json", origin: "http://localhost", cookie: cookieFor(user_id), "user-agent": CHROME, "cf-connecting-ip": "203.0.113.7", "accept-language": "es" }, body: "{}" })
+const onboardingCalls = () => calls.filter((c) => String(c.event).startsWith("onboarding"))
+
+test("each onboarding step is sent once, with its step and language and nothing about the account", async () => {
+    const u = await makeUser()
+    const email = (await db.selectFrom("users").select("email").where("user_id", "=", u.user_id).executeTakeFirstOrThrow()).email
+    await db.insertInto("devices").values({ user_id: u.user_id, name: "P", phone_number: "972501234567", paired: true }).execute()
+    const get = () => app.request("/dash/onboarding", { headers: { cookie: cookieFor(u.user_id), "user-agent": CHROME, "cf-connecting-ip": "203.0.113.7", "accept-language": "es" } })
+    await get()
+    await get()
+    await post(u.user_id, "/questionnaire/skip")
+    await post(u.user_id, "/questionnaire/skip")
+    await new Promise((r) => setTimeout(r, 10))
+    expect(onboardingCalls().map((c) => [c.event, c.properties.step, c.properties.lang])).toEqual([["onboarding_step", "pair", "es"], ["onboarding_step", "questionnaire_skipped", "es"]])
+    await db.insertInto("onboarding_steps").values({ user_id: u.user_id, step: 3 }).execute()
+    await post(u.user_id, "/questionnaire/skip")
+    await get()
+    await new Promise((r) => setTimeout(r, 10))
+    expect(onboardingCalls().map((c) => c.event)).toEqual(["onboarding_step", "onboarding_step", "onboarding_done"])
+    const sent = JSON.stringify(calls)
+    expect(sent).not.toContain(email)
+    expect(sent).not.toContain("user_id")
+})
+
+test("an answered questionnaire, a test and a skipped test are each sent with their step; the dashboard render does not repeat them", async () => {
+    const survey = await db.insertInto("surveys").values({ title: "t", lang: "en", credits: 0, open: true, questions: [{ id: "q", type: "single", text: "Q", required: true, options: [{ id: "a", text: "A" }, { id: "b", text: "B" }] }] }).returning("survey_id").executeTakeFirstOrThrow()
+    const saved = config.onboardingSurveys.en
+    config.onboardingSurveys.en = survey.survey_id
+    let status = 200
+    const server = Bun.serve({ port: 0, fetch: () => (status === 200 ? Response.json({ ok: true }) : Response.json({ error: "whatsapp_down" }, { status })) })
+    setWorkerUrl(`http://localhost:${server.port}`)
+    try {
+        const u = await makeUser()
+        const headers = { cookie: cookieFor(u.user_id), "user-agent": CHROME, "cf-connecting-ip": "203.0.113.7", "accept-language": "en", origin: "http://localhost", "content-type": "application/json" }
+        await db.insertInto("devices").values({ user_id: u.user_id, name: "P", phone_number: "972501234567", paired: true }).execute()
+        await app.request("/dash/onboarding", { headers })
+        await app.request("/en/dash", { headers })
+        expect((await app.request("/dash/onboarding/questionnaire", { method: "POST", headers, body: JSON.stringify({ q_q: "a" }) })).status).toBe(200)
+        expect((await app.request("/dash/onboarding/test", { method: "POST", headers, body: "{}" })).status).toBe(200)
+        await app.request("/en/dash", { headers })
+        await new Promise((r) => setTimeout(r, 10))
+        expect(onboardingCalls().map((c) => c.properties.step ?? c.event)).toEqual(["pair", "questionnaire", "test", "onboarding_done"])
+
+        const v = await makeUser()
+        const vh = { ...headers, cookie: cookieFor(v.user_id) }
+        calls = []
+        await db.insertInto("devices").values({ user_id: v.user_id, name: "P", phone_number: "972501234568", paired: true }).execute()
+        await db.insertInto("onboarding_steps").values({ user_id: v.user_id, step: 2 }).execute()
+        status = 500
+        await app.request("/dash/onboarding/test", { method: "POST", headers: vh, body: "{}" })
+        expect((await app.request("/dash/onboarding/test/skip", { method: "POST", headers: vh, body: "{}" })).status).toBe(200)
+        await new Promise((r) => setTimeout(r, 10))
+        expect(onboardingCalls().map((c) => c.properties.step ?? c.event)).toEqual(["pair", "test_skipped", "onboarding_done"])
+    } finally {
+        setWorkerUrl()
+        void server.stop(true)
+        config.onboardingSurveys.en = saved
+        await db.deleteFrom("surveys").where("survey_id", "=", survey.survey_id).execute()
+    }
 })

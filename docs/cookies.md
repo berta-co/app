@@ -22,7 +22,9 @@ either needed for something the visitor asked for, or remembers a preference. Th
 | Dodo Payments | the checkout frame on their domain | when the user buys | theirs | the payment the user asked for |
 
 Analytics (`src/posthog.ts`) and Facebook ads (`src/meta.ts`) run on the server and store
-nothing in the browser. Session recording of the dashboard (`session-recording.md`) is a script
+nothing in the browser. PostHog also gets, from dashboard requests, how far a new account gets in the first-use
+setup (`onboarding_step`, `onboarding_done`: the step name and the language, no account data; privacy policy
+names it). Session recording of the dashboard (`session-recording.md`) is a script
 in the browser that stores nothing (`persistence: "memory"`) and is not loaded for visitors from
 the EEA, the UK and Switzerland.
 
@@ -43,7 +45,7 @@ promotional mail, and the option of turning it off in the Resend dashboard (Doma
   read article 5(3) widely enough to include it. PostHog stores neither. For Meta we avoid the
   question by sending nothing about visitors from the EEA, the UK and Switzerland.
 - **The funnel reported to Meta** (`facebook-ads.md`) sends a hash of a new account's email (or the ad click) with its
-  first steps. Nothing is stored in the browser, so no banner, but it is personal data going to an advertiser: the privacy
+  first steps (pairing, contact, template, schedule, and the onboarding questions, test message and end). Nothing is stored in the browser, so no banner, but it is personal data going to an advertiser: the privacy
   policy says so, and nothing is sent for the EEA, the UK, Switzerland or Global Privacy Control. Accounts made before
   2026-11-30 are not reported.
 - Outside the EU: Israel's privacy law asks for a clear notice (the privacy policy); US state

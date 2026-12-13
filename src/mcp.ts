@@ -34,7 +34,6 @@ import {
     getGroupsInput,
     listGroups,
     DeviceNotPairedError,
-    SetupRequiredError,
     DuplicatePhoneError,
     NotFoundError,
     ValidationError,
@@ -111,7 +110,7 @@ const userFacing = (err: unknown) => err instanceof ZodError || err instanceof L
 
 const failure = (err: unknown) => ({
     isError: true,
-    content: [{ type: "text" as const, text: err instanceof ZodError ? err.issues.map((i) => i.message).join("; ") : err instanceof SetupRequiredError ? "pair a WhatsApp device first: add_device and pair_device here, or the Setup tab of the web app" : userFacing(err) ? (err as Error).message : "request failed" }],
+    content: [{ type: "text" as const, text: err instanceof ZodError ? err.issues.map((i) => i.message).join("; ") : userFacing(err) ? (err as Error).message : "request failed" }],
 })
 
 const guard = async (fn: () => Promise<unknown>) => {

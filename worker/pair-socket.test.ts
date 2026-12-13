@@ -3,6 +3,7 @@ import { expect, setDefaultTimeout, test } from "bun:test"
 import { DisconnectReason } from "@whiskeysockets/baileys"
 import { db } from "../db"
 import { PAIR_RECONNECTS, REFERRAL_CREDITS } from "../src/limits"
+import { setPushSpy } from "../src/push"
 import { getBalance } from "../src/quota"
 import { recordReferral, referralToken } from "../src/referrals"
 import { makeUser, quietConsole, spendCredits } from "../src/test-util"
@@ -41,6 +42,20 @@ test("a QR is forwarded; open saves the device, plans it and reports the phone",
     expect(t.seen.planned).toEqual([t.device_id])
     expect(t.socket.ended).toBe(true)
     expect(t.seen.failed).toEqual([])
+})
+
+test("a pairing tells the dashboard's devices and onboarding stores", async () => {
+    const pushes: [number, unknown][] = []
+    setPushSpy((user_id, stores) => void pushes.push([user_id, stores]))
+    try {
+        const t = await started()
+        t.socket.auth.creds.me = { id: `${newPhone()}:1@s.whatsapp.net` }
+        t.socket.update({ connection: "open" })
+        await until(() => t.seen.paired.length)
+        expect(pushes).toContainEqual([t.user_id, ["devices", "onboarding"]])
+    } finally {
+        setPushSpy(null)
+    }
 })
 
 test("pairing a referred friend's device gives the referrer their credits, once", async () => {

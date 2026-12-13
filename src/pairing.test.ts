@@ -166,11 +166,6 @@ test("get_pairing_status for another user's device is not found", async () => {
     expect(asked).toEqual([])
 })
 
-test("a write refused before the first pairing tells the assistant which tools pair", async () => {
-    const { user_id } = await makeUser()
-    expect((await tool(user_id, "add_contact", { first_name: "Dana", phone: "+972541234567" })).error).toBe("pair a WhatsApp device first: add_device and pair_device here, or the Setup tab of the web app")
-})
-
 test("a link code needs the current terms accepted; the browser link does not, as the dashboard asks", async () => {
     const u = await user({ accepted: false })
     const ask = (method: string) => tool(u.user_id, "pair_device", { device_id: u.device_id, method, phone: "+972541234567" })

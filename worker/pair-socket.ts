@@ -72,7 +72,7 @@ export function makeOpenPairing({ makeSocket, afterPaired, timeoutMs = PAIR_TIME
                         if (!isUniqueViolation(err)) console.error(err)
                         return fail(isUniqueViolation(err) ? "duplicate" : "internal")
                     }
-                    void notifyUser(user_id, "devices")
+                    void notifyUser(user_id, ["devices", "onboarding"])
                     // The friend of a referral paired: the referrer's credits (once). Failing here never fails the pairing.
                     void rewardReferral(user_id).catch((err) => console.error("referral reward failed:", err))
                     afterPaired(device_id)

@@ -21,7 +21,7 @@ import { CONNECT_APPS, claudeCodeCommand } from "./connect";
 
 export type LangEnv = { Variables: { lang: Lang } };
 
-const PRIVACY_UPDATED = "December 3, 2026";
+const PRIVACY_UPDATED = "December 13, 2026";
 const TERMS_UPDATED = "November 26, 2026"; // changed materially? bump TERMS_VERSION (src/terms.tsx) too
 
 const Doc = ({ title, searchTitle, description, path, lang, updated, englishOnly, children }: { title: string; /** The `<title>`, when it says more than the heading. */ searchTitle?: string; description: string; path: string; lang: Lang; updated?: string; englishOnly?: boolean; children: Child }) => (
@@ -392,7 +392,7 @@ pages.get("/privacy", staticHtml((lang) => (
                 <li>Answers to surveys you choose to answer. Unlike feedback they are not public, but they are linked to your account, so we can see who gave them and follow up.</li>
                 <li>Referrals: if you signed up through a friend's link, who referred you and whether you paired a device (the friend gets credits for it); if you refer friends, the accounts that signed up through your link. You see them with part of their email address hidden, and they never see yours.</li>
                 <li>Which version of the terms of service you accepted, and when.</li>
-                <li>A record of the emails we sent you, whether each was opened or a link in it clicked (kept by Resend), whether you unsubscribed from tips, and when you first paired a device, added each contact, made each template and created each schedule.</li>
+                <li>A record of the emails we sent you, whether each was opened or a link in it clicked (kept by Resend), whether you unsubscribed from tips, and when you first paired a device, added each contact, made each template, created each schedule and finished each step of the first-use setup.</li>
                 <li>For reports to Meta (below), for accounts they apply to: the click identifier of the ad that brought you, your browser type at signup, and which reports were sent.</li>
                 <li>If you turn on live updates, a browser notification token. If you connect an app or AI assistant, its access tokens (stored hashed).</li>
                 <li>Technical logs of requests and errors.</li>
@@ -418,14 +418,14 @@ pages.get("/privacy", staticHtml((lang) => (
                 <li>Resend, for our emails to you. Our emails contain a tiny image and their links go through our tracking address (links.berta.co), so Resend can tell us whether an email was opened and a link clicked. We use it to see which emails help, for example how many people answered a survey. Image blockers and some mail apps hide or fake opens.</li>
                 <li>
                     PostHog (in the EU), for visit statistics of our public pages and signups: the page address, the referring site, campaign
-                    tags, the page language, the type of device, whether you are signed in, whether a new account is waitlisted, and your IP
+                    tags, the page language, the type of device, whether you are signed in, whether a new account is waitlisted, how far a new account gets in the first-use setup (which step, and the language), and your IP
                     address and browser type, which it uses to count visitors without cookies and does not store.
                 </li>
                 <li>
                     Meta (Facebook and Instagram), to measure and improve our own ads. If you reached us through a link there that carries
                     its click identifier (our ads do): that identifier (from the page address), the pages you visited, and your IP address
                     and browser type. The identifier passes through Google's sign-in so that it reaches us back. When a new account is
-                    created, and when it has first paired a device, added a contact, made a template and created a schedule: which of
+                    created, and when it has first paired a device, added a contact, made a template, created a schedule, answered or skipped the setup questions, sent the setup test message and finished the setup: which of
                     these happened and when, your browser type (and, for the signup, your IP address), a hash of our number for your
                     account, and the click identifier, or, if there is none, a hash of your email address, which Meta can match to a
                     Meta account that uses the same address. Never your name, your contacts, your messages or anything else in your

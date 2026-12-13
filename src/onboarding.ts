@@ -1,0 +1,53 @@
+import { db } from "../db"
+
+/** App-level enum, append-only (stored as smallint in onboarding_steps). `Paired` is a marker for the funnel only: the gate reads devices.paired. */
+export const OnboardingStep = {
+    Questionnaire: 1,
+    QuestionnaireSkipped: 2,
+    TestSent: 3,
+    TestSkipped: 4,
+    Done: 5,
+    Paired: 6,
+} as const;
+
+export type OnboardingStepName = "pair" | "questionnaire" | "test" | "done";
+
+/** Records a step once. True when a row was inserted. */
+export async function recordStep(userId: number, step: number): Promise<boolean> {
+    const r = await db
+        .insertInto("onboarding_steps")
+        .values({ user_id: userId, step })
+        .onConflict((oc) => oc.doNothing())
+        .executeTakeFirst();
+    return Number(r.numInsertedOrUpdatedRows ?? 0) > 0;
+}
+
+/** The step the user is at, plus whether this call recorded `Paired` / `Done` for the first time. */
+export async function currentStepDetail(
+    userId: number,
+): Promise<{ step: OnboardingStepName; newlyPaired: boolean; newlyDone: boolean }> {
+    const paired = await db
+        .selectFrom("devices")
+        .select("device_id")
+        .where("user_id", "=", userId)
+        .where("paired", "=", true)
+        .limit(1)
+        .executeTakeFirst();
+    if (!paired) return { step: "pair", newlyPaired: false, newlyDone: false };
+    const newlyPaired = await recordStep(userId, OnboardingStep.Paired);
+    const done = new Set(
+        (await db.selectFrom("onboarding_steps").select("step").where("user_id", "=", userId).execute()).map(
+            (r) => r.step,
+        ),
+    );
+    if (!done.has(OnboardingStep.Questionnaire) && !done.has(OnboardingStep.QuestionnaireSkipped))
+        return { step: "questionnaire", newlyPaired, newlyDone: false };
+    if (!done.has(OnboardingStep.TestSent) && !done.has(OnboardingStep.TestSkipped))
+        return { step: "test", newlyPaired, newlyDone: false };
+    const newlyDone = await recordStep(userId, OnboardingStep.Done);
+    return { step: "done", newlyPaired, newlyDone };
+}
+
+export async function currentStep(userId: number): Promise<OnboardingStepName> {
+    return (await currentStepDetail(userId)).step;
+}

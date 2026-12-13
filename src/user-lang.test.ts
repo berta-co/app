@@ -41,7 +41,7 @@ test("every email has Spanish words, links to the Spanish dashboard and escapes 
         { e: outOfCreditsEmail("es"), href: "https://berta.co/es/dash#usage" },
         { e: deviceLoggedOutEmail("es", "<b>x</b>"), href: "https://berta.co/es/dash#setup" },
         { e: inviteEmail("es", "https://berta.co/activate/1.x"), href: "https://berta.co/activate/1.x" },
-        ...(["pair", "contacts", "schedule", "app"] as const).map((step) => ({ e: reminderEmail("es", step, "https://berta.co/unsubscribe/t"), href: "https://berta.co/es/dash" })),
+        ...(["pair", "contacts", "schedule", "app", "questionnaire", "test"] as const).map((step) => ({ e: reminderEmail("es", step, "https://berta.co/unsubscribe/t"), href: "https://berta.co/es/dash" })),
     ]
     for (const { e, href } of emails) {
         expect(e.html).toContain('<html lang="es" dir="ltr">')
@@ -57,7 +57,7 @@ test("every email has Portuguese words and links to the Portuguese dashboard", (
         { e: outOfCreditsEmail("pt"), href: "https://berta.co/pt/dash#usage" },
         { e: deviceLoggedOutEmail("pt", "<b>x</b>"), href: "https://berta.co/pt/dash#setup" },
         { e: inviteEmail("pt", "https://berta.co/activate/1.x"), href: "https://berta.co/activate/1.x" },
-        ...(["pair", "contacts", "schedule", "app"] as const).map((step) => ({ e: reminderEmail("pt", step, "https://berta.co/unsubscribe/t"), href: "https://berta.co/pt/dash" })),
+        ...(["pair", "contacts", "schedule", "app", "questionnaire", "test"] as const).map((step) => ({ e: reminderEmail("pt", step, "https://berta.co/unsubscribe/t"), href: "https://berta.co/pt/dash" })),
     ]
     for (const { e, href } of emails) {
         expect(e.html).toContain('<html lang="pt" dir="ltr">')
@@ -85,4 +85,14 @@ test("a reminder link carries the utm tags before the hash", () => {
     const e = reminderEmail("en", "pair", "https://berta.co/unsubscribe/t")
     expect(e.text).toContain("https://berta.co/en/dash?utm_source=email&utm_medium=reminder&utm_campaign=pair#setup")
     expect(e.html).toContain("utm_campaign=pair#setup")
+})
+
+test("the onboarding reminders link to /dash with only the utm tags, in every language", () => {
+    for (const lang of ["en", "he", "es", "pt"] as const)
+        for (const step of ["questionnaire", "test"] as const) {
+            const e = reminderEmail(lang, step, "https://berta.co/unsubscribe/t")
+            expect(e.text).toContain(`https://berta.co/${lang}/dash?utm_source=email&utm_medium=reminder&utm_campaign=${step}\n`)
+            expect(e.html).toContain(`utm_campaign=${step}"`)
+            expect(e.subject.length).toBeGreaterThan(5)
+        }
 })

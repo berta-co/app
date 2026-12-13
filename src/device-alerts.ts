@@ -21,7 +21,7 @@ export async function markDeviceLoggedOut(deviceId: number): Promise<void> {
             if (device) await trx.insertInto("notifications").values({ user_id: device.user_id, type: Notification.DeviceLoggedOut, data: { device_id: deviceId, name: device.name } }).execute()
             return device
         })
-        if (row) void notifyUser(row.user_id, "devices")
+        if (row) void notifyUser(row.user_id, ["devices", "onboarding"]) // onboarding: with no paired device the user is back at pairing
     } catch (e) {
         console.error("device-alerts: logout handling failed:", e instanceof Error ? e.message : e)
         reportError("device logout handling", e)
