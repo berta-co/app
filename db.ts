@@ -69,6 +69,7 @@ export interface UsersTable {
     invite_sent: Generated<boolean>;
     /** Of the last dashboard visit (signup at first): emails are written in it. */
     lang: Generated<Lang>;
+    source: ColumnType<number | null, number | null | undefined, number | null>; // Source in src/funnel.ts
     /** Unsubscribed from promotional emails (src/unsubscribe.ts). */
     email_opt_out_at: ColumnType<Date | null, Date | null | undefined, Date | null>;
 }
@@ -451,7 +452,30 @@ export interface BlogRevisionsTable {
     created_at: Generated<Date>;
 }
 
+export interface VisitSaltsTable {
+    day: string; // date, `YYYY-MM-DD`
+    salt: string;
+}
+
+export interface VisitsTable {
+    day: string; // date, `YYYY-MM-DD`
+    visitor: string;
+    source: number; // smallint, app-level enum (Source in src/funnel.ts)
+    signin: Generated<boolean>;
+}
+
+export interface EmailSendsTable {
+    token: string;
+    user_id: number;
+    kind: number; // smallint, app-level enum (EmailKind in src/funnel.ts)
+    sent_at: Generated<Date>;
+    clicked_at: ColumnType<Date | null, Date | null | undefined, Date | null>;
+}
+
 export interface Database {
+    visit_salts: VisitSaltsTable;
+    visits: VisitsTable;
+    email_sends: EmailSendsTable;
     blog_posts: BlogPostsTable;
     blog_revisions: BlogRevisionsTable;
     removals: RemovalsTable;

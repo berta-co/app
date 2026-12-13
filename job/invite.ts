@@ -6,6 +6,7 @@ import { db } from "../db"
 import { notifyDiscord, reportError } from "../src/discord"
 import { sendEmail, type EmailInput } from "../src/email"
 import { inviteEmail } from "../src/email-templates"
+import { EmailKind, logEmail, tagEmail } from "../src/funnel"
 import { inviteUrl } from "../src/invite-token"
 import { runJob } from "../src/job"
 import { INVITE_CLAIM_MS, INVITE_EMAIL_PAUSE_MS } from "../src/limits"
@@ -31,7 +32,9 @@ async function sendInvitations(now: Date, send: (e: EmailInput) => Promise<unkno
         if (!user) continue
         const claimed = () => db.updateTable("users").where("user_id", "=", user_id).where("invited_at", "=", now)
         try {
-            await send({ to: user.email, ...inviteEmail(user.lang, inviteUrl(user_id)) })
+            const tagged = tagEmail({ to: user.email, ...inviteEmail(user.lang, inviteUrl(user_id)) })
+            await send(tagged.email)
+            await logEmail(user_id, EmailKind.Invite, tagged.token, now)
             await claimed().set({ invite_sent: true }).execute()
             result.invited.push(user_id)
         } catch (e) {

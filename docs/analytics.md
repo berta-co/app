@@ -1,5 +1,7 @@
 # Analytics: which tool
 
+**Since 2026-12-13** `/admin` shows one funnel from our own database (`src/funnel.ts`, `agents/features.md`); PostHog stays as below.
+
 **Status:** PostHog Cloud EU (free), sent from the server only, was chosen instead of the
 recommendation below. See `superpowers/specs/2026-11-28-server-analytics-design.md`.
 The project (EU, id 372178, cookieless tracking on) and its dashboard "Berta: visits to signups"

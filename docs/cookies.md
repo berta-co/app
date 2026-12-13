@@ -28,6 +28,11 @@ names it). Session recording of the dashboard (`session-recording.md`) is a scri
 in the browser that stores nothing (`persistence: "memory"`) and is not loaded for visitors from
 the EEA, the UK and Switzerland.
 
+The admin funnel (`src/funnel.ts`) also runs on the server and stores nothing in the browser. Our database gets one row per
+visitor per day: a hash of a random salt (deleted after two days), the IP address and the browser type, where the visit came
+from and whether sign in was clicked (kept `VISITS_KEPT_DAYS`); accounts keep that source, and links in our emails carry a
+per-email `em` parameter, so we know which email was clicked and by which account.
+
 Email open and click tracking (Resend, on for the whole sending domain berta.co since 2026-12-03, tracking
 subdomain `links.berta.co`) stores nothing in the browser: an email carries a one-pixel image and its links go through
 `links.berta.co`. It is disclosed in the privacy policy. Some readings of article 5(3) also cover such tracking in emails;

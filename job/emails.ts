@@ -6,6 +6,7 @@ import { db } from "../db"
 import { reportError } from "../src/discord"
 import { sendEmail, type EmailInput } from "../src/email"
 import { deviceLoggedOutEmail, outOfCreditsEmail } from "../src/email-templates"
+import { EmailKind, logEmail, tagEmail } from "../src/funnel"
 import type { Lang } from "../src/i18n"
 import { runJob } from "../src/job"
 import { EMAIL_CLAIM_MS, EMAIL_PAUSE_MS, EMAIL_TRIES } from "../src/limits"
@@ -61,7 +62,9 @@ export async function sendPendingEmails(now = new Date(), opts: Options = {}): P
                 continue
             }
             if (result.sent + result.failed > 0) await Bun.sleep(opts.pauseMs ?? EMAIL_PAUSE_MS)
-            await send({ to: user.email, ...email })
+            const tagged = tagEmail({ to: user.email, ...email })
+            await send(tagged.email)
+            await logEmail(row.user_id, row.type === Notification.DeviceLoggedOut ? EmailKind.LoggedOut : EmailKind.OutOfCredits, tagged.token, now)
             await db.updateTable("notifications").set({ sent_at: now }).where("notification_id", "=", notification_id).execute()
             result.sent++
         } catch (e) {

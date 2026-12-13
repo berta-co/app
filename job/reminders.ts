@@ -7,6 +7,7 @@ import { db } from "../db"
 import { reportError } from "../src/discord"
 import { sendEmails, type EmailInput, type SendResult } from "../src/email"
 import { reminderEmail, type Reminder } from "../src/email-templates"
+import { EmailKind, logEmail, tagEmail } from "../src/funnel"
 import type { Lang } from "../src/i18n"
 import { OnboardingStep } from "../src/onboarding"
 import { REFERRAL_EMAIL_WINDOW_DAYS, REMINDER_DELAY_DAYS, REMINDER_RETRY_MS, REMINDER_TRIES, REMINDER_WINDOW_DAYS } from "../src/limits"
@@ -24,6 +25,16 @@ const TYPES: Record<Reminder, number> = {
     referral: ReminderEmail.Referral,
     questionnaire: ReminderEmail.OnboardingQuestionnaire,
     test: ReminderEmail.OnboardingTest,
+}
+
+const KINDS: Record<Reminder, number> = {
+    pair: EmailKind.Pair,
+    contacts: EmailKind.Contacts,
+    schedule: EmailKind.Schedule,
+    app: EmailKind.App,
+    referral: EmailKind.Referral,
+    questionnaire: EmailKind.Questionnaire,
+    test: EmailKind.Test,
 }
 
 type Due = { user_id: number; email: string; lang: Lang }
@@ -97,17 +108,14 @@ export async function sendReminders(now = new Date(), opts: Options = {}): Promi
     const result = { sent: 0, failed: 0 }
     if (!sendMany) return result
     // Everything due is claimed first, then sent in Resend batches (src/email.ts) rather than one call per email.
-    const claimed: { user_id: number; type: number; email: EmailInput }[] = []
+    const claimed: { user_id: number; type: number; kind: number; token: string; email: EmailInput }[] = []
     for (const step of Object.keys(TYPES) as Reminder[]) {
         const type = TYPES[step]
         for (const user of await due(step, now)) {
             if (!(await claim(user.user_id, type, now))) continue
             const url = unsubscribeUrl(user.user_id)
-            claimed.push({
-                user_id: user.user_id,
-                type,
-                email: { to: user.email, ...reminderEmail(user.lang, step, url), headers: { "List-Unsubscribe": `<${url}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } },
-            })
+            const { email, token } = tagEmail({ to: user.email, ...reminderEmail(user.lang, step, url), headers: { "List-Unsubscribe": `<${url}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } })
+            claimed.push({ user_id: user.user_id, type, kind: KINDS[step], token, email })
         }
     }
     if (claimed.length === 0) return result
@@ -116,6 +124,7 @@ export async function sendReminders(now = new Date(), opts: Options = {}): Promi
         const r = results[i]
         if (r && "id" in r) {
             await db.updateTable("emails").set({ sent_at: now }).where("user_id", "=", c.user_id).where("type", "=", c.type).execute()
+            await logEmail(c.user_id, c.kind, c.token, now)
             result.sent++
         } else {
             const error = r && "error" in r ? r.error : "no result"

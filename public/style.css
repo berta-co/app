@@ -549,11 +549,34 @@ body.app .admin { width: 100%; max-width: 90rem; margin: 0 auto; padding: 1.5rem
 .admin-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
 .admin-form label { display: flex; flex-direction: column; gap: .25rem; font-size: .875rem; }
 .admin-saved { font-weight: 600; }
-.admin-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; margin-bottom: 1rem; }
-.admin-stats section { padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-.admin-stats h3 { margin: 0 0 .5rem; font-size: .9375rem; }
-.admin-stats dl { display: grid; grid-template-columns: 1fr auto; gap: .25rem .75rem; margin: 0; font-size: .875rem; }
-.admin-stats dd { margin: 0; font-weight: 600; text-align: right; }
+/* The home page fits one screen: the numbers, the funnel in what is left, one row of tools. */
+body.app .admin-home { display: flex; flex-direction: column; gap: .5rem; height: 100dvh; box-sizing: border-box; padding: .75rem 1rem; }
+.admin-home > * { flex: none; }
+.admin-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1.5rem; }
+.admin-bar p { margin: 0; }
+.admin-bar input[type="number"] { width: 8rem; }
+.admin-pop { position: relative; }
+.admin-pop summary { cursor: pointer; padding: .5rem 0; font-weight: 600; }
+.admin-pop > div { position: absolute; bottom: 100%; inset-inline-end: 0; z-index: 1; width: max-content; max-width: min(34rem, 90vw); max-height: 70dvh; overflow: auto; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.admin-stats { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
+.admin-stats div { flex: 1 1 10rem; display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; padding: .5rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.admin-stats dt { font-size: .875rem; color: var(--muted); }
+.admin-stats dd { margin: 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.admin-home > .admin-funnel { flex: 1 1 0; min-height: 22rem; overflow-x: auto; }
+.admin-funnel svg { display: block; width: 100%; min-width: 40rem; height: 100%; }
+.admin-funnel .src { cursor: pointer; outline: none; }
+.admin-funnel .box { fill: var(--surface); stroke: var(--line); }
+.admin-funnel text { fill: var(--fg); }
+.admin-funnel .back text { font-size: 14px; }
+.admin-funnel .src.on .box { fill: var(--fg); }
+.admin-funnel .src.on text { fill: var(--surface); }
+.admin-funnel .src:focus-visible .box { stroke: var(--fg); stroke-width: 2; }
+.admin-funnel .flow { opacity: .75; stroke: var(--surface); stroke-width: 2; }
+.admin-funnel .flow.off { opacity: .12; }
+.admin-funnel .step { fill: #141012; }
+.admin-funnel .back path { fill: none; stroke: #d9598a; stroke-linejoin: round; }
+.admin-funnel .tip { fill: #d9598a; }
+.admin-funnel .back .sub { fill: var(--muted); font-size: 12.5px; }
 
 /* Survey page (src/survey-page.tsx): one column, big touch targets, logical properties so Hebrew mirrors. */
 .survey-form { display: grid; gap: 1.25rem; margin: 1.25rem 0; }

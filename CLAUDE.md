@@ -52,7 +52,7 @@ Monitoring (`docs/monitoring.md`): `/healthz` (process only), `/healthz/deep` (d
 - `db.sql` is the schema source of truth; keep `db.ts` in sync. Connection in `config.ts`; `PG_HOST`, `PG_USER`, `PG_PASSWORD` in `.env`. Migrations: `migrations/*.sql` via `bun migrations/apply.ts <file>`. Read `db.sql` for tables and columns.
 - `int` identity IDs (`notification_id` bigint; `signal` composite key, worker-only, no `user_id`).
 - Ownership: composite FKs `(user_id, x_id)`, cascading. Every user-reachable table has `user_id` and every API query filters on it in SQL; no separate ownership checks.
-- Non-obvious: contacts' and groups' schedules are separate tables (`schedules`, `group_schedules`), so cover both; `schedules.dtstart` is local time in the user's zone; `sent` has no FK to runs (outlives them; `sent` rows = credits used); `users.timezone_set` false ⇒ dashboard saves the browser zone (`/dash/timezone`); `users.lang` drives emails; `templates.lang` is author-chosen, never guessed; `devices.paired_at` is the first pairing; app-level smallint enums (`CreditSource`, `FeedbackType`, `MetaStep`, `Notification`, `ReminderEmail`) are append-only.
+- Non-obvious: contacts' and groups' schedules are separate tables (`schedules`, `group_schedules`), so cover both; `schedules.dtstart` is local time in the user's zone; `sent` has no FK to runs (outlives them; `sent` rows = credits used); `users.timezone_set` false ⇒ dashboard saves the browser zone (`/dash/timezone`); `users.lang` drives emails; `templates.lang` is author-chosen, never guessed; `devices.paired_at` is the first pairing; app-level smallint enums (`CreditSource`, `FeedbackType`, `MetaStep`, `Notification`, `ReminderEmail`, `Source`, `EmailKind`) are append-only.
 
 ## API, MCP, limits, billing
 

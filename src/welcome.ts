@@ -4,6 +4,7 @@ import { config } from "../config"
 import { db } from "../db"
 import { sendEmail, type EmailInput } from "./email"
 import { welcomeEmail } from "./email-templates"
+import { EmailKind, logEmail, tagEmail } from "./funnel"
 import type { Lang } from "./i18n"
 import { langs } from "./i18n/langs"
 import { Notification, claimNotification } from "./notifications"
@@ -18,7 +19,10 @@ export const setWelcomeSender = (send: Sender | null) => void (sender = send ?? 
 /** Emails a new account once. */
 export async function sendWelcomeEmail(userId: number, email: string, lang: Lang, active: boolean): Promise<void> {
     if (!(await claimNotification(userId, Notification.Welcome))) return
-    await sender?.({ to: email, ...welcomeEmail(lang, active) })
+    if (!sender) return
+    const tagged = tagEmail({ to: email, ...welcomeEmail(lang, active) })
+    await sender(tagged.email)
+    await logEmail(userId, EmailKind.Welcome, tagged.token)
 }
 
 /** Creates the welcome template (with the shared image) for a new user. Not subject to the template limit. */

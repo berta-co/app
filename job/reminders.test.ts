@@ -4,7 +4,7 @@ import { db } from "../db"
 import type { EmailInput, SendResult } from "../src/email"
 import { OnboardingStep } from "../src/onboarding"
 import { REMINDER_TRIES } from "../src/limits"
-import { bearerFor, makeUser, quietConsole, spendCredits } from "../src/test-util"
+import { bearerFor, makeUser, quietConsole, spendCredits, untagged } from "../src/test-util"
 import { ReminderEmail, sendReminders } from "./reminders"
 
 // What the expected failures here log is kept out of the test output.
@@ -51,7 +51,7 @@ async function makeAt(o: { activated?: number; paired?: number; contacts?: numbe
 /** Runs the job and returns the emails it sent to this user. */
 async function run(u: { email: string }, now = new Date()) {
     const sent: EmailInput[] = []
-    await sendReminders(now, { sendMany: many(async (e) => void sent.push(e)), pauseMs: 0 })
+    await sendReminders(now, { sendMany: many(async (e) => void sent.push(untagged(e))), pauseMs: 0 })
     return sent.filter((e) => e.to === u.email)
 }
 const typesOf = async (user_id: number) => (await db.selectFrom("emails").select("type").where("user_id", "=", user_id).where("sent_at", "is not", null).orderBy("type").execute()).map((r) => r.type)

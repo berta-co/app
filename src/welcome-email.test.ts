@@ -5,7 +5,7 @@ import { config } from "../config"
 import app from "./app"
 import type { EmailInput } from "./email"
 import { welcomeEmail } from "./email-templates"
-import { trackUser } from "./test-util"
+import { trackUser, untagged } from "./test-util"
 import { setMaxActive, waitlistStatus } from "./waitlist"
 import { setWelcomeSender } from "./welcome"
 
@@ -19,7 +19,7 @@ beforeEach(async () => {
     sent = []
     max = (await waitlistStatus()).max
     process.env.GOOGLE_CLIENT_SECRET = "test-secret"
-    setWelcomeSender(async (e) => void sent.push(e))
+    setWelcomeSender(async (e) => void sent.push(untagged(e)))
 })
 afterEach(async () => {
     setWelcomeSender(null)

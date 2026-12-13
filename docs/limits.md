@@ -40,8 +40,8 @@ The admin panel (`/admin`) can set any user's contacts, groups, templates, sched
 | Credits in one gift | 1 to 100,000 | `ADMIN_GRANT_MAX` | The form is not saved |
 | Gift note | 200 characters | `ADMIN_NOTE_MAX` | The form is not saved |
 | Max active users | 0 to 1,000,000 | `ADMIN_ACTIVE_USERS_MAX` | The form is not saved |
-| Late pending run | due more than 15 minutes ago, without a result | `ADMIN_QUEUE_LATE_MS` | Counted as late in the system stats |
-| Send errors listed | the 5 most common of the last 30 days | `ADMIN_ERRORS_LISTED` | |
+| Late pending run | due more than 15 minutes ago, without a result | `ADMIN_QUEUE_LATE_MS` | Makes `/healthz/deep` check for a stuck queue |
+| Visit rows kept (admin funnel) | 90 days | `VISITS_KEPT_DAYS` | Older rows are deleted |
 
 ## Waitlist
 
@@ -136,7 +136,7 @@ One image per template, and one per one-time message.
 | Contacts or schedules per batch call | 100 | `BATCH_MAX` |
 | Usage history page size / highest page | 20 / 100,000 | `USAGE_PAGE_SIZE` / `USAGE_PAGE_MAX` |
 | Past messages on the Analytics tab | 10 | `ANALYTICS_LOG_SIZE` |
-| Days counted by the Analytics tab | 30 | `ANALYTICS_DAYS` |
+| Days counted by the Analytics tab and the admin panel | 30 | `ANALYTICS_DAYS` |
 | Opted-out recipients listed (all are counted) | 50 | `OPT_OUTS_LISTED` |
 | Purchase history entries | 20 | `CREDIT_PACKS_LISTED` |
 | Preview cards (Queue and Scheduling tabs), per scroll | 10 | `QUEUE_PAGE_SIZE` |

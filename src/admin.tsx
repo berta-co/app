@@ -4,12 +4,12 @@
 import { Hono, type Context } from "hono"
 import type { Child } from "hono/jsx"
 import { z } from "zod"
-import { sql } from "kysely"
 import { db } from "../db"
-import { getOnboardingFunnel, getSystemStats } from "./admin-stats"
+import { getFunnel, getSystemStats } from "./admin-stats"
+import { asset } from "./assets"
 import { grantCredits } from "./credits"
 import { Layout } from "./layout"
-import { ADMIN_ACTIVE_USERS_MAX, ADMIN_GRANT_MAX, ADMIN_LIMIT_MAX, ADMIN_NOTE_MAX, ADMIN_QUEUE_LATE_MS, ANALYTICS_DAYS, BASE, META_TEST_CODE_MAX } from "./limits"
+import { ADMIN_ACTIVE_USERS_MAX, ADMIN_GRANT_MAX, ADMIN_LIMIT_MAX, ADMIN_NOTE_MAX, ANALYTICS_DAYS, BASE, META_TEST_CODE_MAX } from "./limits"
 import { metaStatus, sendTestEvents, setTestCode, testCode } from "./meta"
 import { getUsage, LABELS, setLimits, type Resource } from "./quota"
 import { getSession } from "./session"
@@ -39,88 +39,36 @@ const day = (d: Date) => d.toISOString().slice(0, 10)
 const Outcome = ({ c }: { c: Context }) => (
     <>
         {c.req.query("saved") && <p class="admin-saved" role="status">Saved.</p>}
-        {c.req.query("error") && <p class="error" role="alert">Not saved: check what you typed.</p>}
+        {c.req.query("error") && <p class="error" role="alert">Not done: check what you typed.</p>}
     </>
 )
 
-/** How many rows of `table` the user of the outer `users` row has (all of them: unpaired devices and finished schedules too). */
-const owned = (table: "devices" | "contacts" | "schedules" | "group_schedules") => sql<string>`(select count(*) from ${sql.table(table)} t where t.user_id = users.user_id)`
-
-/** A group of system numbers. */
-const Stats = ({ title, items }: { title: string; items: [label: string, value: number][] }) => (
-    <section>
-        <h3>{title}</h3>
-        <dl>
-            {items.map(([label, value]) => (
-                <>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                </>
-            ))}
-        </dl>
-    </section>
-)
-
+/** The system in one line. */
 const SystemStats = ({ s }: { s: Awaited<ReturnType<typeof getSystemStats>> }) => (
-    <>
-        <h2>System</h2>
-        <div class="admin-stats">
-            <Stats title="Users" items={[["Total", s.users], [`New in ${ANALYTICS_DAYS} days`, s.new_users], ["With a paired device", s.users_with_paired_device]]} />
-            <Stats title="Content" items={[["Paired devices", s.paired_devices], ["All devices", s.devices], ["Contacts", s.contacts], ["Templates", s.templates], ["Active schedules", s.active_schedules]]} />
-            <Stats title={`Messages, last ${ANALYTICS_DAYS} days`} items={[["Sent", s.sent], ["Failed", s.failed], ["Numbers that opted out", s.opt_outs]]} />
-            <Stats title="Queue" items={[["Queued", s.queued], [`Late (over ${ADMIN_QUEUE_LATE_MS / 60_000} min)`, s.late]]} />
-            <Stats title="Purchases" items={[["All time", s.purchases], [`Last ${ANALYTICS_DAYS} days`, s.recent_purchases], ["Paying users", s.paying_users]]} />
-        </div>
-        {s.errors.length > 0 && (
-            <>
-                <h3>Common send errors, last {ANALYTICS_DAYS} days</h3>
-                <table>
-                    <thead>
-                        <tr><th>Error</th><th>Messages</th></tr>
-                    </thead>
-                    <tbody>
-                        {s.errors.map((e) => (
-                            <tr><td>{e.error}</td><td>{e.count}</td></tr>
-                        ))}
-                    </tbody>
-                </table>
-            </>
-        )}
-    </>
+    <dl class="admin-stats">
+        {([["Users", s.users], ["Paired devices", s.paired_devices], [`Messages sent, ${ANALYTICS_DAYS} days`, s.sent], [`Messages failed, ${ANALYTICS_DAYS} days`, s.failed]] as const).map(([label, value]) => (
+            <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+            </div>
+        ))}
+    </dl>
 )
 
-/** Onboarding funnel (src/onboarding.ts): users of the last ANALYTICS_DAYS days that reached each step. */
-const OnboardingFunnel = ({ f }: { f: Awaited<ReturnType<typeof getOnboardingFunnel>> }) => {
-    const rows: [string, number][] = [
-        ["Signed up", f.signed_up],
-        ["Paired", f.paired],
-        ["Questionnaire answered", f.questionnaire],
-        ["Questionnaire skipped", f.questionnaire_skipped],
-        ["Test sent", f.test_sent],
-        ["Test skipped", f.test_skipped],
-        ["Done", f.done],
-    ]
-    return (
-        <>
-            <h2>Onboarding, signed up in the last {ANALYTICS_DAYS} days</h2>
-            <table>
-                <thead>
-                    <tr><th>Step</th><th>Users</th><th>% of signed up</th></tr>
-                </thead>
-                <tbody>
-                    {rows.map(([label, n]) => (
-                        <tr><td>{label}</td><td>{n}</td><td>{f.signed_up ? Math.round((n / f.signed_up) * 100) : 0}%</td></tr>
-                    ))}
-                </tbody>
-            </table>
-        </>
-    )
-}
+/** The funnel (src/admin-stats.ts), drawn by public/admin-funnel.js. */
+const Funnel = ({ f }: { f: Awaited<ReturnType<typeof getFunnel>> }) => (
+    <div class="admin-funnel">
+        <svg id="funnel" viewBox="-170 -96 1000 612" role="img" aria-label="Sources flowing into a funnel from visit to purchase, with email paths leading back to the start" data-funnel={JSON.stringify(f.rows)} data-counting={f.visitsSince ? "yes" : "no"} />
+        <script src={asset("/admin-funnel.js")} defer></script>
+    </div>
+)
 
 /** Facebook ads (src/meta.ts): is it on, and test events for Events Manager. */
-const FacebookAds = ({ status, code }: { status: ReturnType<typeof metaStatus>; code: string | null }) => (
-    <>
-        <h2>Facebook ads</h2>
+const FacebookAds = ({ status, code, ip, country }: { status: ReturnType<typeof metaStatus>; code: string | null; ip: string | null; country: string | null }) => (
+    <details class="admin-pop">
+        <summary>Facebook ads</summary>
+        <div>
+        <p class="muted small">Your IP address as the server sees it: {ip ?? "unknown"}, country: {country ?? "unknown"}</p>
         <p>
             {status.configured ? "Dataset and token are set." : "Dataset or token missing."} {status.live ? "Real visits are reported." : "Real visits are not reported here."}{" "}
             {status.reported ? "This visit would be reported: a signup always, a page view if it came from a Facebook link." : "This visit would not be reported (country in Europe or unknown, Global Privacy Control, or a bot)."}
@@ -137,43 +85,26 @@ const FacebookAds = ({ status, code }: { status: ReturnType<typeof metaStatus>; 
             The code is in Events Manager, "Test events". Sending also marks this browser's own events as tests for an hour, so you can check a real visit
             and signup: open <code>/en?fbclid=test</code>, then sign up with a new account. {code && <>This browser is using <code>{code}</code>.</>}
         </p>
-    </>
+        </div>
+    </details>
 )
 
-/** Every survey (scripts/survey.ts) with how many users answered. */
+/** Every survey (scripts/survey.ts), for reading its answers. */
 const Surveys = ({ o }: { o: Awaited<ReturnType<typeof surveyOverview>> }) => (
-    <>
-        <h2>Surveys</h2>
-        {o.surveys.length === 0 ? (
-            <p class="muted">None yet. Create one with <code>bun scripts/survey.ts surveys/&lt;file&gt;.json</code>.</p>
-        ) : (
-            <table>
-                <thead>
-                    <tr><th>#</th><th>Title</th><th>Lang</th><th>State</th><th>Answered</th><th>Of active users</th><th>Emails sent</th><th>Answered after email</th><th>Credits given</th></tr>
-                </thead>
-                <tbody>
-                    {o.surveys.map((s) => (
-                        <tr>
-                            <td>{s.survey_id}</td>
-                            <td><a href={`/admin/surveys/${s.survey_id}`}>{s.title}</a></td>
-                            <td>{s.lang}</td>
-                            <td>{s.open ? "open" : "closed"}</td>
-                            <td class="num">{s.responses}{s.max_responses !== null ? ` / ${s.max_responses}` : ""}</td>
-                            <td class="num">{o.active_users ? `${Math.round((100 * s.responses) / o.active_users)}%` : "-"}</td>
-                            <td class="num">{s.invited}</td>
-                            <td class="num">{s.invited ? `${s.answered_invited} (${Math.round((100 * s.answered_invited) / s.invited)}%)` : "-"}</td>
-                            <td class="num">{s.granted}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        )}
-    </>
+    <details class="admin-pop">
+        <summary>Surveys</summary>
+        <div>
+            {o.surveys.length === 0 && <p class="muted">None yet. Create one with <code>bun scripts/survey.ts surveys/&lt;file&gt;.json</code>.</p>}
+            {o.surveys.map((s) => (
+                <p><a href={`/admin/surveys/${s.survey_id}`}>{s.title}</a> <span class="muted small">{s.lang}, {s.open ? "open" : "closed"}, {s.responses} answered</span></p>
+            ))}
+        </div>
+    </details>
 )
 
-const Page = ({ title, children }: { title: string; children?: Child }) => (
+const Page = ({ title, home, children }: { title: string; home?: boolean; children?: Child }) => (
     <Layout title={`${title} · berta.co admin`} path="/admin" app>
-        <main class="admin">{children}</main>
+        <main class={home ? "admin admin-home" : "admin"}>{children}</main>
     </Layout>
 )
 
@@ -190,53 +121,45 @@ admin.use("*", async (c, next) => {
 admin.get("/", async (c) => {
     const status = await waitlistStatus()
     const stats = await getSystemStats()
-    const funnel = await getOnboardingFunnel()
-    const users = await db
-        .selectFrom("users")
-        .select(["user_id", "email", "activated_at", "created_at", owned("devices").as("devices"), owned("contacts").as("contacts"), sql<string>`${owned("schedules")} + ${owned("group_schedules")}`.as("schedules")])
-        .orderBy("created_at", "desc")
-        .orderBy("user_id", "desc")
-        .execute()
+    const funnel = await getFunnel()
+    const emails = await db.selectFrom("users").select("email").orderBy("email").execute()
     return c.html(
-        <Page title="Users">
-            <h1>Admin</h1>
-            <p class="muted small">Your IP address as the server sees it: {clientIp(c) ?? "unknown"}, country: {clientCountry(c) ?? "unknown"}</p>
-            <Outcome c={c} />
+        <Page title="Admin" home>
             <SystemStats s={stats} />
-            <OnboardingFunnel f={funnel} />
-            <Surveys o={await surveyOverview()} />
-            <FacebookAds status={metaStatus(c)} code={testCode(c)} />
-            <h2>Active users</h2>
-            <p>{status.active} active, {status.waiting} waiting.</p>
-            <form method="post" action="/admin/max-users" class="admin-form">
-                <label>
-                    Max active users
-                    <input type="number" name="max" value={String(status.max)} min="0" max={String(ADMIN_ACTIVE_USERS_MAX)} required />
-                </label>
-                <button type="submit">Save</button>
-            </form>
-            <p class="muted small">Waiting users are emailed an activation button once a day while spots are free; new accounts take a free spot at once. Lowering the number removes nobody.</p>
-            <h2>Users ({users.length})</h2>
-            <table>
-                <thead>
-                    <tr><th>#</th><th>Email</th><th>Status</th><th>Joined</th><th>Devices</th><th>Contacts</th><th>Schedules</th></tr>
-                </thead>
-                <tbody>
-                    {users.map((u) => (
-                        <tr>
-                            <td>{u.user_id}</td>
-                            <td><a href={`/admin/users/${u.user_id}`}>{u.email}</a></td>
-                            <td>{u.activated_at ? "active" : "waiting"}</td>
-                            <td>{day(u.created_at)}</td>
-                            <td class="num">{u.devices}</td>
-                            <td class="num">{u.contacts}</td>
-                            <td class="num">{u.schedules}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <Outcome c={c} />
+            <Funnel f={funnel} />
+            <div class="admin-bar">
+                <form method="get" action="/admin/users" class="admin-form">
+                    <label>
+                        User (limits, credits)
+                        <input type="email" name="email" list="emails" required autocomplete="off" />
+                    </label>
+                    <datalist id="emails">
+                        {emails.map((u) => <option value={u.email} />)}
+                    </datalist>
+                    <button type="submit">Open</button>
+                </form>
+                <form method="post" action="/admin/max-users" class="admin-form">
+                    <label title="Waiting users are emailed an activation button once a day while spots are free; new accounts take a free spot at once. Lowering the number removes nobody.">
+                        Max active users ({status.active} active, {status.waiting} waiting)
+                        <input type="number" name="max" value={String(status.max)} min="0" max={String(ADMIN_ACTIVE_USERS_MAX)} required />
+                    </label>
+                    <button type="submit">Save</button>
+                </form>
+                <Surveys o={await surveyOverview()} />
+                <FacebookAds status={metaStatus(c)} code={testCode(c)} ip={clientIp(c)} country={clientCountry(c)} />
+                <p class="muted small">
+                    Last {ANALYTICS_DAYS} days, without your own account. {funnel.visitsSince ? `Visitors and sign-ups counted since ${funnel.visitsSince}.` : "Visitors are not counted yet."} Click a source to filter, Esc for all.
+                </p>
+            </div>
         </Page>,
     )
+})
+
+/** The user looked up by email on the home page. */
+admin.get("/users", async (c) => {
+    const user = await db.selectFrom("users").select("user_id").where("email", "=", (c.req.query("email") ?? "").trim().toLowerCase()).executeTakeFirst()
+    return c.redirect(user ? `/admin/users/${user.user_id}` : "/admin?error=1", 303)
 })
 
 admin.post("/max-users", async (c) => {
@@ -280,7 +203,7 @@ admin.get("/users/:id", async (c) => {
     const action = `/admin/users/${user.user_id}`
     return c.html(
         <Page title={user.email}>
-            <p><a href="/admin">All users</a></p>
+            <p><a href="/admin">Admin</a></p>
             <h1>{user.email}</h1>
             <p class="muted">User #{user.user_id}, {user.activated_at ? "active" : "waiting"}, joined {day(user.created_at)}.</p>
             <Outcome c={c} />

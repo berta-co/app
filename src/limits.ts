@@ -262,6 +262,8 @@ export const BLOG_MORE_POSTS = 3
 // Admin panel (src/admin.tsx)
 // ---------------------------------------------------------------------------
 
+/** The admin funnel: how long daily visit rows are kept. */
+export const VISITS_KEPT_DAYS = 90
 /** The most a user's limit can be set to. */
 export const ADMIN_LIMIT_MAX = 100_000
 /** Credits in one gift, and the length of its note. */
@@ -270,8 +272,6 @@ export const ADMIN_NOTE_MAX = 200
 export const ADMIN_ACTIVE_USERS_MAX = 1_000_000
 /** A pending run this late counts as late on the admin panel and, with no result since, in /healthz/deep. */
 export const ADMIN_QUEUE_LATE_MS = 15 * 60_000
-/** The most common send errors shown. */
-export const ADMIN_ERRORS_LISTED = 5
 
 // ---------------------------------------------------------------------------
 // Periodic jobs

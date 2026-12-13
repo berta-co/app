@@ -118,3 +118,9 @@ export const quietConsole = (...methods: ("error" | "log")[]) => {
     });
     afterEach(() => spies.forEach((s) => s.mockRestore()));
 };
+
+/** An email without the `em` tags of its links (src/funnel.ts), to compare with its template. */
+export const untagged = <T extends { text: string; html?: string }>(e: T): T => {
+    const strip = (s: string) => s.replace(/(\?|&amp;|&)em=[0-9a-f-]{36}/g, "")
+    return { ...e, text: strip(e.text), ...(e.html !== undefined && { html: strip(e.html) }) }
+}

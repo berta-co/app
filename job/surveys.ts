@@ -7,6 +7,7 @@ import { db, type SurveyAudience } from "../db"
 import { reportError } from "../src/discord"
 import { sendEmails, type EmailInput, type SendResult } from "../src/email"
 import { surveyInviteEmail } from "../src/email-templates"
+import { EmailKind, logEmail, tagEmail } from "../src/funnel"
 import type { Lang } from "../src/i18n"
 import { REMINDER_RETRY_MS, REMINDER_TRIES, SURVEY_INVITE_GAP_DAYS, SURVEY_INVITE_WINDOW_DAYS } from "../src/limits"
 import { runJob } from "../src/job"
@@ -74,15 +75,12 @@ export async function sendSurveyInvites(now = new Date(), opts: Options = {}): P
     const result = { sent: 0, failed: 0 }
     if (!sendMany) return result
     // Everything due is claimed first, then sent in Resend batches (src/email.ts) rather than one call per email.
-    const claimed: { survey_id: number; user_id: number; email: EmailInput }[] = []
+    const claimed: { survey_id: number; user_id: number; token: string; email: EmailInput }[] = []
     for (const invite of await due(now)) {
         if (!(await claim(invite.survey_id, invite.user_id, now))) continue
         const url = unsubscribeUrl(invite.user_id)
-        claimed.push({
-            survey_id: invite.survey_id,
-            user_id: invite.user_id,
-            email: { to: invite.email, ...surveyInviteEmail(invite.lang, invite, url), headers: { "List-Unsubscribe": `<${url}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } },
-        })
+        const { email, token } = tagEmail({ to: invite.email, ...surveyInviteEmail(invite.lang, invite, url), headers: { "List-Unsubscribe": `<${url}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } })
+        claimed.push({ survey_id: invite.survey_id, user_id: invite.user_id, token, email })
     }
     if (claimed.length === 0) return result
     const results = await sendMany(claimed.map((c) => c.email)).catch((e): SendResult[] => claimed.map(() => ({ error: e instanceof Error ? e.message : String(e) })))
@@ -90,6 +88,7 @@ export async function sendSurveyInvites(now = new Date(), opts: Options = {}): P
         const r = results[i]
         if (r && "id" in r) {
             await db.updateTable("survey_invites").set({ sent_at: now, email_id: r.id }).where("survey_id", "=", c.survey_id).where("user_id", "=", c.user_id).execute()
+            await logEmail(c.user_id, EmailKind.Survey, c.token, now)
             result.sent++
         } else {
             const error = r && "error" in r ? r.error : "no result"

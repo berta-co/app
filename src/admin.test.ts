@@ -1,7 +1,6 @@
 // The admin panel (/admin): only the account in ADMIN_EMAIL, per-user quotas and the limit on active users.
 import { afterAll, beforeAll, describe, expect, test } from "bun:test"
 import { CreditSource, db } from "../db"
-import { seedSchedule } from "./test-seed"
 import app from "./app"
 import { BASE } from "./limits"
 import { assertCanAdd, getBalance, getUsage, assertCanSend, LimitError } from "./quota"
@@ -77,30 +76,25 @@ describe("access", () => {
     })
 })
 
-test("the home page lists every user and the waitlist numbers, and is never cached or indexed", async () => {
-    const waiting = (await makeUser({ active: false })).user_id
+test("the home page has the waitlist numbers, and is never cached or indexed", async () => {
     const res = await get("/admin", admin)
     expect(res.status).toBe(200)
     expect(res.headers.get("cache-control")).toBe("no-store")
     expect(res.headers.get("x-robots-tag")).toBe("noindex")
     const html = await res.text()
-    expect(html).toContain(await emailOf(waiting))
-    expect(html).toContain(`href="/admin/users/${waiting}"`)
     expect(html).toContain(`name="max"`)
     expect(html).toContain(`value="${max}"`)
+    expect(html).not.toContain("<table")
 })
 
-test("the user table counts each user's devices, contacts and schedules", async () => {
-    const { user_id } = await seedSchedule()
-    await seedSchedule({ user_id, paired: false })
-    await db.insertInto("contacts").values({ user_id, first_name: "Bo", last_name: "Ng", phone: "972500000001" }).execute()
-    const empty = (await makeUser()).user_id
-    const html = await (await get("/admin", admin)).text()
-    expect(html).toContain("<th>Devices</th><th>Contacts</th><th>Schedules</th>")
-    const row = (id: number) => html.split("<tr>").find((r) => r.includes(`href="/admin/users/${id}"`))!
-    const counts = (id: number) => [...row(id).matchAll(/<td class="num">(\d+)<\/td>/g)].map((m) => Number(m[1]))
-    expect(counts(user_id)).toEqual([2, 3, 2])
-    expect(counts(empty)).toEqual([0, 0, 0])
+test("a user is opened by email", async () => {
+    const user = (await makeUser()).user_id
+    const email = await emailOf(user)
+    expect(await (await get("/admin", admin)).text()).toContain(`<option value="${email}"`)
+    const found = await get(`/admin/users?email=${encodeURIComponent(` ${email.toUpperCase()} `)}`, admin)
+    expect([found.status, found.headers.get("location")]).toEqual([303, `/admin/users/${user}`])
+    expect((await get("/admin/users?email=nobody@example.com", admin)).headers.get("location")).toBe("/admin?error=1")
+    expect((await get(`/admin/users?email=${encodeURIComponent(email)}`, user)).status).toBe(404)
 })
 
 test("the home page shows the visitor address that analytics would send", async () => {

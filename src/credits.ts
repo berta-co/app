@@ -3,6 +3,7 @@ import { sql } from "kysely"
 import { CreditSource, db } from "../db"
 import { sendEmail } from "./email"
 import { runwayEmail } from "./email-templates"
+import { EmailKind, logEmail, tagEmail } from "./funnel"
 import { notifyUser } from "./push"
 import { claimNotification } from "./notifications"
 import { afterGift, recordGift, rearmCreditEmails, RUNWAY_TYPES } from "./credit-grants"
@@ -47,7 +48,9 @@ export async function notifyRunway(userId: number): Promise<void> {
         if (!claimed) return
         const user = await recipientOf(userId)
         if (!user || process.env.NODE_ENV === "test") return
-        await sendEmail({ to: user.email, ...runwayEmail(user.lang, days_left, balance) })
+        const tagged = tagEmail({ to: user.email, ...runwayEmail(user.lang, days_left, balance) })
+        await sendEmail(tagged.email)
+        await logEmail(userId, EmailKind.Runway, tagged.token)
     } catch (e) {
         console.error("credits: runway notification failed:", e instanceof Error ? e.message : e)
     }

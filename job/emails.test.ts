@@ -8,7 +8,7 @@ import { Notification, claimNotification } from "../src/notifications"
 import { pauseAll } from "../src/pause"
 import { shouldSend } from "../src/should-send"
 import { seedRun, seedSchedule } from "../src/test-seed"
-import { makeUser, spendCredits } from "../src/test-util"
+import { makeUser, spendCredits, untagged } from "../src/test-util"
 import { makeProcessRun } from "../worker/process-run"
 import { sendPendingEmails } from "./emails"
 
@@ -50,7 +50,7 @@ test("a logout leaves one pending row, which the job sends once", async () => {
     expect(await rows(s.user_id)).toMatchObject([{ type: Notification.DeviceLoggedOut, sent_at: null, tries: 0, data: { device_id: s.device_id, name: "d" } }])
     const got = await run(s.user_id)
     expect(got).toHaveLength(1)
-    expect(got[0]!.text).toContain("https://berta.co/he/dash#setup")
+    expect(untagged(got[0]!).text).toContain("https://berta.co/he/dash#setup")
     expect(await run(s.user_id)).toEqual([])
     expect((await rows(s.user_id))[0]!.sent_at).not.toBeNull()
 })

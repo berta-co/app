@@ -387,6 +387,12 @@ pages.get("/privacy", staticHtml((lang) => (
                     Opt-outs: when a recipient confirms the removal link in a message, we store their phone number, the number that sent the message, the
                     sender's account and the time. We use this to block further messages to them, and the sender can see who opted out and when.
                 </li>
+                <li>Where you first came from (for example a search engine, an ad, one of our emails or another site), and which of our emails to you had a link clicked.</li>
+                <li>
+                    Visit statistics for every visitor, without cookies: once a day, a scrambled code made from your IP address and browser type with a random
+                    key that is deleted after two days, where the visit came from and whether you clicked sign in. It is kept for 90 days and does not
+                    name you.
+                </li>
                 <li>Payment records (a payment id and what was bought) and your credit history. Card details go to our payment processor and never reach us.</li>
                 <li>Feedback you post, which is public and shown without your name, and your votes.</li>
                 <li>Answers to surveys you choose to answer. Unlike feedback they are not public, but they are linked to your account, so we can see who gave them and follow up.</li>

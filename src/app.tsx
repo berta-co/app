@@ -1,3 +1,4 @@
+import { recordEmailClick, recordVisit, saveAccountSource } from "./funnel";
 import { Hono } from "hono";
 import type { MiddlewareHandler } from "hono";
 import { ASSET_PATHS, serveAsset } from "./assets";
@@ -82,6 +83,12 @@ app.use(
     }),
 );
 
+// A link in one of our emails was opened (src/funnel.ts): before any redirect drops the request.
+app.use("*", async (c, next) => {
+    if (c.req.method === "GET" && c.req.query("em")) recordEmailClick(c);
+    await next();
+});
+
 // A page address typed or linked with a trailing slash: the one without it.
 app.use("*", async (c, next) => {
     const { pathname, search } = new URL(c.req.url);
@@ -139,6 +146,8 @@ localized.use("*", async (c, next) => {
     if (c.req.method !== "GET" || c.res.status !== 200 || !c.res.headers.get("content-type")?.startsWith("text/html")) return;
     if (!(await isPublicPage(c.req.path.replace(/^\/[^/]+/, "")))) return;
     track(c, "$pageview");
+    // The admin funnel counts visitors: someone who is logged in is not one (an email click is counted above).
+    if (!getSession(c)) recordVisit(c);
     const fbc = adClick(c);
     trackMeta(c, "PageView", fbc ? { fbc } : null);
     keepAdClick(c);
@@ -169,6 +178,7 @@ async function signIn(c: Context, email: string, lang: Lang, fbc: string | null)
         notifyDiscord("signup", `new user #${user.user_id}${active ? "" : " (waitlisted)"}`);
         await recordReferral(user.user_id, getCookie(c, REF_COOKIE)).catch((e) => reportError("referral", e));
         track(c, "signup", { waitlisted: !active });
+        await saveAccountSource(c, user.user_id, fbc !== null).catch((e) => reportError("account source", e));
         trackMeta(c, "CompleteRegistration", await keepForMeta(c, user.user_id, address, fbc));
         // Not awaited: the login does not wait for the mail service.
         void sendWelcomeEmail(user.user_id, address, lang, active).catch((e) => reportError("welcome email", e));
@@ -199,6 +209,7 @@ const googleStart = async (c: Context) => {
     if (popup) setCookie(c, LOGIN_POPUP, "1", { httpOnly: true, sameSite: "Lax", secure, path: "/", maxAge: LOGIN_COOKIE_TTL_S });
     if (next) setCookie(c, LOGIN_NEXT, next, { httpOnly: true, sameSite: "Lax", secure, path: "/", maxAge: LOGIN_COOKIE_TTL_S });
     track(c, "signin_click");
+    recordVisit(c, true);
     if (isInAppBrowser(c.req.header("user-agent") ?? "")) {
         const click = adClick(c)?.split(".")[3];
         return c.html(<InAppBrowserPage url={`${origin(c)}/${lang}${click ? `?fbclid=${click}` : ""}`} lang={lang} />);
