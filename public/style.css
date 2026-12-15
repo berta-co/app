@@ -818,3 +818,12 @@ button.icon-only { flex: none; width: var(--button-height, 2.25rem); height: var
 .pick-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
 .pick-phone { color: var(--muted); font-variant-numeric: tabular-nums; }
 .pick-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem; }
+main.doc .pick-list { padding: 0; }
+main.doc .pick-list li { margin: 0; }
+@media (max-width: 720px) {
+  /* phones: no footer, the card takes the whole width */
+  body:has(main.pick) > footer { display: none; }
+  main.doc.pick { padding: 0; }
+  main.doc.pick article { max-width: none; padding: 1rem; border-radius: 0; box-shadow: none; min-height: 100%; }
+  .pick-list { max-height: none; }
+}
