@@ -1,0 +1,43 @@
+{
+  "title": "Mensajes programados de WhatsApp: sus límites",
+  "description": "Los mensajes programados de WhatsApp: uno solo, hasta 14 días antes y sin repetirse. Qué no pueden hacer y cuándo necesitas otra herramienta.",
+  "blocks": [
+    { "type": "paragraph", "text": ["Los mensajes programados que trae WhatsApp resuelven el caso simple: ", { "b": "un mensaje, enviado entre 10 minutos y 14 días después" }, ". Alcanza para “recuérdaselo el viernes”. No alcanza para un cumpleaños de la próxima primavera, un recordatorio semanal o el mismo saludo para veinte personas. Aquí está lo que hace la función, lo que deja fuera y cuándo necesitas otra herramienta."] },
+    { "type": "heading", "level": 2, "text": "Qué hacen los mensajes programados de WhatsApp" },
+    { "type": "paragraph", "text": ["A diciembre de 2026, según el ", { "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages", "text": "anuncio de WhatsApp del 25 de noviembre" }, ":"] },
+    { "type": "list", "items": [
+      "Mantén presionado el botón de enviar y elige la fecha y la hora.",
+      [{ "b": "De 10 minutos a 14 días" }, " de anticipación."],
+      "Funciona con texto, fotos y videos, en chats individuales y en grupos.",
+      "Se envía aunque tu teléfono esté apagado o sin batería, y sigue cifrado de extremo a extremo.",
+      "Puedes ver los mensajes pendientes y eliminarlos."
+    ] },
+    { "type": "heading", "level": 2, "text": "Qué no pueden hacer" },
+    { "type": "list", "items": [
+      [{ "b": "Ir más allá de 14 días." }, " El cumpleaños del mes que viene, una fecha límite dentro de tres semanas o un saludo de fiestas para dentro de dos meses tienen que esperar a que la ventana los alcance."],
+      [{ "b": "Repetirse." }, " El anuncio no menciona mensajes que se repitan. Un recordatorio semanal o una felicitación de cumpleaños cada año obliga a programarlos de nuevo cada vez."],
+      [{ "b": "Funcionar en WhatsApp Business." }, " La página de ayuda de WhatsApp decía en noviembre que la función aún no está ahí. Mira ", { "href": "/es/blog/schedule-messages-whatsapp-business", "text": "cómo programar mensajes en WhatsApp Business" }, "."],
+      [{ "b": "Atender una lista." }, " Escribes cada mensaje dentro de su chat. El anuncio no describe plantillas, ni el nombre de cada persona incluido automáticamente, ni importación de contactos."],
+      [{ "b": "Cubrir todo tipo de mensaje." }, " Se mencionan texto, fotos y videos. Las notas de voz y los documentos no."],
+      [{ "b": "Llegar a todos todavía." }, " WhatsApp dijo que se despliega durante varias semanas, así que quizá aún no veas la opción en tu app."]
+    ] },
+    { "type": "heading", "level": 2, "text": "Lado a lado con berta.co" },
+    { "type": "paragraph", "text": "Nosotros hacemos berta.co, así que lee esta tabla teniéndolo en cuenta. La columna de WhatsApp se limita a lo que dice su anuncio." },
+    { "type": "table", "head": ["Quieres…", "Mensajes programados de WhatsApp", "berta.co"], "rows": [
+      ["Enviar un mensaje en los próximos 14 días", "Sí", "Sí"],
+      ["Programar con más anticipación", "No, 14 días como máximo", "Sí, cualquier fecha futura"],
+      ["Repetir cada semana, mes o año", "No se menciona", "Sí, de cada hora a cada año"],
+      ["Enviar una felicitación a muchas personas, cada una por su nombre", "No se menciona", "Sí, una plantilla con el nombre de cada contacto"],
+      ["Enviar con el teléfono apagado", "Sí", "Sí, lo envían nuestros servidores"],
+      ["Usar la función oficial", "Sí, está dentro de WhatsApp", "No, no es un producto oficial de WhatsApp"],
+      ["Precio", "No se anunció ninguno", [{ "var": "free_credits" }, " mensajes gratis, luego desde $19 por 100"]]
+    ] },
+    { "type": "heading", "level": 2, "text": "Cuándo basta la función integrada" },
+    { "type": "paragraph", "text": "Úsala para un solo mensaje en las próximas dos semanas: un recordatorio a un amigo, un buenos días para un viaje, un mensaje que debe llegar pasada la medianoche. Está en el chat, no necesita una cuenta en otro lado y la hace WhatsApp. Si es todo lo que necesitas, no sigas leyendo." },
+    { "type": "heading", "level": 2, "text": "Cuándo necesitas otra cosa" },
+    { "type": "paragraph", "text": ["Busca otra herramienta cuando un mensaje deba repetirse, falten más de 14 días o vaya a muchas personas. Con berta.co ", { "href": "/es/dash", "text": "vinculas tu propio número" }, " escaneando un código QR, como en WhatsApp Web, escribes una plantilla una vez y eliges cada cuánto se envía. Una felicitación de cumpleaños, por ejemplo, se repite cada año, y el mensaje sale de tu número sin que tu teléfono ni tu computadora estén encendidos."] },
+    { "type": "paragraph", "text": ["berta.co no es un producto oficial de WhatsApp y no usa la API oficial. WhatsApp puede restringir los números que considere abusivos, así que escribe solo a personas que esperan saber de ti. Se configura en una computadora. Un mensaje es un crédito, no hay suscripción y las cuentas nuevas reciben ", { "var": "free_credits" }, " créditos gratis. Mira los ", { "href": "/es/pricing", "text": "precios" }, "."] },
+    { "type": "paragraph", "text": ["Más: ", { "href": "/es/blog/best-ways-to-schedule-whatsapp-messages", "text": "6 formas de programar mensajes de WhatsApp" }, " compara la función integrada con otras herramientas, y ", { "href": "/es/blog/whatsapp-birthday-messages", "text": "felicitaciones de cumpleaños cada año" }, " muestra el caso anual paso a paso."] },
+    { "type": "button", "href": "/es/dash", "text": "Programar un mensaje que se repite" }
+  ]
+}

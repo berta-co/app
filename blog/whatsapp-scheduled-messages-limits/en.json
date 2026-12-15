@@ -1,0 +1,43 @@
+{
+  "title": "WhatsApp scheduled messages: what they can't do",
+  "description": "WhatsApp's built-in scheduled messages: one message, up to 14 days ahead, no repeats. What they can't do, and when you need another tool.",
+  "blocks": [
+    { "type": "paragraph", "text": ["WhatsApp's built-in scheduled messages cover the simple case: ", { "b": "one message, sent between 10 minutes and 14 days from now" }, ". That is enough for “remind her on Friday”. It is not enough for a birthday next spring, a weekly reminder or the same greeting to twenty people. Here is what the feature does, what it leaves out, and when you need another tool."] },
+    { "type": "heading", "level": 2, "text": "What WhatsApp's scheduled messages do" },
+    { "type": "paragraph", "text": ["As of December 2026, going by WhatsApp's own ", { "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages", "text": "announcement of November 25" }, ":"] },
+    { "type": "list", "items": [
+      "Press and hold the send button, then pick the date and time.",
+      [{ "b": "10 minutes to 14 days" }, " ahead."],
+      "Works with text, photos and videos, in one-to-one and group chats.",
+      "Sent even if your phone is off or out of battery, and still end-to-end encrypted.",
+      "You can see the messages waiting to be sent and delete them."
+    ] },
+    { "type": "heading", "level": 2, "text": "What they can't do" },
+    { "type": "list", "items": [
+      [{ "b": "Go further than 14 days." }, " Next month's birthday, a deadline in three weeks or a holiday greeting two months out has to wait until the window reaches it."],
+      [{ "b": "Repeat." }, " The announcement does not mention repeating messages. A weekly reminder or a yearly birthday wish means scheduling it again each time."],
+      [{ "b": "Work in WhatsApp Business." }, " WhatsApp's help page said in November that the feature is not there yet. See ", { "href": "/en/blog/schedule-messages-whatsapp-business", "text": "scheduling in WhatsApp Business" }, "."],
+      [{ "b": "Serve a list." }, " You write each message inside its chat. The announcement describes no templates, no names filled in for each person and no import of contacts."],
+      [{ "b": "Cover every kind of message." }, " Text, photos and videos are listed. Voice notes and documents are not."],
+      [{ "b": "Reach everyone yet." }, " WhatsApp said it is rolling out over several weeks, so you may not see the option in your app."]
+    ] },
+    { "type": "heading", "level": 2, "text": "Side by side with berta.co" },
+    { "type": "paragraph", "text": ["We make berta.co, so read this table with that in mind. The WhatsApp column is limited to what its announcement says."] },
+    { "type": "table", "head": ["You want to…", "WhatsApp's scheduled messages", "berta.co"], "rows": [
+      ["Send one message in the next 14 days", "Yes", "Yes"],
+      ["Schedule further ahead", "No, 14 days at most", "Yes, any future date"],
+      ["Repeat every week, month or year", "Not mentioned", "Yes, hourly to yearly"],
+      ["Send one wish to many people, each by name", "Not mentioned", "Yes, a template with each contact's first name"],
+      ["Send while your phone is off", "Yes", "Yes, our servers send it"],
+      ["Use the official feature", "Yes, it is inside WhatsApp", "No, it is not an official WhatsApp product"],
+      ["Price", "None announced", [{ "var": "free_credits" }, " free messages, then from $19 for 100"]]
+    ] },
+    { "type": "heading", "level": 2, "text": "When the built-in feature is enough" },
+    { "type": "paragraph", "text": "Use it for a single message in the next two weeks: a reminder to a friend, a good-morning text for a trip, a message that should arrive after midnight. It lives in the chat, needs no account anywhere else and is made by WhatsApp. If that is all you need, stop here." },
+    { "type": "heading", "level": 2, "text": "When you need something else" },
+    { "type": "paragraph", "text": ["Look at another tool when a message should repeat, is more than 14 days away, or goes to many people. With berta.co you ", { "href": "/en/dash", "text": "link your own number" }, " by scanning a QR code, as with WhatsApp Web, write a template once and choose how often it goes out. A birthday wish, for example, repeats every year, and the message leaves your number without your phone or computer being on."] },
+    { "type": "paragraph", "text": ["berta.co is not an official WhatsApp product and does not use the official API. WhatsApp may restrict numbers it considers abusive, so send only to people who expect to hear from you. You set it up on a computer. One message is one credit, there is no subscription, and new accounts get ", { "var": "free_credits" }, " free credits. See ", { "href": "/en/pricing", "text": "pricing" }, "."] },
+    { "type": "paragraph", "text": ["More: ", { "href": "/en/blog/best-ways-to-schedule-whatsapp-messages", "text": "6 ways to schedule WhatsApp messages" }, " compares the built-in feature with other tools, and ", { "href": "/en/blog/whatsapp-birthday-messages", "text": "birthday messages every year" }, " shows the yearly case step by step."] },
+    { "type": "button", "href": "/en/dash", "text": "Schedule a repeating message" }
+  ]
+}
