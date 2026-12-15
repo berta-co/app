@@ -46,7 +46,7 @@ const google = (connections: unknown[], token: { refresh_token?: string; scope?:
         const s = String(url);
         if (s.includes("oauth2.googleapis.com")) {
             const grant = (init?.body as URLSearchParams).get("grant_type");
-            if (grant === "refresh_token") return refreshStatus === 200 ? Response.json({ access_token: "at" }) : new Response("{}", { status: refreshStatus });
+            if (grant === "refresh_token") return refreshStatus === 200 ? Response.json({ access_token: "at" }) : Response.json({ error: "invalid_grant" }, { status: refreshStatus });
             return Response.json({ access_token: "at", ...token });
         }
         return Response.json({ connections });

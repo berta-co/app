@@ -178,11 +178,15 @@ async function accessToken(userId: number, refresh: string): Promise<string | nu
         method: "POST",
         body: new URLSearchParams({ refresh_token: refresh, client_id: config.google.clientId, client_secret: secret, grant_type: "refresh_token" }),
     });
-    if (res.status === 400 || res.status === 401) {
-        await deleteGoogleToken(userId);
-        return null;
+    if (!res.ok) {
+        // Only "invalid_grant" means the user withdrew the access (or the token expired); any other error is ours or Google's.
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        if (body.error === "invalid_grant") {
+            await deleteGoogleToken(userId);
+            return null;
+        }
+        throw new Error(`token ${res.status} ${body.error ?? ""}`);
     }
-    if (!res.ok) throw new Error(`token ${res.status}`);
     const { access_token } = (await res.json()) as { access_token?: string };
     if (!access_token) throw new Error("no access token");
     return access_token;
