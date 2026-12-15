@@ -112,6 +112,4 @@ export const config = {
         /** Private listener: send API, reachable only over the internal network (never routed publicly). */
         apiPort: 3001,
     },
-    /** The onboarding questionnaire (surveys/onboarding-<lang>.json) per language: its survey id once created on production with `bun scripts/survey.ts`; null = none, the step is skipped. */
-    onboardingSurveys: { en: 8, he: 9, es: 10, pt: 11 } as Record<'en' | 'he' | 'es' | 'pt', number | null>,
 }

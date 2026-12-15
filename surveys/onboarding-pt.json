@@ -2,6 +2,7 @@
     "title": "Boas-vindas à Berta",
     "intro": "Algumas perguntas rápidas para ajustar a Berta a você.",
     "credits": 0,
+    "onboarding": true,
     "lang": "pt",
     "questions": [
         {
@@ -56,17 +57,17 @@
         },
         {
             "id": "device",
-            "type": "multi",
-            "text": "Quais aparelhos você usa?",
+            "type": "single",
+            "text": "Além do celular, você também usa um computador com frequência?",
             "required": true,
             "options": [
                 {
                     "id": "phone",
-                    "text": "Celular"
+                    "text": "Não, só o meu celular"
                 },
                 {
                     "id": "computer",
-                    "text": "Computador (de mesa ou notebook)"
+                    "text": "Sim, também uso um computador com frequência"
                 }
             ]
         }

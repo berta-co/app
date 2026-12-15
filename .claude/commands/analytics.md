@@ -52,7 +52,7 @@ process.exit(0)
 - Return: users with activity per week after signup.
 - Money: `payments`, `refunds`, `credit_packs` by source, users out of credits.
 - Emails: `email_sends` by `EmailKind` (sent, clicked), `emails` (reminders), `survey_invites`, unsubscribes.
-- Voice of the user: `survey_responses` (with the onboarding questionnaire: ids in `config.onboardingSurveys`, option texts in `surveys/*.json` and `surveys.questions`), `feedback` and its votes, `removals`.
+- Voice of the user: `survey_responses` (with the onboarding questionnaire: the survey flagged `onboarding` per language, option texts in `surveys/*.json` and `surveys.questions`), `feedback` and its votes, `removals`.
 - Other channels: `referrals`, `oauth_tokens` (MCP use), `push_tokens`.
 
 What misleads:

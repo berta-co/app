@@ -1,4 +1,5 @@
 import { db } from "../db"
+import type { Lang } from "./i18n"
 
 /** App-level enum, append-only (stored as smallint in onboarding_steps). `Paired` is a marker for the funnel only: the gate reads devices.paired. */
 export const OnboardingStep = {
@@ -13,6 +14,10 @@ export const OnboardingStep = {
 } as const;
 
 export type OnboardingStepName = "pair" | "questionnaire" | "test" | "done";
+
+/** The onboarding questionnaire of a language: the newest survey flagged `onboarding` (made with `bun scripts/survey.ts surveys/onboarding-<lang>.json`); none = the step is skipped. */
+export const onboardingSurvey = (lang: Lang) =>
+    db.selectFrom("surveys").selectAll().where("onboarding", "=", true).where("lang", "=", lang).orderBy("survey_id", "desc").limit(1).executeTakeFirst()
 
 /** Records a step once. True when a row was inserted. */
 export async function recordStep(userId: number, step: number): Promise<boolean> {

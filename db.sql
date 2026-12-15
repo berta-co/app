@@ -492,7 +492,8 @@ CREATE TABLE surveys (
     max_responses int         CHECK (max_responses > 0),
     created_at    timestamptz NOT NULL DEFAULT now(),
     invite_audience   text    CHECK (invite_audience IN ('never_paired')), -- who job/surveys.ts emails an invitation; NULL = nobody
-    invite_delay_days int     NOT NULL DEFAULT 3 CHECK (invite_delay_days >= 0) -- days after activation
+    invite_delay_days int     NOT NULL DEFAULT 3 CHECK (invite_delay_days >= 0), -- days after activation
+    onboarding    boolean     NOT NULL DEFAULT false -- the onboarding questionnaire of its language: the newest such survey is the one shown
 );
 
 CREATE TABLE survey_responses (

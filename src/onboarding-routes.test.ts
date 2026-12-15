@@ -1,5 +1,4 @@
 import { afterAll, expect, setDefaultTimeout, test } from "bun:test"
-import { config } from "../config"
 import { db } from "../db"
 import app from "./app"
 import { OnboardingStep } from "./onboarding"
@@ -15,9 +14,7 @@ setPushSpy((user_id, stores) => void pushes.push([user_id, stores]))
 afterAll(() => setPushSpy(null))
 
 const surveyIds: number[] = []
-const savedSurveys = { ...config.onboardingSurveys }
 afterAll(async () => {
-    Object.assign(config.onboardingSurveys, savedSurveys)
     if (surveyIds.length) await db.deleteFrom("surveys").where("survey_id", "in", surveyIds).execute()
 })
 const questions = [
@@ -26,9 +23,8 @@ const questions = [
 ]
 /** A survey row for English onboarding, configured for this test. */
 async function makeSurvey(open = true) {
-    const row = await db.insertInto("surveys").values({ title: "t", lang: "en", credits: 0, open, questions }).returning("survey_id").executeTakeFirstOrThrow()
+    const row = await db.insertInto("surveys").values({ title: "t", lang: "en", credits: 0, open, questions, onboarding: true }).returning("survey_id").executeTakeFirstOrThrow()
     surveyIds.push(row.survey_id)
-    config.onboardingSurveys.en = row.survey_id
     return row.survey_id
 }
 const send = (method: "GET" | "POST", user_id: number, body?: unknown) =>
@@ -149,7 +145,7 @@ test("questionnaire GET returns the language survey's questions", async () => {
 
 test("questionnaire GET skips when unconfigured, closed or answered", async () => {
     const u = await makeUser()
-    config.onboardingSurveys.en = null
+    await db.deleteFrom("surveys").where("onboarding", "=", true).where("lang", "=", "en").execute()
     expect(await (await send("GET", u.user_id)).json()).toEqual({ skip: true })
     expect(await rows(u.user_id, OnboardingStep.QuestionnaireSkipped)).toBe(1)
 
@@ -201,10 +197,10 @@ test("questionnaire POST: an empty required multiple-choice question is 400 and 
     expect(await rows(u.user_id, OnboardingStep.Questionnaire)).toBe(0)
 })
 
-test("the shipped onboarding surveys are three required multiple-choice questions: want, audience and device", async () => {
+test("the shipped onboarding surveys are three required questions: want and audience (multiple choice) and device (single choice)", async () => {
     for (const lang of ["en", "he", "es", "pt"]) {
         const s = (await Bun.file(new URL(`../surveys/onboarding-${lang}.json`, import.meta.url)).json()) as { questions: { id: string; type: string; required: boolean; options: { id: string; other?: boolean }[] }[] }
-        expect(s.questions.map((q) => [q.id, q.type, q.required])).toEqual([["want", "multi", true], ["audience", "multi", true], ["device", "multi", true]])
+        expect(s.questions.map((q) => [q.id, q.type, q.required])).toEqual([["want", "multi", true], ["audience", "multi", true], ["device", "single", true]])
         expect(s.questions.slice(0, 2).every((q) => q.options.some((o) => o.other))).toBe(true)
         expect(s.questions[2]!.options.map((o) => o.id)).toEqual(["phone", "computer"])
     }

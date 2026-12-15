@@ -20,7 +20,7 @@ if ((first === "close" || first === "open") && /^\d+$/.test(second ?? "")) {
     const def = surveyDefinition.parse(await Bun.file(first).json())
     const row = await db
         .insertInto("surveys")
-        .values({ title: def.title, lang: def.lang, intro: def.intro ?? null, credits: def.credits, max_responses: def.max_responses ?? null, questions: def.questions, invite_audience: def.invite?.audience ?? null, ...(def.invite ? { invite_delay_days: def.invite.after_days } : {}) })
+        .values({ title: def.title, lang: def.lang, intro: def.intro ?? null, credits: def.credits, max_responses: def.max_responses ?? null, onboarding: def.onboarding, questions: def.questions, invite_audience: def.invite?.audience ?? null, ...(def.invite ? { invite_delay_days: def.invite.after_days } : {}) })
         .returning("survey_id")
         .executeTakeFirstOrThrow()
     console.log(`survey ${row.survey_id} created: ${SITE_ORIGIN}/${def.lang}/survey/${row.survey_id}`)

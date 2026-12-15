@@ -375,6 +375,8 @@ export interface SurveysTable {
     invite_audience: SurveyAudience | null;
     /** Days after activation. */
     invite_delay_days: Generated<number>;
+    /** The onboarding questionnaire of its language: the newest such survey is the one shown (src/onboarding.ts `onboardingSurvey`). */
+    onboarding: Generated<boolean>;
 }
 /** The audiences an invitation can go to (job/surveys.ts). */
 export const SURVEY_AUDIENCES = ["never_paired"] as const;

@@ -2,6 +2,7 @@
     "title": "Welcome to Berta",
     "intro": "A few quick questions to help us get Berta right for you.",
     "credits": 0,
+    "onboarding": true,
     "lang": "en",
     "questions": [
         {
@@ -56,17 +57,17 @@
         },
         {
             "id": "device",
-            "type": "multi",
-            "text": "Which devices do you use?",
+            "type": "single",
+            "text": "Besides your phone, do you also regularly use a computer?",
             "required": true,
             "options": [
                 {
                     "id": "phone",
-                    "text": "Phone"
+                    "text": "No, only my phone"
                 },
                 {
                     "id": "computer",
-                    "text": "Computer (desktop or laptop)"
+                    "text": "Yes, I also use a computer regularly"
                 }
             ]
         }

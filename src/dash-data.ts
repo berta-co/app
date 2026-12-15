@@ -19,10 +19,9 @@ import type { Lang } from "./i18n"
 import type { OnboardingStepName } from "./onboarding"
 import { WorkerError, sendTest } from "./worker-client"
 import { CONTACT_NAME_MAX, CREDIT_PACKS_LISTED, ONBOARDING_SKIP_AFTER_FAILURE_MS } from "./limits"
-import { currentStepDetail, OnboardingStep, recordStep } from "./onboarding"
+import { currentStepDetail, OnboardingStep, onboardingSurvey, recordStep } from "./onboarding"
 import { track } from "./posthog"
-import { getSurvey, submitSurvey, unavailable } from "./surveys"
-import { config } from "../config"
+import { submitSurvey, unavailable } from "./surveys"
 
 type Env = { Variables: { user_id: number } }
 
@@ -237,8 +236,7 @@ export const dashData = new Hono<Env>()
     .get("/onboarding/questionnaire", async (c) => {
         const user_id = c.get("user_id")
         const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))
-        const id = config.onboardingSurveys[lang]
-        const survey = id === null ? undefined : await getSurvey(id)
+        const survey = await onboardingSurvey(lang)
         const why = survey && survey.lang === lang ? await unavailable(survey, user_id) : undefined
         if (survey && survey.lang === lang && !why) return c.json({ survey_id: survey.survey_id, questions: survey.questions })
         // Already answered counts as done; the other reasons (none configured, closed, full) skip.
@@ -250,8 +248,9 @@ export const dashData = new Hono<Env>()
     })
     .post("/onboarding/questionnaire", async (c) => {
         const user_id = c.get("user_id")
-        const id = config.onboardingSurveys[pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))]
-        if (id === null) return c.json(notFound, 404)
+        const survey = await onboardingSurvey(pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language")))
+        if (!survey) return c.json(notFound, 404)
+        const id = survey.survey_id
         const form = await c.req.json().catch(() => undefined)
         if (typeof form !== "object" || form === null || Array.isArray(form)) return c.json({ error: "invalid" }, 400)
         const result = await submitSurvey(user_id, id, form as Record<string, unknown>)

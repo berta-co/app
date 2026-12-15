@@ -155,9 +155,7 @@ test("each onboarding step is sent once, with its step and language and nothing 
 })
 
 test("an answered questionnaire, a test and a skipped test are each sent with their step; the dashboard render does not repeat them", async () => {
-    const survey = await db.insertInto("surveys").values({ title: "t", lang: "en", credits: 0, open: true, questions: [{ id: "q", type: "single", text: "Q", required: true, options: [{ id: "a", text: "A" }, { id: "b", text: "B" }] }] }).returning("survey_id").executeTakeFirstOrThrow()
-    const saved = config.onboardingSurveys.en
-    config.onboardingSurveys.en = survey.survey_id
+    const survey = await db.insertInto("surveys").values({ title: "t", lang: "en", credits: 0, open: true, onboarding: true, questions: [{ id: "q", type: "single", text: "Q", required: true, options: [{ id: "a", text: "A" }, { id: "b", text: "B" }] }] }).returning("survey_id").executeTakeFirstOrThrow()
     let status = 200
     const server = Bun.serve({ port: 0, fetch: () => (status === 200 ? Response.json({ ok: true }) : Response.json({ error: "whatsapp_down" }, { status })) })
     setWorkerUrl(`http://localhost:${server.port}`)
@@ -186,7 +184,6 @@ test("an answered questionnaire, a test and a skipped test are each sent with th
     } finally {
         setWorkerUrl()
         void server.stop(true)
-        config.onboardingSurveys.en = saved
         await db.deleteFrom("surveys").where("survey_id", "=", survey.survey_id).execute()
     }
 })

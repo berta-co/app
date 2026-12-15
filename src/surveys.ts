@@ -19,6 +19,8 @@ export const surveyDefinition = z.object({
     intro: text.optional(),
     credits: z.number().int().min(0).max(1000).default(0),
     max_responses: z.number().int().positive().optional(),
+    /** The onboarding questionnaire of `lang`: the newest one flagged is shown, so a new file takes over with no deploy. */
+    onboarding: z.boolean().default(false),
     /** Who job/surveys.ts emails an invitation, and how many days after activation; none = nobody. */
     invite: z.object({ audience: z.enum(SURVEY_AUDIENCES), after_days: z.number().int().min(0).max(60).default(3) }).optional(),
     questions: z
