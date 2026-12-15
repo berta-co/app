@@ -67,9 +67,7 @@
             return;
         }
         channel?.postMessage({ type: "contacts-imported", status: "ok", created, skipped: picked.length - created, found: 0, room });
-        root.querySelector("article").replaceChildren($("pick-done"));
-        $("pick-done").hidden = false;
-        setTimeout(() => (location.href = $("pick-done").querySelector("a").href), 1500); // back to the dashboard
+        location.href = $("pick-done").querySelector("a").href; // straight back to the dashboard
     });
 
     update();
