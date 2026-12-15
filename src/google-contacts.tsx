@@ -138,21 +138,38 @@ const ContactsDonePage = ({ lang, r }: { lang: Lang; r: ImportOutcome }) => {
 
 const pending = new Map<number, { people: Person[]; expires: number }>();
 
-/** GET /import-contacts: the picker for the list the Google callback fetched (the Import button opens it); no list (expired, restarted, all imported) starts the import again. */
+/** GET /import-contacts: the picker for the list the Google callback fetched (the Import button opens it); no list (expired, restarted, all imported) shows a page with a Continue with Google button. */
 export const importPage = async (c: Context) => {
     const userId = getSession(c)?.user_id;
     if (!userId) return c.redirect("/login");
     const entry = pending.get(userId);
-    if (!entry || entry.expires < Date.now()) return c.redirect("/login?contacts=1");
-    // Worked out again on every visit: what was imported meanwhile drops out, and the room is current.
-    const candidates = await candidatePeople(userId, entry.people);
-    if (!candidates.rows.length) {
-        pending.delete(userId);
-        return c.redirect("/login?contacts=1");
-    }
     const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"));
     c.header("cache-control", "no-store");
+    // Worked out again on every visit: what was imported meanwhile drops out, and the room is current.
+    const candidates = entry && entry.expires >= Date.now() ? await candidatePeople(userId, entry.people) : null;
+    if (!candidates?.rows.length) {
+        pending.delete(userId);
+        return c.html(<ConnectPage lang={lang} />);
+    }
     return c.html(<PickPage lang={lang} c={candidates} />);
+};
+
+/** No list to pick from yet: what the import asks Google for, and the button that goes to Google's consent. */
+const ConnectPage = ({ lang }: { lang: Lang }) => {
+    const t = langs[lang].dash.contacts;
+    return (
+        <Layout title={langs[lang].pageTitle(t.importGoogle)} path="/import-contacts" lang={lang}>
+            <main class="doc pick">
+                <article>
+                    <h1>{t.importGoogle}</h1>
+                    <p>{t.pickIntro}</p>
+                    <p>
+                        <a class="button" href="/login?contacts=1">{t.pickConnect}</a>
+                    </p>
+                </article>
+            </main>
+        </Layout>
+    );
 };
 
 const PickPage = ({ lang, c }: { lang: Lang; c: Candidates }) => {

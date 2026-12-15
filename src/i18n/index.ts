@@ -488,6 +488,8 @@ export interface Translation {
             googleDenied: string
             googleFailed: string
             pickTitle: string
+            pickIntro: string
+            pickConnect: string
             pickLead: (n: number) => string
             pickFilter: string
             pickCount: string

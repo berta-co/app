@@ -686,6 +686,8 @@ export const he: Translation = {
             googleDenied: "לא ניתנה גישה לאנשי הקשר שלך ב-Google.",
             googleFailed: "הייבוא מ-Google נכשל. נסו שוב מאוחר יותר.",
             pickTitle: "בחירת אנשי קשר לייבוא",
+            pickIntro: "berta.co מבקשת מ-Google גישת קריאה בלבד לאנשי הקשר שלך, פעם אחת, ומציגה את אלה שיש להם מספר טלפון. אתם בוחרים אילו לייבא; שום דבר אחר מ-Google לא נשמר.",
+            pickConnect: "המשך עם Google",
             pickLead: n => `נמצאו ${n} אנשי קשר חדשים עם מספר טלפון באנשי הקשר שלך ב-Google. בחרו את מי להוסיף.`,
             pickFilter: "סינון לפי שם או טלפון",
             pickCount: "{n} נבחרו, יש מקום ל-{room} נוספים",

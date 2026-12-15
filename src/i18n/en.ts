@@ -682,6 +682,8 @@ export const en: Translation = {
             googleDenied: "Access to your Google contacts was not granted.",
             googleFailed: "The Google import failed. Please try again later.",
             pickTitle: "Choose contacts to import",
+            pickIntro: "berta.co asks Google for read-only access to your contacts, once, and shows you the ones with a phone number. You choose which to import; nothing else is saved from Google.",
+            pickConnect: "Continue with Google",
             pickLead: n => `${n} new ${n === 1 ? "contact" : "contacts"} with a phone number found in your Google Contacts. Choose the ones to add.`,
             pickFilter: "Filter by name or phone",
             pickCount: "{n} selected, room for {room} more",

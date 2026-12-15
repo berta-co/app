@@ -704,6 +704,8 @@ export const es: Translation = {
             googleDenied: "No se concedió acceso a tus contactos de Google.",
             googleFailed: "La importación desde Google falló. Inténtalo más tarde.",
             pickTitle: "Elige los contactos que importar",
+            pickIntro: "berta.co pide a Google acceso de solo lectura a tus contactos, una vez, y te muestra los que tienen número de teléfono. Tú eliges cuáles importar; no se guarda nada más de Google.",
+            pickConnect: "Continuar con Google",
             pickLead: n => `Se encontraron ${n} ${n === 1 ? "contacto nuevo" : "contactos nuevos"} con número de teléfono en tus contactos de Google. Elige los que quieres añadir.`,
             pickFilter: "Filtrar por nombre o teléfono",
             pickCount: "{n} seleccionados, caben {room} más",

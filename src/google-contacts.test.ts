@@ -97,9 +97,9 @@ test("when the new contacts exceed the limit the page still lists them and gives
     expect(await db.selectFrom("contacts").select("phone").where("user_id", "=", u.user_id).execute()).toEqual([]);
 });
 
-test("/import-contacts without a fetched list starts the import again; logged out goes to login", async () => {
+test("/import-contacts without a fetched list offers to continue with Google; logged out goes to login", async () => {
     const u = await makeUser();
-    const again = await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) }, redirect: "manual" });
-    expect(again.headers.get("location")).toBe("/login?contacts=1");
+    const again = await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } });
+    expect(await again.text()).toContain('href="/login?contacts=1"');
     expect((await app.request("/import-contacts", { redirect: "manual" })).headers.get("location")).toBe("/login");
 });
