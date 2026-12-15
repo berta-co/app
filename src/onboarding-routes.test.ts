@@ -201,11 +201,12 @@ test("questionnaire POST: an empty required multiple-choice question is 400 and 
     expect(await rows(u.user_id, OnboardingStep.Questionnaire)).toBe(0)
 })
 
-test("the shipped onboarding surveys are two required multiple-choice questions, want and audience", async () => {
+test("the shipped onboarding surveys are three required multiple-choice questions: want, audience and device", async () => {
     for (const lang of ["en", "he", "es", "pt"]) {
         const s = (await Bun.file(new URL(`../surveys/onboarding-${lang}.json`, import.meta.url)).json()) as { questions: { id: string; type: string; required: boolean; options: { id: string; other?: boolean }[] }[] }
-        expect(s.questions.map((q) => [q.id, q.type, q.required])).toEqual([["want", "multi", true], ["audience", "multi", true]])
-        expect(s.questions.every((q) => q.options.some((o) => o.other))).toBe(true)
+        expect(s.questions.map((q) => [q.id, q.type, q.required])).toEqual([["want", "multi", true], ["audience", "multi", true], ["device", "multi", true]])
+        expect(s.questions.slice(0, 2).every((q) => q.options.some((o) => o.other))).toBe(true)
+        expect(s.questions[2]!.options.map((o) => o.id)).toEqual(["phone", "computer"])
     }
 })
 

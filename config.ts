@@ -113,5 +113,5 @@ export const config = {
         apiPort: 3001,
     },
     /** The onboarding questionnaire (surveys/onboarding-<lang>.json) per language: its survey id once created on production with `bun scripts/survey.ts`; null = none, the step is skipped. */
-    onboardingSurveys: { en: 4, he: 5, es: 6, pt: 7 } as Record<'en' | 'he' | 'es' | 'pt', number | null>,
+    onboardingSurveys: { en: 8, he: 9, es: 10, pt: 11 } as Record<'en' | 'he' | 'es' | 'pt', number | null>,
 }

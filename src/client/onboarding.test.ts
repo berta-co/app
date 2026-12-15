@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { codeGroups, pairMode, prefersCodePairing, testAfterFailure } from "./onboarding-api"
+import { codeGroups, computerTip, pairMode, prefersCodePairing, testAfterFailure } from "./onboarding-api"
 
 const realMatchMedia = globalThis.matchMedia
 /** A matchMedia for a screen: evaluates `(pointer: …)` and `(max-width|max-height: …px)` conditions, `and` within a query, `,` between queries. */
@@ -41,6 +41,19 @@ describe("pairMode", () => {
     test("the user's toggle wins over the default", () => {
         expect(pairMode(true, "qr")).toBe("qr")
         expect(pairMode(false, "code")).toBe("code")
+    })
+})
+
+describe("computerTip", () => {
+    test("shows on a phone once a computer is ticked in the device question", () => {
+        expect(computerTip("device", ["computer"], true)).toBe(true)
+        expect(computerTip("device", ["phone", "computer"], true)).toBe(true)
+    })
+    test("stays hidden without a computer, on a computer, or in another question", () => {
+        expect(computerTip("device", ["phone"], true)).toBe(false)
+        expect(computerTip("device", [], true)).toBe(false)
+        expect(computerTip("device", ["computer"], false)).toBe(false)
+        expect(computerTip("want", ["computer"], true)).toBe(false)
     })
 })
 

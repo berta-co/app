@@ -85,6 +85,10 @@ export const prefersCodePairing = (): boolean => (forcedMode ? forcedMode === "c
 /** The user's toggle, else the device's default. */
 export const pairMode = (prefersCode: boolean, choice: PairMode | null): PairMode => choice ?? (prefersCode ? "code" : "qr")
 
+/** Whether the questionnaire says pairing is easier on a computer: someone on a phone ticked a computer among their devices
+ *  (the `device` question of surveys/onboarding-<lang>.json). */
+export const computerTip = (question: string, chosen: string[], onPhone: boolean): boolean => onPhone && question === "device" && chosen.includes("computer")
+
 /** The test errors the server records as a failed send (src/dash-data.ts `sendDeviceTest`), the only ones after which it allows Skip. */
 const RECORDED_FAILURES = new Set(["send_failed", "not_found"])
 /**

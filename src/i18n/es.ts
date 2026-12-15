@@ -633,6 +633,7 @@ export const es: Translation = {
                 continue: "Continuar",
                 invalid: "Responde todas las preguntas.",
                 failed: "No se pudieron guardar tus respuestas. Inténtalo de nuevo.",
+                computerTip: "Consejo: conectar WhatsApp es más fácil en una computadora. Abre berta.co allí, inicia sesión con la misma cuenta de Google y escanea un código con tu teléfono. También puedes seguir aquí.",
             },
             test: {
                 title: "Envía un mensaje de prueba",

@@ -53,6 +53,22 @@
                     "other": true
                 }
             ]
+        },
+        {
+            "id": "device",
+            "type": "multi",
+            "text": "באילו מכשירים אתם משתמשים?",
+            "required": true,
+            "options": [
+                {
+                    "id": "phone",
+                    "text": "טלפון"
+                },
+                {
+                    "id": "computer",
+                    "text": "מחשב (נייח או נייד)"
+                }
+            ]
         }
     ]
 }

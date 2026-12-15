@@ -794,4 +794,5 @@ button.icon-only { flex: none; width: var(--button-height, 2.25rem); height: var
 .onb-question .survey-choice { box-sizing: border-box; inline-size: 100%; }
 .onb-form { margin: 0; display: grid; gap: 1rem; }
 .onb-position { margin: 0; }
+.onb-tip { margin: 0;padding: .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 600; }
 @media (min-width: 40rem) { .onboarding { align-items: center; padding-block: 2rem; } .onb-card { padding: 2rem; } }

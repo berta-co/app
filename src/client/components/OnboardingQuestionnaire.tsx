@@ -1,4 +1,5 @@
-// The onboarding's questionnaire: the user's language survey, one question per screen (multiple choice, all required). The user cannot
+// The onboarding's questionnaire: the user's language survey, one question per screen (multiple choice, all required).
+// Ticking a computer on a phone, in the question about devices, shows that pairing is easier there. The user cannot
 // skip it; only when there is no survey to answer (or it went away) is the step skipped, and the server records that.
 import { useEffect, useState } from "hono/jsx/dom"
 import type { SurveyQuestion } from "../../../db"
@@ -6,7 +7,7 @@ import { SURVEY_ANSWER_MAX } from "../../limits"
 import { field, otherField } from "../../survey-fields"
 import { ApiError } from "../api"
 import { tr } from "../i18n"
-import type { OnboardingProps } from "../onboarding-api"
+import { computerTip, prefersCodePairing, type OnboardingProps } from "../onboarding-api"
 
 /** The answers in the form, as the survey's fields: a list for multiple choice, else one value; empty answers are left out. */
 function readForm(form: HTMLFormElement, questions: SurveyQuestion[]): Record<string, string | string[]> {
@@ -58,6 +59,7 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
     const [error, setError] = useState("")
     const [index, setIndex] = useState(0)
     const [answers, setAnswers] = useState<Answers>({})
+    const [onPhone] = useState(prefersCodePairing)
 
     // Only asked on this step: the server records a skip when there is nothing to answer.
     useEffect(() => {
@@ -115,6 +117,14 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
         setIndex(index + 1)
     }
 
+    // Keeps each tick as it happens, so that the tip below follows the choices.
+    const change = (e: Event) => {
+        const form = e.currentTarget as HTMLFormElement
+        setAnswers({ ...answers, ...readForm(form, [questions![index]!]) })
+    }
+    const q = questions?.[index]
+    const tip = !!q && computerTip(q.id, [answers[field(q)] ?? []].flat(), onPhone)
+
     // Going back keeps what was typed on this screen too.
     const back = (e: Event) => {
         const form = (e.currentTarget as HTMLElement).closest("form") as HTMLFormElement
@@ -129,8 +139,9 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
             <p class="muted">{t.lead}</p>
             {questions && <p class="muted small onb-position">{t.position(index + 1, questions.length)}</p>}
             {questions && (
-                <form class="survey-form onb-form" key={index} onSubmit={submit}>
+                <form class="survey-form onb-form" key={index} onSubmit={submit} onChange={change}>
                     <Question q={questions[index]!} given={answers} />
+                    {tip && <p class="onb-tip" role="status">{t.computerTip}</p>}
                     {error && <p class="onb-error" role="alert">{error}</p>}
                     <button type="submit" class="onb-primary" disabled={busy} aria-busy={busy ? "true" : undefined}>{t.continue}</button>
                     {index > 0 && <button type="button" class="onb-link" disabled={busy} onClick={back}>{t.back}</button>}

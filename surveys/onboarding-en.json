@@ -53,6 +53,22 @@
                     "other": true
                 }
             ]
+        },
+        {
+            "id": "device",
+            "type": "multi",
+            "text": "Which devices do you use?",
+            "required": true,
+            "options": [
+                {
+                    "id": "phone",
+                    "text": "Phone"
+                },
+                {
+                    "id": "computer",
+                    "text": "Computer (desktop or laptop)"
+                }
+            ]
         }
     ]
 }

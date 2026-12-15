@@ -53,6 +53,22 @@
                     "other": true
                 }
             ]
+        },
+        {
+            "id": "device",
+            "type": "multi",
+            "text": "Quais aparelhos você usa?",
+            "required": true,
+            "options": [
+                {
+                    "id": "phone",
+                    "text": "Celular"
+                },
+                {
+                    "id": "computer",
+                    "text": "Computador (de mesa ou notebook)"
+                }
+            ]
         }
     ]
 }

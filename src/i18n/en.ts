@@ -611,6 +611,7 @@ export const en: Translation = {
                 continue: "Continue",
                 invalid: "Answer all the questions.",
                 failed: "Could not save your answers. Try again.",
+                computerTip: "Tip: connecting WhatsApp is easier on a computer. Open berta.co there, sign in with the same Google account and scan a code with your phone. You can also continue here.",
             },
             test: {
                 title: "Send a test message",

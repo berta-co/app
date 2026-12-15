@@ -412,6 +412,8 @@ export interface Translation {
                 lead: string
                 /** Under a multiple-choice question. */
                 chooseAll: string
+                /** A phone user ticked a computer among their devices. */
+                computerTip: string
                 back: string
                 /** "Question 1 of 2". */
                 position: (n: number, of: number) => string
