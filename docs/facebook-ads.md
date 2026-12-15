@@ -14,8 +14,8 @@ Server only (`src/meta.ts`): no Meta pixel, no script in the browser, no Meta co
 | `ContactCreated` (custom) | it first added a contact (typed, imported or by an assistant) | `job/meta.ts` | |
 | `TemplateCreated` (custom) | it first made a template (not the welcome one) | `job/meta.ts` | |
 | `ScheduleCreated` (custom) | it first created a schedule, to a contact or a group | `job/meta.ts` | the best sign of a real user |
-| `OnboardingQuestion1` (custom) | it answered the first onboarding question, or the questionnaire was skipped | `job/meta.ts` | |
-| `OnboardingQuestionnaire` (custom) | it answered the second (last) onboarding question, or the questionnaire was skipped | `job/meta.ts` | what `in-en-2026-12` optimizes for |
+| `OnboardingQuestion1`, `OnboardingQuestion2`, `OnboardingQuestion3` (custom) | it answered that onboarding question (by position), or the questionnaire was skipped | `job/meta.ts` | |
+| `OnboardingQuestionnaire` (custom) | it answered the fourth (last) onboarding question, or the questionnaire was skipped | `job/meta.ts` | what `in-en-2026-12` optimizes for |
 | `OnboardingTest` (custom) | it sent the onboarding test message, or skipped it after a failure | `job/meta.ts` | |
 | `OnboardingDone` (custom) | it finished the onboarding | `job/meta.ts` | |
 

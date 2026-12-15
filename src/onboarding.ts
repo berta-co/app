@@ -9,8 +9,10 @@ export const OnboardingStep = {
     TestSkipped: 4,
     Done: 5,
     Paired: 6,
-    /** The questionnaire's first question was answered, for the funnel only: `Questionnaire` is the last one. */
+    /** The questionnaire's first three questions were answered, for the funnel only: `Questionnaire` is the last one. */
     FirstQuestion: 7,
+    SecondQuestion: 8,
+    ThirdQuestion: 9,
 } as const;
 
 export type OnboardingStepName = "pair" | "questionnaire" | "test" | "done";

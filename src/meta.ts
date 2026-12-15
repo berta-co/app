@@ -20,9 +20,9 @@ import { cookieSecret } from "./session"
 import { clientIp, mayMeasure, optsOut, visitorOf } from "./visitor"
 
 /** The steps after the signup, as Meta names them (custom events). */
-export type FunnelEvent = "DevicePaired" | "ContactCreated" | "TemplateCreated" | "ScheduleCreated" | "OnboardingQuestion1" | "OnboardingQuestionnaire" | "OnboardingTest" | "OnboardingDone"
+export type FunnelEvent = "DevicePaired" | "ContactCreated" | "TemplateCreated" | "ScheduleCreated" | "OnboardingQuestion1" | "OnboardingQuestion2" | "OnboardingQuestion3" | "OnboardingQuestionnaire" | "OnboardingTest" | "OnboardingDone"
 export type MetaEvent = "PageView" | "CompleteRegistration" | FunnelEvent
-const TEST_EVENTS: MetaEvent[] = ["PageView", "CompleteRegistration", "DevicePaired", "ContactCreated", "TemplateCreated", "ScheduleCreated", "OnboardingQuestion1", "OnboardingQuestionnaire", "OnboardingTest", "OnboardingDone"]
+const TEST_EVENTS: MetaEvent[] = ["PageView", "CompleteRegistration", "DevicePaired", "ContactCreated", "TemplateCreated", "ScheduleCreated", "OnboardingQuestion1", "OnboardingQuestion2", "OnboardingQuestion3", "OnboardingQuestionnaire", "OnboardingTest", "OnboardingDone"]
 
 /** Who an event is about, as Meta's customer information parameters. */
 export type Identity = { fbc?: string; external_id?: string; em?: string }

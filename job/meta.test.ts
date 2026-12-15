@@ -217,17 +217,20 @@ test("each question, the test (sent or skipped) and the end are reported once", 
     await steps(user_id, OnboardingStep.FirstQuestion)
     await sendMetaFunnel()
     expect(names(user_id)).toEqual(["OnboardingQuestion1"])
+    await steps(user_id, OnboardingStep.SecondQuestion, OnboardingStep.ThirdQuestion)
+    await sendMetaFunnel()
+    expect(names(user_id)).toEqual(["OnboardingQuestion1", "OnboardingQuestion2", "OnboardingQuestion3"])
     await steps(user_id, OnboardingStep.Questionnaire)
     await sendMetaFunnel()
-    expect(names(user_id)).toEqual(["OnboardingQuestion1", "OnboardingQuestionnaire"])
+    expect(names(user_id)).toEqual(["OnboardingQuestion1", "OnboardingQuestion2", "OnboardingQuestion3", "OnboardingQuestionnaire"])
     await sendMetaFunnel()
-    expect(names(user_id)).toHaveLength(2)
+    expect(names(user_id)).toHaveLength(4)
 
     const skipper = await signUp()
     events = []
     await steps(skipper.user_id, OnboardingStep.QuestionnaireSkipped, OnboardingStep.TestSkipped)
     await sendMetaFunnel()
-    expect(names(skipper.user_id)).toEqual(["OnboardingQuestion1", "OnboardingQuestionnaire", "OnboardingTest"])
+    expect(names(skipper.user_id)).toEqual(["OnboardingQuestion1", "OnboardingQuestion2", "OnboardingQuestion3", "OnboardingQuestionnaire", "OnboardingTest"])
     events = []
 
     await steps(skipper.user_id, OnboardingStep.Done)

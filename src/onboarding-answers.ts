@@ -18,7 +18,7 @@ export type Saved =
 /**
  * Saves the answer to one question of `survey`, read from the form fields of that question only. Answering again replaces it (the user
  * went back) and reports nothing; `first` is true when this is the first time. `complete`: every required question has an answer,
- * so the step is recorded (`Questionnaire`; `newlyComplete` the first time); the first question also records `FirstQuestion` for the funnel (job/meta.ts).
+ * so the step is recorded (`Questionnaire`; `newlyComplete` the first time); each of the first three questions also records its own step (`FirstQuestion`…) for the funnel (job/meta.ts).
  */
 export async function saveAnswer(userId: number, survey: Survey, questionId: string, form: Record<string, unknown>): Promise<Saved> {
     const index = survey.questions.findIndex((q) => q.id === questionId)
@@ -34,7 +34,8 @@ export async function saveAnswer(userId: number, survey: Survey, questionId: str
         .onConflict((oc) => oc.columns(["user_id", "question"]).doUpdateSet({ answer, survey_id: survey.survey_id, at: new Date() }))
         .execute()
     const first = !before
-    if (index === 0) await recordStep(userId, OnboardingStep.FirstQuestion)
+    const early = [OnboardingStep.FirstQuestion, OnboardingStep.SecondQuestion, OnboardingStep.ThirdQuestion][index]
+    if (early) await recordStep(userId, early)
     const done = new Set(await answeredQuestions(userId))
     const complete = survey.questions.every((x) => !x.required || done.has(x.id))
     const newlyComplete = complete && (await recordStep(userId, OnboardingStep.Questionnaire))

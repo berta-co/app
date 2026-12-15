@@ -266,7 +266,7 @@ test("sending test events sends every kind with the code, and shows Meta's answe
         expect(await res.text()).toContain("Meta received 9 events")
         expect(calls).toHaveLength(1)
         expect(calls[0]!.body.test_event_code).toBe("TEST74627")
-        expect(calls[0]!.body.data.map((e: any) => e.event_name)).toEqual(["PageView", "CompleteRegistration", "DevicePaired", "ContactCreated", "TemplateCreated", "ScheduleCreated", "OnboardingQuestion1", "OnboardingQuestionnaire", "OnboardingTest", "OnboardingDone"])
+        expect(calls[0]!.body.data.map((e: any) => e.event_name)).toEqual(["PageView", "CompleteRegistration", "DevicePaired", "ContactCreated", "TemplateCreated", "ScheduleCreated", "OnboardingQuestion1", "OnboardingQuestion2", "OnboardingQuestion3", "OnboardingQuestionnaire", "OnboardingTest", "OnboardingDone"])
         expect(calls[0]!.body.data[0].user_data).toMatchObject({ client_ip_address: "203.0.113.7", client_user_agent: CHROME, fbc: expect.stringMatching(/^fb\.1\.\d{13}\.admin_test$/) })
         expect(testCookie(res)).toContain("TEST74627")
         expect(res.headers.getSetCookie().join()).toContain("Max-Age=3600")
