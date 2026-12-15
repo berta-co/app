@@ -4,6 +4,7 @@
     const root = document.querySelector("[data-pick]");
     if (!root) return;
     const room = +root.dataset.room;
+    history.replaceState(null, "", "/import-contacts"); // Google's ?code is used up: drop it from the address bar
     const BATCH = 100;
     const $ = (id) => document.getElementById(id);
     const items = [...$("pick-list").children];

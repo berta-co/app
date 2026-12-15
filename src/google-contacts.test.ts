@@ -24,8 +24,9 @@ test("/login?contacts=1 redirects a logged-in user to Google with only the conta
     const loc = new URL(res.headers.get("location")!);
     expect(loc.origin + loc.pathname).toBe("https://accounts.google.com/o/oauth2/v2/auth");
     expect(loc.searchParams.get("scope")).toBe(CONTACTS_SCOPE);
-    expect(loc.searchParams.get("redirect_uri")).toEndWith("/login");
-    expect(res.headers.get("set-cookie")).toContain("login_contacts=1");
+        expect(res.headers.get("set-cookie")).toContain("g_state=");
+    expect(loc.searchParams.get("redirect_uri")).toEndWith("/import-contacts");
+    expect(loc.searchParams.get("prompt")).toBeNull();
     // Logged out: the normal login (no contacts scope).
     const anon = new URL((await app.request("/login?contacts=1", { redirect: "manual" })).headers.get("location")!);
     expect(anon.searchParams.get("scope")).toBe("openid email");
@@ -47,13 +48,10 @@ test("the callback lists the new contacts to choose from, imports nothing, and s
             ],
         });
     });
-    const cookie = `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1`;
-    const bad = await (await app.request("/login?code=c&state=zzz", { headers: { cookie } })).text();
+    const cookie = `${cookieFor(u.user_id)}; g_state=s1`;
+    const bad = await (await app.request("/import-contacts?code=c&state=zzz", { headers: { cookie } })).text();
     expect(bad).toContain('data-status="failed"');
-    const back = await app.request("/login?code=c&state=s1", { headers: { cookie }, redirect: "manual" });
-    expect(back.status).toBe(303);
-    expect(back.headers.get("location")).toBe("/import-contacts");
-    const ok = await (await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } })).text();
+    const ok = await (await app.request("/import-contacts?code=c&state=s1", { headers: { cookie } })).text();
     expect(ok).toContain("data-pick");
     expect(ok).not.toContain("pick-all");
     expect(ok).toContain('data-room="50"');
@@ -61,7 +59,7 @@ test("the callback lists the new contacts to choose from, imports nothing, and s
     expect(ok).toContain('data-phone="+972541110002"');
     expect(ok.match(/data-phone=/g)!.length).toBe(2);
     expect(await db.selectFrom("contacts").select("phone").where("user_id", "=", u.user_id).execute()).toEqual([]);
-    const denied = await (await app.request("/login?error=access_denied&state=s1", { headers: { cookie } })).text();
+    const denied = await (await app.request("/import-contacts?error=access_denied&state=s1", { headers: { cookie } })).text();
     expect(denied).toContain('data-status="denied"');
 });
 
@@ -89,17 +87,19 @@ test("when the new contacts exceed the limit the page still lists them and gives
     const u = await makeUser();
     const connections = Array.from({ length: 51 }, (_, i) => ({ names: [{ givenName: `P${i}` }], phoneNumbers: [{ canonicalForm: `+97254${String(2000000 + i)}` }] }));
     setGoogleContactsFetch(async (url) => (String(url).includes("oauth2.googleapis.com") ? Response.json({ access_token: "at", scope: CONTACTS_SCOPE }) : Response.json({ connections })));
-    const cookie = `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1`;
-    await app.request("/login?code=c&state=s1", { headers: { cookie }, redirect: "manual" });
-    const html = await (await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } })).text();
+    const cookie = `${cookieFor(u.user_id)}; g_state=s1`;
+    const html = await (await app.request("/import-contacts?code=c&state=s1", { headers: { cookie } })).text();
     expect(html).toContain('data-room="50"');
     expect(html.match(/data-phone=/g)!.length).toBe(51);
     expect(await db.selectFrom("contacts").select("phone").where("user_id", "=", u.user_id).execute()).toEqual([]);
 });
 
-test("/import-contacts without a fetched list offers to continue with Google; logged out goes to login", async () => {
+test("/import-contacts never redirects: logged in it offers Continue with Google, logged out a login button", async () => {
     const u = await makeUser();
-    const again = await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } });
-    expect(await again.text()).toContain('href="/login?contacts=1"');
-    expect((await app.request("/import-contacts", { redirect: "manual" })).headers.get("location")).toBe("/login");
+    const res = await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) }, redirect: "manual" });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('href="/login?contacts=1"');
+    const anon = await app.request("/import-contacts", { redirect: "manual" });
+    expect(anon.status).toBe(200);
+    expect(await anon.text()).toContain("data-login");
 });

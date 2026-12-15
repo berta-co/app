@@ -142,7 +142,6 @@ One image per template, and one per one-time message.
 | Purchase history entries | 20 | `CREDIT_PACKS_LISTED` |
 | Preview cards (Queue and Scheduling tabs), per scroll | 10 | `QUEUE_PAGE_SIZE` |
 | Google contacts import | 10 pages of 1000 | `GOOGLE_IMPORT_MAX_PAGES`, `GOOGLE_IMPORT_PAGE_SIZE` |
-| Google import: time to pick from the fetched list | 15 minutes | `GOOGLE_IMPORT_PICK_TTL_S` |
 
 ## Scheduling
 

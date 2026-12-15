@@ -40,7 +40,7 @@ import { adClick, keepAdClick, keepForMeta, splitState, stateWithClick, trackMet
 import { LANGS, LANG_COOKIE, isLang, pickLang, splitLangPath } from "./i18n/langs";
 import type { Lang } from "./i18n";
 import { handleDodoEvent, verifyWebhookAny } from "./billing";
-import { finishContactsImport, importPage, isContactsImport, startContactsImport } from "./google-contacts";
+import { importPage, startContactsImport } from "./google-contacts";
 import { hostRedirect, isSameOriginRequest, origin } from "./origin";
 import { clearSession, getSession, setSession } from "./session";
 import { IMAGE_MAX_BYTES, LOGIN_COOKIE_TTL_S, REFERRAL_COOKIE_DAYS } from "./limits";
@@ -202,7 +202,7 @@ const LOGIN_POPUP = "login_popup";
 const googleStart = async (c: Context) => {
     // "Import from Google" on the Contacts tab: opened in a new tab by a logged-in user, reuses /login as the redirect URI.
     const session = getSession(c);
-    if (c.req.query("contacts") === "1" && session) return startContactsImport(c, redirectUri(c));
+    if (c.req.query("contacts") === "1" && session) return startContactsImport(c, `${origin(c)}/import-contacts`);
     const next = safeNext(c.req.query("next"));
     const popup = c.req.query("popup") === "1";
     const lang = langOf(c);
@@ -230,7 +230,6 @@ const googleStart = async (c: Context) => {
 
 // Step 2: Google redirects back with ?code&state; exchange the code for an ID token.
 const googleCallback = async (c: Context) => {
-    if (isContactsImport(c)) return finishContactsImport(c, redirectUri(c));
     const { code, state, error } = c.req.query();
     const expected = getCookie(c, GOOGLE_STATE);
     deleteCookie(c, GOOGLE_STATE, { path: "/" });

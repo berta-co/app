@@ -8,12 +8,12 @@ import { getUsage } from "./quota"
 import { origin } from "./origin"
 import { getSession } from "./session"
 import { Layout } from "./layout"
-import { LoginScript } from "./login"
+import { LoggedOutPage, LoginScript } from "./login"
 import { asset } from "./assets"
 import { langs } from "./i18n/langs"
 import type { Lang } from "./i18n"
 import { reportError } from "./discord"
-import { CONTACT_NAME_MAX, GOOGLE_IMPORT_MAX_PAGES, GOOGLE_IMPORT_PAGE_SIZE, GOOGLE_IMPORT_PICK_TTL_S, LOGIN_COOKIE_TTL_S } from "./limits"
+import { CONTACT_NAME_MAX, GOOGLE_IMPORT_MAX_PAGES, GOOGLE_IMPORT_PAGE_SIZE, LOGIN_COOKIE_TTL_S } from "./limits"
 
 // One-off "Import from Google" flow. Login only asks for `openid email`; this separate, user-initiated consent asks for the
 // sensitive contacts scope. The access token is used once during the callback and never stored (no offline access).
@@ -87,17 +87,17 @@ export async function candidatePeople(userId: number, people: Person[]): Promise
     return { rows, room: Math.max(0, contacts.limit - contacts.used) }
 }
 
-// The flow runs through /login (Google's one registered redirect URI), opened in a new tab by the Contacts tab:
-//  /login?contacts=1 -> Google (contacts scope) -> /login?code -> finishContactsImport -> a page that tells the dashboard tab (public/login.js).
+// The flow: the Contacts tab links to /import-contacts (importPage), whose button goes
+//  /login?contacts=1 -> Google (contacts scope) -> /import-contacts?code -> finishContactsImport, which fetches the contacts and
+//  answers with the picker itself. Nothing is kept: the Google token is used for that one request. The redirect URI
+//  `<origin>/import-contacts` must be registered on the OAuth client.
 const STATE = "g_state";
-const CONTACTS_FLAG = "login_contacts";
 
 /** /login?contacts=1 for a logged-in user: send them to Google's consent screen for the contacts scope. */
 export const startContactsImport = (c: Context, redirectUri: string) => {
     const state = crypto.randomUUID();
     const opts = { httpOnly: true, sameSite: "Lax" as const, secure, path: "/", maxAge: LOGIN_COOKIE_TTL_S };
     setCookie(c, STATE, state, opts);
-    setCookie(c, CONTACTS_FLAG, "1", opts);
     const params = new URLSearchParams({
         client_id: config.google.clientId,
         redirect_uri: redirectUri,
@@ -105,12 +105,9 @@ export const startContactsImport = (c: Context, redirectUri: string) => {
         scope: CONTACTS_SCOPE,
         include_granted_scopes: "true",
         state,
-        prompt: "consent",
     });
     return c.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`);
 };
-
-export const isContactsImport = (c: Context) => getCookie(c, CONTACTS_FLAG) === "1";
 
 export type ImportOutcome = { status: "ok" | "toomany" | "denied" | "failed"; created: number; skipped: number; found: number; room: number };
 
@@ -120,7 +117,7 @@ const ContactsDonePage = ({ lang, r }: { lang: Lang; r: ImportOutcome }) => {
     const t = langs[lang].dash.contacts;
     const text = r.status === "ok" ? t.googleImported(r.created, r.skipped) : r.status === "toomany" ? t.googleTooMany(r.found, r.room) : r.status === "denied" ? t.googleDenied : t.googleFailed;
     return (
-        <Layout title={langs[lang].pageTitle(t.importGoogle)} path="/login" lang={lang}>
+        <Layout title={langs[lang].pageTitle(t.importGoogle)} path="/import-contacts" lang={lang}>
             <main class="doc" data-contacts-done data-status={r.status} data-created={r.created} data-skipped={r.skipped} data-found={r.found} data-room={r.room}>
                 <article>
                     <h1>{t.importGoogle}</h1>
@@ -136,27 +133,23 @@ const ContactsDonePage = ({ lang, r }: { lang: Lang; r: ImportOutcome }) => {
     );
 };
 
-const pending = new Map<number, { people: Person[]; expires: number }>();
-
-/** GET /import-contacts: the picker for the list the Google callback fetched (the Import button opens it); no list (expired, restarted, all imported) shows a page with a Continue with Google button. */
+/** GET /import-contacts: Google's return (?code, ?error) shows the picker; otherwise the page that explains the import and has the button to Google (a login button when logged out). */
 export const importPage = async (c: Context) => {
-    const userId = getSession(c)?.user_id;
-    if (!userId) return c.redirect("/login");
-    const entry = pending.get(userId);
     const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"));
     c.header("cache-control", "no-store");
-    // Worked out again on every visit: what was imported meanwhile drops out, and the room is current.
-    const candidates = entry && entry.expires >= Date.now() ? await candidatePeople(userId, entry.people) : null;
-    if (!candidates?.rows.length) {
-        pending.delete(userId);
-        return c.html(<ConnectPage lang={lang} />);
-    }
-    return c.html(<PickPage lang={lang} c={candidates} />);
+    if (c.req.query("code") || c.req.query("error")) return finishContactsImport(c, `${origin(c)}/import-contacts`);
+    return c.html(<ConnectPage lang={lang} loggedIn={!!getSession(c)} />);
 };
 
 /** No list to pick from yet: what the import asks Google for, and the button that goes to Google's consent. */
-const ConnectPage = ({ lang }: { lang: Lang }) => {
+const ConnectPage = ({ lang, loggedIn }: { lang: Lang; loggedIn: boolean }) => {
     const t = langs[lang].dash.contacts;
+    if (!loggedIn)
+        return (
+            <LoggedOutPage title={t.importGoogle} path="/import-contacts" lang={lang}>
+                <p>{t.pickIntro}</p>
+            </LoggedOutPage>
+        );
     return (
         <Layout title={langs[lang].pageTitle(t.importGoogle)} path="/import-contacts" lang={lang}>
             <main class="doc pick">
@@ -209,14 +202,13 @@ const PickPage = ({ lang, c }: { lang: Lang; c: Candidates }) => {
     );
 };
 
-/** /login?code (or ?error) of the contacts flow: import, then render the page that closes this tab and tells the dashboard. */
+/** /import-contacts?code (or ?error), Google's return: fetch the contacts and answer with the picker (or the result page). */
 export async function finishContactsImport(c: Context, redirectUri: string) {
     const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"));
     const page = (r: Partial<ImportOutcome> & Pick<ImportOutcome, "status">) => c.html(<ContactsDonePage lang={lang} r={{ created: 0, skipped: 0, found: 0, room: 0, ...r }} />);
     const { code, state, error } = c.req.query();
     const expected = getCookie(c, STATE);
     deleteCookie(c, STATE, { path: "/" });
-    deleteCookie(c, CONTACTS_FLAG, { path: "/" });
     if (!state || state !== expected) return page({ status: "failed" });
     if (error || !code) return page({ status: "denied" });
     const userId = getSession(c)?.user_id;
@@ -236,11 +228,7 @@ export async function finishContactsImport(c: Context, redirectUri: string) {
         const candidates = await candidatePeople(userId, people);
         // Nothing new to choose from: say so like a finished import. Otherwise the user picks (public/import-contacts.js).
         if (!candidates.rows.length) return page({ status: "ok", skipped: people.length });
-        // The token is gone after this request: the list waits in memory (one web instance) for the picker page.
-        const now = Date.now();
-        for (const [id, p] of pending) if (p.expires < now) pending.delete(id);
-        pending.set(userId, { people, expires: now + GOOGLE_IMPORT_PICK_TTL_S * 1000 });
-        return c.redirect("/import-contacts", 303);
+        return c.html(<PickPage lang={lang} c={candidates} />);
     } catch (err) {
         reportError("google contacts import", err);
         return page({ status: "failed" });
