@@ -5,12 +5,11 @@
 (() => {
     const channel = "BroadcastChannel" in window ? new BroadcastChannel("berta-auth") : null;
 
-    // "Import from Google" finished in this tab: tell the dashboard tab and close.
+    // "Allow access to Google contacts" finished in this tab: tell the /import-contacts tab (it reloads) and close.
     const imported = document.querySelector("[data-contacts-done]");
     if (imported) {
-        const d = imported.dataset;
-        channel?.postMessage({ type: "contacts-imported", status: d.status, created: +d.created, skipped: +d.skipped, found: +d.found, room: +d.room });
-        setTimeout(() => window.close(), 150);
+        channel?.postMessage({ type: "contacts-allowed", status: imported.dataset.status });
+        setTimeout(() => window.close(), imported.dataset.status === "ok" ? 150 : 4000);
         return;
     }
 

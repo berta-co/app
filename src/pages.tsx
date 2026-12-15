@@ -21,7 +21,7 @@ import { CONNECT_APPS, claudeCodeCommand } from "./connect";
 
 export type LangEnv = { Variables: { lang: Lang } };
 
-const PRIVACY_UPDATED = "December 14, 2026";
+const PRIVACY_UPDATED = "December 15, 2026";
 const TERMS_UPDATED = "November 26, 2026"; // changed materially? bump TERMS_VERSION (src/terms.tsx) too
 
 const Doc = ({ title, searchTitle, description, path, lang, updated, englishOnly, children }: { title: string; /** The `<title>`, when it says more than the heading. */ searchTitle?: string; description: string; path: string; lang: Lang; updated?: string; englishOnly?: boolean; children: Child }) => (
@@ -379,7 +379,9 @@ pages.get("/privacy", staticHtml((lang) => (
                 </li>
                 <li>
                     If you click "Import from Google" on the Contacts tab, we ask Google for read-only access to your contacts (names, phone numbers and
-                    gender). We read them once to create contacts in berta.co and do not store the access token. We never change your Google contacts.
+                    gender). We keep an encrypted Google refresh token, so that the import page can read your contacts each time you open it. We show you
+                    the list and save only the contacts you choose. The token stays until you withdraw the access in your Google account or delete your
+                    berta.co account. We never change your Google contacts.
                 </li>
                 <li>Your devices: the name you give them, their phone number, and the WhatsApp session data needed to send messages from the number you paired.</li>
                 <li>A history of your messages: when each was due, whether it was sent, failed or missed, any error, and the recipient and text as sent.</li>

@@ -478,6 +478,12 @@ export interface EmailLimitsTable {
     per_day: number | null;
 }
 
+export interface GoogleTokensTable {
+    user_id: number;
+    refresh_token: string; // AES-256-GCM, base64
+    created_at: Generated<Date>;
+}
+
 export interface Database {
     visit_salts: VisitSaltsTable;
     visits: VisitsTable;
@@ -492,6 +498,7 @@ export interface Database {
     onboarding_steps: OnboardingStepsTable;
     emails: EmailsTable;
     referrals: ReferralsTable;
+    google_tokens: GoogleTokensTable;
     meta_users: MetaUsersTable;
     meta_events: MetaEventsTable;
     terms_acceptances: TermsAcceptancesTable;

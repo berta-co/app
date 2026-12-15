@@ -436,7 +436,7 @@ export const en: Translation = {
                 },
                 contacts: {
                     title: "Contacts",
-                    html: `<p>A contact has a first name, a last name and a phone number with the country code. Add contacts one by one, or press <b>Import from Google</b> to bring in the ones that have a name and a phone number. berta.co asks Google for read-only access, uses it once and does not keep it.</p>
+                    html: `<p>A contact has a first name, a last name and a phone number with the country code. Add contacts one by one, or press <b>Import from Google</b> to bring in the ones that have a name and a phone number. berta.co asks Google for read-only access to your contacts and saves only the ones you choose. You can withdraw the access at any time in your Google account.</p>
 {walkthrough:add-contact}`,
                 },
                 groups: {
@@ -676,14 +676,15 @@ export const en: Translation = {
             invalid: "Check the first name and phone number (international format, e.g. +14155550123).",
             deleteConfirm: (name) => `Delete "${name}"? This will also delete their birthday and scheduled messages. This cannot be undone.`,
             importGoogle: "Import from Google",
-            importGoogleTitle: "Add the contacts that have a phone number from your Google Contacts (read-only, nothing is stored from Google)",
+            importGoogleTitle: "Add the contacts that have a phone number from your Google Contacts (read-only, only the contacts you choose are saved)",
             googleImported: (created, skipped) => `Imported ${created} ${created === 1 ? "contact" : "contacts"} from Google.${skipped ? ` Skipped ${skipped} (no phone number, invalid number or already added).` : ""}`,
             googleTooMany: (found, room) => `Nothing was imported: your Google contacts include ${found} new ${found === 1 ? "contact" : "contacts"} with a phone number, but only ${room} more ${room === 1 ? "fits" : "fit"} in your contacts limit. Delete some contacts or buy more contact slots, then try again.`,
             googleDenied: "Access to your Google contacts was not granted.",
             googleFailed: "The Google import failed. Please try again later.",
             pickTitle: "Choose contacts to import",
-            pickIntro: "berta.co asks Google for read-only access to your contacts, once, and shows you the ones with a phone number. You choose which to import; nothing else is saved from Google.",
+            pickIntro: "berta.co asks Google for read-only access to your contacts and shows you the ones with a phone number. You choose which to import; only those are saved. You can withdraw the access at any time in your Google account.",
             pickConnect: "Continue with Google",
+            pickNothingNew: "No new contacts with a phone number were found in your Google Contacts.",
             pickLead: n => `${n} new ${n === 1 ? "contact" : "contacts"} with a phone number found in your Google Contacts. Choose the ones to add.`,
             pickFilter: "Filter by name or phone",
             pickCount: "{n} selected, room for {room} more",

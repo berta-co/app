@@ -1,10 +1,19 @@
 // The Google import's picker (src/google-contacts.tsx): filter the list, tick the contacts, import only those.
 // The rows live in the page (data-* attributes); they are sent in batches to /api/contacts, which validates them again.
 (() => {
+    // No permission yet: the button opens Google's consent in a new tab (like the login); that tab announces it and this page reloads.
+    const allow = document.querySelector("[data-allow]");
+    if (allow) {
+        const channel = "BroadcastChannel" in window ? new BroadcastChannel("berta-auth") : null;
+        if (channel) channel.onmessage = (e) => e.data?.type === "contacts-allowed" && e.data.status === "ok" && location.reload();
+        document.getElementById("pick-google").addEventListener("click", (e) => {
+            if (window.open("/login?contacts=1", "berta-import")) e.preventDefault(); // a blocked popup: the plain link
+        });
+        return;
+    }
     const root = document.querySelector("[data-pick]");
     if (!root) return;
     const room = +root.dataset.room;
-    history.replaceState(null, "", "/import-contacts"); // Google's ?code is used up: drop it from the address bar
     const BATCH = 100;
     const $ = (id) => document.getElementById(id);
     const items = [...$("pick-list").children];

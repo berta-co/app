@@ -551,3 +551,10 @@ CREATE TABLE email_limits (
     kind    smallint PRIMARY KEY, -- EmailKind in src/funnel.ts; 0 = all kinds together
     per_day int      CHECK (per_day >= 0) -- NULL = no limit
 );
+
+-- Google contacts import (src/google-token.ts): the encrypted refresh token of a user who allowed read-only access.
+CREATE TABLE google_tokens (
+    user_id       int         PRIMARY KEY REFERENCES users ON DELETE CASCADE,
+    refresh_token text        NOT NULL,   -- AES-256-GCM, base64 (iv | tag | ciphertext)
+    created_at    timestamptz NOT NULL DEFAULT now()
+);

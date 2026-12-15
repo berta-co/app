@@ -458,7 +458,7 @@ export const es: Translation = {
                 },
                 contacts: {
                     title: "Contactos",
-                    html: `<p>Un contacto tiene nombre, apellido y un número de teléfono con el código de país. Agrega los contactos uno por uno o presiona <b>Importar de Google</b> para traer los que tengan nombre y número de teléfono. berta.co pide a Google acceso de solo lectura, lo usa una vez y no lo guarda.</p>
+                    html: `<p>Un contacto tiene nombre, apellido y un número de teléfono con el código de país. Agrega los contactos uno por uno o presiona <b>Importar de Google</b> para traer los que tengan nombre y número de teléfono. berta.co pide a Google acceso de solo lectura, y solo guarda los contactos que elijas. Puedes retirar el acceso en cualquier momento en tu cuenta de Google.</p>
 {walkthrough:add-contact}`,
                 },
                 groups: {
@@ -698,14 +698,15 @@ export const es: Translation = {
             invalid: "Revisa el nombre y el número de teléfono (formato internacional, p. ej. +525512345678).",
             deleteConfirm: (name) => `¿Eliminar "${name}"? También se eliminarán su cumpleaños y sus mensajes programados. Esto no se puede deshacer.`,
             importGoogle: "Importar de Google",
-            importGoogleTitle: "Agrega los contactos de Google que tengan número de teléfono (solo lectura, no se guarda nada de Google)",
+            importGoogleTitle: "Agrega los contactos de Google que tengan número de teléfono (solo lectura, solo se guardan los contactos que elijas)",
             googleImported: (created, skipped) => `${plural(created, "Se importó", "Se importaron")} ${count(created, "contacto", "contactos")} de Google.${skipped ? ` Se ${plural(skipped, "omitió", "omitieron")} ${skipped} (sin número de teléfono, con un número no válido o ya agregados).` : ""}`,
             googleTooMany: (found, room) => `No se importó nada: tus contactos de Google incluyen ${count(found, "contacto nuevo", "contactos nuevos")} con número de teléfono, pero en tu límite de contactos solo ${plural(room, "cabe", "caben")} ${room} más. Elimina algunos contactos o compra más espacio e inténtalo de nuevo.`,
             googleDenied: "No se concedió acceso a tus contactos de Google.",
             googleFailed: "La importación desde Google falló. Inténtalo más tarde.",
             pickTitle: "Elige los contactos que importar",
-            pickIntro: "berta.co pide a Google acceso de solo lectura a tus contactos, una vez, y te muestra los que tienen número de teléfono. Tú eliges cuáles importar; no se guarda nada más de Google.",
+            pickIntro: "berta.co pide a Google acceso de solo lectura a tus contactos, y te muestra los que tienen número de teléfono. Tú eliges cuáles importar; solo esos se guardan. Puedes retirar el acceso en cualquier momento en tu cuenta de Google.",
             pickConnect: "Continuar con Google",
+            pickNothingNew: "No se encontraron contactos nuevos con número de teléfono en tus contactos de Google.",
             pickLead: n => `Se encontraron ${n} ${n === 1 ? "contacto nuevo" : "contactos nuevos"} con número de teléfono en tus contactos de Google. Elige los que quieres añadir.`,
             pickFilter: "Filtrar por nombre o teléfono",
             pickCount: "{n} seleccionados, caben {room} más",
