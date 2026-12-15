@@ -22,3 +22,4 @@ assets/*.ttf
 # The private repository (secrets, notes), cloned inside this one
 /private
 
+dummy.png
