@@ -705,7 +705,7 @@ export const pt: Translation = {
             googleDenied: "O acesso aos seus contatos do Google não foi concedido.",
             googleFailed: "A importação do Google falhou. Tente de novo mais tarde.",
             pickTitle: "Escolha os contatos a importar",
-            pickIntro: "O berta.co pede ao Google acesso somente leitura aos seus contatos, e mostra os que têm número de telefone. Você escolhe quais importar; só esses são salvos. Você pode retirar o acesso a qualquer momento na sua conta do Google.",
+            pickIntro: "Dê ao berta.co acesso somente de leitura aos seus contatos do Google e escolha quais importar.",
             pickConnect: "Continuar com o Google",
             pickNothingNew: "Nenhum contato novo com número de telefone foi encontrado nos seus contatos do Google.",
             pickLead: n => `Foram encontrados ${n} ${n === 1 ? "contato novo" : "contatos novos"} com número de telefone nos seus contatos do Google. Escolha os que quer adicionar.`,
