@@ -12,9 +12,9 @@ Run an SEO audit of this site's public pages. Scope: $ARGUMENTS (if empty, every
 - No requests to berta.co / media.berta.co, unless the arguments contain `--live`. With it: only anonymous GET/HEAD requests for public URLs, one at a time. No logins, writes, load tests, or submissions to search engines and third-party SEO tools.
 - Web searches (search engine guidelines, how competitors rank, keyword research) are allowed. Never put secrets, user data or anything from the code that is not public into a query.
 - Google Search Console is the one authenticated service to use, read-only (see below), with or without `--live`. Ask before any write (sitemap submission or removal, anything under another scope); never request indexing.
-- Search Console data is private: keep it in the scratchpad and the report. Web searches may use general search terms, not exported rows.
+- Search Console data is private: keep the raw exports in the scratchpad; only the report (in `docs/`, uncommitted) may quote it. Web searches may use general search terms, not exported rows.
 - Never print secret values (from `.env`, `config.ts`, `app.yml`, the Search Console key or its tokens). Name the key and the file.
-- Put scripts, builds and results in the scratchpad. Leave `git status` as you found it.
+- Put scripts, builds and raw results in the scratchpad. The only file you create in the repo is the report (see Report); don't commit it, and leave the rest of `git status` as you found it.
 - Read `CLAUDE.md` and `docs/domain-migration.md` first. A documented trade-off is not a finding, unless its search cost is worth revisiting.
 - The checklist below is a starting point, not the limit. File names can be stale: enumerate every route that serves HTML or a crawler-facing file from the code, and audit anything new.
 
@@ -61,6 +61,8 @@ What Google actually does with the site, next to what the code serves.
 Confirm every finding on the served response (URL, headers, HTML) or a measurement, not on source reading alone. Support claims about search engine behavior with their current documentation and link it; label opinion and keyword guesses as such. Do not report outdated advice (e.g. meta keywords, keyword density). List what looks plausible but unconfirmed separately and say what would confirm it (e.g. a Search Console report the API does not give).
 
 ## Report
+
+Write the report to `docs/seo-audit-<YYYY-MM-DD>.md` (add `-2`, `-3` if that name exists; never overwrite), then give the user its path and a short summary in the reply. The repository is public and the report contains Search Console data, so don't commit it, and tell the user so in the reply.
 
 Start with a table of the pages: URL, status, indexable, canonical, `hreflang`, title and description (with lengths), `h1`, structured data.
 

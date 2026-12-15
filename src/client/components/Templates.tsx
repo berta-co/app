@@ -12,6 +12,7 @@ import { EditButton } from "./EditButton"
 import { TrashButton } from "./TrashButton"
 import { Status, useStatus } from "./Status"
 import { TemplateTest } from "./TemplateTest"
+import { PlaceholderEditor } from "./PlaceholderEditor"
 import type { Note } from "../status"
 import { hasUnknownPlaceholder, maxRenderedLength } from "../../template"
 import { CONTACT_NAME_MAX, MESSAGE_MAX, TEMPLATE_NAME_MAX } from "../../limits"
@@ -110,7 +111,7 @@ function Card({ t: tpl, note }: { t: Template; note: Note }) {
             <article class="tpl">
                 <form class="tpl-form" onSubmit={save}>
                     <input value={draft.name} maxlength={TEMPLATE_NAME_MAX} required aria-label={t.dash.templates.label} autofocus onInput={(e) => setDraft({ ...draft, name: (e.target as HTMLInputElement).value })} />
-                    <textarea dir="auto" value={draft.body} maxlength={MESSAGE_MAX} rows={5} required aria-label={t.dash.templates.message} onInput={(e) => setDraft({ ...draft, body: (e.target as HTMLTextAreaElement).value })}></textarea>
+                    <PlaceholderEditor value={draft.body} rows={5} maxlength={MESSAGE_MAX} label={t.dash.templates.message} onChange={(body) => setDraft({ ...draft, body })} />
                     <Counter body={draft.body} />
                     <LangSelect value={draft.lang} onChange={(lang) => setDraft({ ...draft, lang })} />
                     <div class="actions">
@@ -176,7 +177,7 @@ export function Templates() {
                 <div class="tpl-new">
                     <form class="tpl-form" onSubmit={add}>
                         <input name="name" placeholder={t.dash.templates.labelPlaceholder} maxlength={TEMPLATE_NAME_MAX} required aria-label={t.dash.templates.label} />
-                        <textarea name="body" dir="auto" placeholder={t.dash.templates.bodyPlaceholder} maxlength={MESSAGE_MAX} rows={4} required aria-label={t.dash.templates.message} onInput={(e) => setBody((e.target as HTMLTextAreaElement).value)}></textarea>
+                        <PlaceholderEditor name="body" value={body} placeholder={t.dash.templates.bodyPlaceholder} rows={4} maxlength={MESSAGE_MAX} label={t.dash.templates.message} onChange={setBody} />
                         <Counter body={body} />
                         <LangSelect value={t.lang} />
                         <div><button type="submit">{t.common.add}</button></div>
@@ -184,9 +185,9 @@ export function Templates() {
                     <aside class="cheat" aria-label={t.dash.templates.placeholders}>
                         <h3>{t.dash.templates.placeholders}</h3>
                         <dl>
-                            <dt><code>{"{{first_name}}"}</code></dt>
+                            <dt><code class="ph-first_name">{"{{first_name}}"}</code></dt>
                             <dd>{t.dash.templates.firstName}</dd>
-                            <dt><code>{"{{full_name}}"}</code></dt>
+                            <dt><code class="ph-full_name">{"{{full_name}}"}</code></dt>
                             <dd>{t.dash.templates.fullName}</dd>
                         </dl>
                         <p class="muted small">{t.dash.templates.placeholdersNote}</p>
