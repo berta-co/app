@@ -340,12 +340,17 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
   .sidebar nav .tab-label { display: none; } /* icons only, one row; the name stays as aria-label and title */
   .sidebar nav .dot { position: absolute; top: .3rem; inset-inline-end: 20%; }
   .sidebar button.signout { width: auto; white-space: nowrap; }
-  .content { padding: 1rem; }
+  /* the full width: little padding around and inside the tab; nothing sticks out of it */
+  .content { padding: .5rem; gap: .5rem; }
   .devices { width: 100%; }
-  .device { grid-template-columns: 1fr auto; }
+  .device { grid-template-columns: minmax(0, 1fr) auto; padding-inline: .25rem; }
+  .device > * { min-width: 0; }
   .device .phone { grid-column: 1 / -1; }
-  .device.app .phone { grid-column: auto; }
-  .tab { padding: 1.25rem; }
+  .device.app { grid-template-columns: minmax(0, 1fr) auto; }
+  .device.app .phone { grid-column: auto; overflow-wrap: anywhere; }
+  .tab { padding: .75rem; }
+  form.inline, #tz-form { flex-wrap: wrap; }
+  #tz-form select { flex: 1 1 12rem; min-width: 0; }
 }
 
 /* Settings */
