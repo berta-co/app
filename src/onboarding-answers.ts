@@ -2,7 +2,8 @@
 // given, not as a survey response. The questions come from the newest onboarding survey of the user's language (src/onboarding.ts).
 import { db, type SurveyAnswer, type SurveyQuestion } from "../db"
 import { notifyDiscord } from "./discord"
-import { OnboardingStep, recordStep } from "./onboarding"
+import { SURVEY_ANSWER_MAX } from "./limits"
+import { OnboardingStep, PAIR_SKIP_QUESTION, PAIR_SKIP_REASONS, recordStep } from "./onboarding"
 import { readAnswers, said } from "./surveys"
 
 type Survey = { survey_id: number; questions: SurveyQuestion[] }
@@ -46,4 +47,27 @@ export async function saveAnswer(userId: number, survey: Survey, questionId: str
 /** Tells the owner on Discord about one answer: their user id, never the email (the text is user-written: no mentions, src/discord.ts). */
 function alertAnswered(userId: number, q: SurveyQuestion, answer: SurveyAnswer): void {
     notifyDiscord("onboarding", `User #${userId} answered **${q.text}**: ${said(q, answer)}`, `onboarding:${userId}:${q.id}`)
+}
+
+const REASON_TEXT: Record<(typeof PAIR_SKIP_REASONS)[number], string> = {
+    no_phone: "my phone is not with me",
+    not_sure: "not sure it is safe or what it does",
+    later: "I just want to look around first",
+    privacy: "I don't want to connect my WhatsApp",
+    other: "something else",
+}
+
+/** Saves why the user skipped pairing (one of `PAIR_SKIP_REASONS`, with free text for `other`), reports it on Discord (their id, never the email) and records the step. Null when the reason is not valid. */
+export async function savePairSkipReason(userId: number, reason: unknown, other: unknown): Promise<{ newly: boolean } | null> {
+    if (typeof reason !== "string" || !(PAIR_SKIP_REASONS as readonly string[]).includes(reason)) return null
+    const text = reason === "other" && typeof other === "string" && other.trim() ? other.trim().slice(0, SURVEY_ANSWER_MAX) : undefined
+    const answer: SurveyAnswer = { options: [reason], ...(text ? { other: text } : {}) }
+    await db
+        .insertInto("onboarding_answers")
+        .values({ user_id: userId, question: PAIR_SKIP_QUESTION, survey_id: 0, answer })
+        .onConflict((oc) => oc.columns(["user_id", "question"]).doUpdateSet({ answer, at: new Date() }))
+        .execute()
+    const newly = await recordStep(userId, OnboardingStep.PairSkipReason)
+    if (newly) notifyDiscord("onboarding", `User #${userId} skipped pairing: **${REASON_TEXT[reason as keyof typeof REASON_TEXT]}**${text ? `: ${text}` : ""}`, `onboarding:${userId}:${PAIR_SKIP_QUESTION}`)
+    return { newly }
 }

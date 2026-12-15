@@ -22,6 +22,18 @@ export function OnboardingPair({ api, state, onAdvance }: OnboardingProps) {
     const [choice, setChoice] = useState<PairMode | null>(null)
     const [deviceAttempt, setDeviceAttempt] = useState(0)
     const mode = pairMode(prefersCode, choice)
+    const [skipping, setSkipping] = useState(false)
+
+    // Skipping is allowed once: the next step asks why, then this one comes back without the button.
+    const skip = async () => {
+        setSkipping(true)
+        try {
+            await api.skipPair()
+            onAdvance()
+        } catch {
+            setSkipping(false)
+        }
+    }
 
     // A new user has no device yet: create the one to pair (again on Retry).
     useEffect(() => {
@@ -39,6 +51,7 @@ export function OnboardingPair({ api, state, onAdvance }: OnboardingProps) {
         <section class="onb-step">
             <h1>{t.title}</h1>
             <p class="muted">{t.lead}</p>
+            {state.pair_skipped && <p class="onb-tip" role="note">{t.required}</p>}
             {deviceError ? (
                 <>
                     <p class="onb-error" role="alert">{deviceError}</p>
@@ -55,6 +68,7 @@ export function OnboardingPair({ api, state, onAdvance }: OnboardingProps) {
                 <Icon icon={mode === "code" ? QrIcon : KeyRound} size={18} />
                 {mode === "code" ? t.useQr : t.useCode}
             </button>
+            {!state.pair_skipped && <button type="button" class="onb-link" disabled={skipping} onClick={skip}>{t.skip}</button>}
         </section>
     )
 }

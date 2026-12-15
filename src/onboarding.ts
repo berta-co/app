@@ -1,5 +1,8 @@
 import { db } from "../db"
 import type { Lang } from "./i18n"
+import { PAIR_SKIP_REASONS } from "./limits"
+
+export { PAIR_SKIP_REASONS }
 
 /** App-level enum, append-only (stored as smallint in onboarding_steps). `Paired` is a marker for the funnel only: the gate reads devices.paired. */
 export const OnboardingStep = {
@@ -13,9 +16,15 @@ export const OnboardingStep = {
     FirstQuestion: 7,
     SecondQuestion: 8,
     ThirdQuestion: 9,
+    /** The user skipped the pair step once (a button that is then gone), and the answer to why they did. */
+    PairSkipped: 10,
+    PairSkipReason: 11,
 } as const;
 
-export type OnboardingStepName = "pair" | "questionnaire" | "test" | "done";
+/** `skipreason`: the user skipped pairing and is asked why; then they are back at `pair`, which can no longer be skipped. */
+export type OnboardingStepName = "pair" | "skipreason" | "questionnaire" | "test" | "done";
+
+export const PAIR_SKIP_QUESTION = "pair_skip";
 
 /** The onboarding questionnaire of a language: the newest survey flagged `onboarding` (made with `bun scripts/survey.ts surveys/onboarding-<lang>.json`); none = the step is skipped. */
 export const onboardingSurvey = (lang: Lang) =>
@@ -34,7 +43,7 @@ export async function recordStep(userId: number, step: number): Promise<boolean>
 /** The step the user is at, plus whether this call recorded `Paired` / `Done` for the first time. */
 export async function currentStepDetail(
     userId: number,
-): Promise<{ step: OnboardingStepName; newlyPaired: boolean; newlyDone: boolean }> {
+): Promise<{ step: OnboardingStepName; newlyPaired: boolean; newlyDone: boolean; pairSkipped: boolean }> {
     const done = new Set(
         (await db.selectFrom("onboarding_steps").select("step").where("user_id", "=", userId).execute()).map(
             (r) => r.step,
@@ -42,7 +51,7 @@ export async function currentStepDetail(
     );
     // Signin, then the questionnaire, then a paired device (asked again whenever there is none), then the test message.
     if (!done.has(OnboardingStep.Questionnaire) && !done.has(OnboardingStep.QuestionnaireSkipped))
-        return { step: "questionnaire", newlyPaired: false, newlyDone: false };
+        return { step: "questionnaire", newlyPaired: false, newlyDone: false, pairSkipped: false };
     const paired = await db
         .selectFrom("devices")
         .select("device_id")
@@ -50,12 +59,14 @@ export async function currentStepDetail(
         .where("paired", "=", true)
         .limit(1)
         .executeTakeFirst();
-    if (!paired) return { step: "pair", newlyPaired: false, newlyDone: false };
+    const pairSkipped = done.has(OnboardingStep.PairSkipped);
+    // Skipped pairing: asked why, then back to pairing (it is a must: the onboarding is done only with a paired device).
+    if (!paired) return { step: pairSkipped && !done.has(OnboardingStep.PairSkipReason) ? "skipreason" : "pair", newlyPaired: false, newlyDone: false, pairSkipped };
     const newlyPaired = await recordStep(userId, OnboardingStep.Paired);
     if (!done.has(OnboardingStep.TestSent) && !done.has(OnboardingStep.TestSkipped))
-        return { step: "test", newlyPaired, newlyDone: false };
+        return { step: "test", newlyPaired, newlyDone: false, pairSkipped };
     const newlyDone = await recordStep(userId, OnboardingStep.Done);
-    return { step: "done", newlyPaired, newlyDone };
+    return { step: "done", newlyPaired, newlyDone, pairSkipped };
 }
 
 export async function currentStep(userId: number): Promise<OnboardingStepName> {

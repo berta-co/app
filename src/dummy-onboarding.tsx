@@ -9,7 +9,7 @@ import { langs } from "./i18n/langs"
 import { Layout } from "./layout"
 import type { LangEnv } from "./pages"
 
-const STEPS = ["questionnaire", "pair", "test"]
+const STEPS = ["questionnaire", "pair", "skipreason", "test"]
 
 export const dummyOnboardingPage = new Hono<LangEnv>()
 dummyOnboardingPage.get("/", (c) => {

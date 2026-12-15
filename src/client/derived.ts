@@ -22,7 +22,7 @@ export const sentCount = (credits: CreditsView): number => credits.granted - cre
 
 export const deviceScheduleCount = (schedules: { device_id: number }[], device_id: number): number => schedules.filter((s) => s.device_id === device_id).length
 
-export type OnbStep = "pair" | "questionnaire" | "test"
+export type OnbStep = "pair" | "skipreason" | "questionnaire" | "test"
 
 /** The onboarding step to keep showing although the server says `serverStep`: the test screen, once the server marked the test done, until the user continues or skips (`released`). Else null (follow the server). */
 export const holdStep = (rendered: OnbStep | null, serverStep: OnbStep | "done", released: boolean): "test" | null =>
@@ -37,7 +37,7 @@ export const gateShows = (gate: Gate, server: OnbStep | "done" | undefined): Onb
 
 /** The gate after a server update or a "release" event (Continue, Skip). */
 export const gateNext = (prev: Gate, server: OnbStep | "done" | undefined, event?: "release"): Gate => {
-    const released = (event === "release" && (gateShows(prev, server) === "test" || prev.rendered === "test")) || (prev.released && server !== "pair" && server !== "questionnaire")
+    const released = (event === "release" && (gateShows(prev, server) === "test" || prev.rendered === "test")) || (prev.released && server !== "pair" && server !== "skipreason" && server !== "questionnaire")
     const next = { rendered: prev.rendered, released }
     return { rendered: gateShows(next, server), released }
 }

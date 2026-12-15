@@ -45,6 +45,8 @@ export function dummyOnboardingApi({ lang, fail = false, pairMs = DUMMY_PAIR_MS 
             const timers = [setTimeout(() => on({ type: "qr", qr: DUMMY_QR }), Math.min(400, pairMs / 4)), setTimeout(() => on({ type: "paired" }), pairMs)]
             return () => timers.forEach(clearTimeout)
         },
+        skipPair: async () => {},
+        answerSkipReason: async () => {},
         async sendTest() {
             await new Promise((r) => setTimeout(r, 600))
             if (failNext) {

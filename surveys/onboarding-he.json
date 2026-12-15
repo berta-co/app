@@ -70,26 +70,6 @@
                     "text": "כן, אני משתמש/ת גם במחשב באופן קבוע"
                 }
             ]
-        },
-        {
-            "id": "whatsapp",
-            "type": "single",
-            "text": "באיזה וואטסאפ אתם משתמשים?",
-            "required": true,
-            "options": [
-                {
-                    "id": "regular",
-                    "text": "וואטסאפ"
-                },
-                {
-                    "id": "business",
-                    "text": "וואטסאפ עסקי (WhatsApp Business)"
-                },
-                {
-                    "id": "both",
-                    "text": "בשניהם"
-                }
-            ]
         }
     ]
 }

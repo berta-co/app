@@ -4,11 +4,12 @@
 import type { OnboardingProps } from "../onboarding-api"
 import { tr } from "../i18n"
 import { OnboardingPair } from "./OnboardingPair"
+import { OnboardingSkipReason } from "./OnboardingSkipReason"
 import { OnboardingQuestionnaire } from "./OnboardingQuestionnaire"
 import { OnboardingTest } from "./OnboardingTest"
 
 /** Sign-in is step 1, done by the time this shows. */
-const STEP_NUMBER = { questionnaire: 2, pair: 3, test: 4 } as const
+const STEP_NUMBER = { questionnaire: 2, pair: 3, skipreason: 3, test: 4 } as const
 const STEPS = 4
 
 /** `testDone`: the host keeps the test step showing after the server marked it done, until the user continues. */
@@ -27,6 +28,8 @@ export function Onboarding({ api, state, onAdvance, testDone }: OnboardingProps 
                 </header>
                 {state.step === "pair" ? (
                     <OnboardingPair api={api} state={state} onAdvance={onAdvance} />
+                ) : state.step === "skipreason" ? (
+                    <OnboardingSkipReason api={api} state={state} onAdvance={onAdvance} />
                 ) : state.step === "questionnaire" ? (
                     <OnboardingQuestionnaire api={api} state={state} onAdvance={onAdvance} />
                 ) : (

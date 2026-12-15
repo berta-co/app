@@ -70,26 +70,6 @@
                     "text": "Yes, I also use a computer regularly"
                 }
             ]
-        },
-        {
-            "id": "whatsapp",
-            "type": "single",
-            "text": "Which WhatsApp do you use?",
-            "required": true,
-            "options": [
-                {
-                    "id": "regular",
-                    "text": "WhatsApp"
-                },
-                {
-                    "id": "business",
-                    "text": "WhatsApp Business"
-                },
-                {
-                    "id": "both",
-                    "text": "Both"
-                }
-            ]
         }
     ]
 }

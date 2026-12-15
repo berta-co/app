@@ -27,7 +27,7 @@ test("currentStep: after the questionnaire, no paired device means pair", async 
     for (const q of [OnboardingStep.Questionnaire, OnboardingStep.QuestionnaireSkipped]) {
         const u = await makeUser();
         await recordStep(u.user_id, q);
-        expect(await currentStepDetail(u.user_id)).toEqual({ step: "pair", newlyPaired: false, newlyDone: false });
+        expect(await currentStepDetail(u.user_id)).toEqual({ step: "pair", newlyPaired: false, newlyDone: false, pairSkipped: false });
         await addDevice(u.user_id, false);
         expect(await currentStep(u.user_id)).toBe("pair");
     }
@@ -44,9 +44,9 @@ test("currentStep: questionnaire and a paired device move to test, a test row to
         await recordStep(u.user_id, OnboardingStep.QuestionnaireSkipped);
         await recordStep(u.user_id, t);
         const first = await currentStepDetail(u.user_id);
-        expect(first).toEqual({ step: "done", newlyPaired: true, newlyDone: true });
+        expect(first).toEqual({ step: "done", newlyPaired: true, newlyDone: true, pairSkipped: false });
         const second = await currentStepDetail(u.user_id);
-        expect(second).toEqual({ step: "done", newlyPaired: false, newlyDone: false });
+        expect(second).toEqual({ step: "done", newlyPaired: false, newlyDone: false, pairSkipped: false });
         expect((await rows(u.user_id)).filter((s) => s === OnboardingStep.Done)).toHaveLength(1);
     }
 });
@@ -56,7 +56,7 @@ test("currentStep: records Paired once when a paired device is first seen after 
     await recordStep(u.user_id, OnboardingStep.Questionnaire);
     await addDevice(u.user_id);
     const a = await currentStepDetail(u.user_id);
-    expect(a).toEqual({ step: "test", newlyPaired: true, newlyDone: false });
+    expect(a).toEqual({ step: "test", newlyPaired: true, newlyDone: false, pairSkipped: false });
     const b = await currentStepDetail(u.user_id);
     expect(b.newlyPaired).toBe(false);
     expect(await rows(u.user_id)).toEqual([OnboardingStep.Questionnaire, OnboardingStep.Paired]);
@@ -81,4 +81,16 @@ test("recordStep: second call returns false and leaves one row", async () => {
     expect(await recordStep(u.user_id, OnboardingStep.TestSent)).toBe(true);
     expect(await recordStep(u.user_id, OnboardingStep.TestSent)).toBe(false);
     expect(await rows(u.user_id)).toEqual([OnboardingStep.TestSent]);
+});
+
+test("currentStep: skipping pairing asks why, then pairing returns; only a paired device finishes the onboarding", async () => {
+    const u = await makeUser();
+    await recordStep(u.user_id, OnboardingStep.Questionnaire);
+    expect((await currentStepDetail(u.user_id)).step).toBe("pair");
+    await recordStep(u.user_id, OnboardingStep.PairSkipped);
+    expect(await currentStepDetail(u.user_id)).toMatchObject({ step: "skipreason", pairSkipped: true });
+    await recordStep(u.user_id, OnboardingStep.PairSkipReason);
+    expect(await currentStepDetail(u.user_id)).toMatchObject({ step: "pair", pairSkipped: true });
+    await addDevice(u.user_id);
+    expect((await currentStepDetail(u.user_id)).step).toBe("test");
 });

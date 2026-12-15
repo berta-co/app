@@ -5,7 +5,7 @@ import { ApiError, dashApi, unwrap } from "./api"
 import { env } from "./env"
 
 /** The step to show (sign-in is behind the user already; "done" never reaches the component: the dashboard shows instead). */
-export type OnboardingState = { step: "pair" | "questionnaire" | "test"; device_id: number | null; phone: string | null }
+export type OnboardingState = { step: "pair" | "skipreason" | "questionnaire" | "test"; device_id: number | null; phone: string | null; /** Pairing was skipped once: no Skip button, and a note on why pairing is a must. */ pair_skipped?: boolean }
 
 export type QrMessage = { type: "qr"; qr: string } | { type: "paired" } | { type: "error"; code: string }
 export type PairingStatus = { status: "paired" | "waiting" | "failed" | "none"; error?: string }
@@ -24,6 +24,10 @@ export interface OnboardingApi {
     pairingStatus(deviceId: number): Promise<PairingStatus>
     /** Streams QR codes until the phone scans one; returns the function that closes it. A socket that closes before saying anything reports `no_start`. */
     openQrSocket(deviceId: number, on: (msg: QrMessage) => void): () => void
+    /** Skips pairing (once): the next step asks why. */
+    skipPair(): Promise<void>
+    /** Why pairing was skipped (`PAIR_SKIP_REASONS`, free text with `other`); pairing comes back after it. */
+    answerSkipReason(reason: string, other?: string): Promise<void>
     sendTest(): Promise<{ ok: true } | { error: string }>
     skipTest(): Promise<void>
 }
@@ -62,6 +66,8 @@ export const realOnboardingApi: OnboardingApi = {
             ws.close()
         }
     },
+    skipPair: async () => void (await unwrap(await dashApi.onboarding.pair.skip.$post())),
+    answerSkipReason: async (reason, other) => void (await unwrap(await dashApi.onboarding.pair.reason.$post({ json: { reason, other } }))),
     async sendTest() {
         try {
             await unwrap(await dashApi.onboarding.test.$post())

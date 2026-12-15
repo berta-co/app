@@ -583,6 +583,8 @@ export const en: Translation = {
                 qrTitle: "Scan this QR code from WhatsApp",
                 useQr: "Scan a QR code instead",
                 useCode: "Use a link code instead",
+                skip: "Skip for now",
+                required: "Berta can only send your messages through your own WhatsApp, so setup is finished only once it is connected. It takes a minute, and you can disconnect at any time.",
                 retry: "Try again",
                 errors: {
                     invalid: "Enter your number with the country code, e.g. +1 555 010 4477.",
@@ -601,6 +603,20 @@ export const en: Translation = {
                     internal: "Something went wrong. Try again.",
                     no_start: "Could not start pairing. Try again in a minute.",
                 },
+            },
+            skipReason: {
+                title: "Why skip?",
+                lead: "Berta can't work without a connected WhatsApp, so you will connect it next. Tell us what held you back, it helps us.",
+                reasons: {
+                    no_phone: "My phone is not with me",
+                    not_sure: "I'm not sure it's safe, or what it does",
+                    later: "I just want to look around first",
+                    privacy: "I don't want to connect my WhatsApp",
+                    other: "Something else",
+                },
+                otherPlaceholder: "Tell us more (optional)",
+                continue: "Continue",
+                failed: "Could not save your answer. Try again.",
             },
             questionnaire: {
                 title: "A few quick questions",

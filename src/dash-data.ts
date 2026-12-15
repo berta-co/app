@@ -21,7 +21,7 @@ import { WorkerError, sendTest } from "./worker-client"
 import { CONTACT_NAME_MAX, CREDIT_PACKS_LISTED, ONBOARDING_SKIP_AFTER_FAILURE_MS } from "./limits"
 import { currentStepDetail, OnboardingStep, onboardingSurvey, recordStep } from "./onboarding"
 import { track } from "./posthog"
-import { answeredQuestions, saveAnswer } from "./onboarding-answers"
+import { answeredQuestions, savePairSkipReason, saveAnswer } from "./onboarding-answers"
 
 type Env = { Variables: { user_id: number } }
 
@@ -72,7 +72,8 @@ function pairingFailure(e: unknown): { error: string; status: 400 | 404 | 409 | 
 /** When each user's last onboarding test message failed (ms): only then may the step be skipped. In memory: a restart just hides the skip until the next failure. */
 const testFailures = new Map<number, number>()
 
-export type OnboardingView = { step: OnboardingStepName; device_id: number | null; phone: string | null }
+/** `pair_skipped`: the user already skipped pairing once, so the pair step has no Skip button and says why pairing is a must. */
+export type OnboardingView = { step: OnboardingStepName; device_id: number | null; phone: string | null; pair_skipped: boolean }
 
 /** Where the user is in onboarding, with their first device (a paired one preferred). */
 export async function getOnboarding(userId: number): Promise<OnboardingView> {
@@ -81,14 +82,14 @@ export async function getOnboarding(userId: number): Promise<OnboardingView> {
 
 /** `getOnboarding`, plus whether this call recorded the pairing or the end for the first time (reported by `reportOnboarding`). */
 export async function getOnboardingDetail(userId: number): Promise<{ view: OnboardingView; newlyPaired: boolean; newlyDone: boolean }> {
-    const [{ step, newlyPaired, newlyDone }, device] = await Promise.all([
+    const [{ step, newlyPaired, newlyDone, pairSkipped }, device] = await Promise.all([
         currentStepDetail(userId),
         db.selectFrom("devices").select(["device_id", "phone_number"]).where("user_id", "=", userId).orderBy("paired", "desc").orderBy("device_id").limit(1).executeTakeFirst(),
     ])
-    return { view: { step, device_id: device?.device_id ?? null, phone: device?.phone_number ?? null }, newlyPaired, newlyDone }
+    return { view: { step, device_id: device?.device_id ?? null, phone: device?.phone_number ?? null, pair_skipped: pairSkipped }, newlyPaired, newlyDone }
 }
 
-type OnboardingReport = "questionnaire" | "questionnaire_skipped" | "test" | "test_skipped"
+type OnboardingReport = "questionnaire" | "questionnaire_skipped" | "pair_skipped" | "pair_skip_reason" | "test" | "test_skipped"
 
 /** Tells PostHog about onboarding progress made by this request (no account data: the step and the language only). Steps are sent only when newly recorded. */
 export function reportOnboarding(c: Context, news: { newlyPaired?: boolean; newlyDone?: boolean; step?: OnboardingReport }): void {
@@ -263,6 +264,25 @@ export const dashData = new Hono<Env>()
         const written = await recordStep(user_id, OnboardingStep.QuestionnaireSkipped)
         void notifyUser(user_id, "onboarding")
         return c.json({ step: await stepAfter(c, user_id, "questionnaire_skipped", written) })
+    })
+    // The pair step can be skipped once, and only without a paired device: the next step asks why, then pairing comes back (without Skip).
+    .post("/onboarding/pair/skip", async (c) => {
+        const user_id = c.get("user_id")
+        if ((await currentStepDetail(user_id)).step !== "pair") return c.json({ error: "not_pairing" }, 409)
+        // Once: asking again (the button is gone after the first time) changes nothing.
+        if (!(await recordStep(user_id, OnboardingStep.PairSkipped))) return c.json({ error: "already_skipped" }, 409)
+        void notifyUser(user_id, "onboarding")
+        return c.json({ step: await stepAfter(c, user_id, "pair_skipped") })
+    })
+    // Why pairing was skipped: { reason, other? }, one of `PAIR_SKIP_REASONS`.
+    .post("/onboarding/pair/reason", async (c) => {
+        const user_id = c.get("user_id")
+        if ((await currentStepDetail(user_id)).step !== "skipreason") return c.json({ error: "not_asked" }, 409)
+        const body = (await c.req.json().catch(() => null)) as { reason?: unknown; other?: unknown } | null
+        const saved = await savePairSkipReason(user_id, body?.reason, body?.other)
+        if (!saved) return c.json({ error: "invalid" }, 400)
+        void notifyUser(user_id, "onboarding")
+        return c.json({ step: await stepAfter(c, user_id, "pair_skip_reason", saved.newly) })
     })
     .post("/onboarding/test", async (c) => {
         const user_id = c.get("user_id")

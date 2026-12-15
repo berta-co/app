@@ -182,6 +182,7 @@ One image per template, and one per one-time message.
 | Enqueue / test send request timeout | 10 s / 60 s | `ENQUEUE_TIMEOUT_MS`, `TEST_SEND_TIMEOUT_MS` | |
 | Test message cooldown (device and template tests share it) | 30 s per device | `TEST_COOLDOWN_MS` | 429 |
 | Onboarding: skipping the test step | allowed for 10 min after a test message failed | `ONBOARDING_SKIP_AFTER_FAILURE_MS` | 409 `not_failed` |
+| Onboarding: skipping the pair step | once, then a question about why (`pair_skip`: one of five reasons) and pairing comes back without Skip | `PAIR_SKIP_REASONS` | 409 `already_skipped` |
 | Onboarding: checking a link code's pairing | every 3 s while the code is shown | `ONBOARDING_PAIR_POLL_MS` | Dashboard only |
 | Dummy onboarding page: pretend pairing time | 6 s after a code or QR is shown | `DUMMY_PAIR_MS` | Preview only, nothing is saved |
 | A send whose result cannot be written | written again after 1, 5, 15, then every 30 s, until it works | `RECORD_RETRY_MS` | The message is not sent again, and its number sends nothing more meanwhile |

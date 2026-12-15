@@ -606,6 +606,8 @@ export const pt: Translation = {
                 qrTitle: "Escaneie este código QR pelo WhatsApp",
                 useQr: "Escanear um código QR",
                 useCode: "Usar um código de conexão",
+                skip: "Pular por agora",
+                required: "O Berta só consegue enviar suas mensagens pelo seu próprio WhatsApp, então a configuração só termina com ele conectado. Leva um minuto e você pode desconectar quando quiser.",
                 retry: "Tentar de novo",
                 errors: {
                     invalid: "Digite seu número com o código do país, por exemplo +55 11 91234 5678.",
@@ -624,6 +626,20 @@ export const pt: Translation = {
                     internal: "Algo deu errado. Tente de novo.",
                     no_start: "Não foi possível iniciar a conexão. Tente de novo em um minuto.",
                 },
+            },
+            skipReason: {
+                title: "Por que pular?",
+                lead: "O Berta não funciona sem um WhatsApp conectado, então você vai conectá-lo em seguida. Conte o que te fez hesitar, isso nos ajuda.",
+                reasons: {
+                    no_phone: "Estou sem meu celular",
+                    not_sure: "Não tenho certeza se é seguro ou o que faz",
+                    later: "Só quero dar uma olhada antes",
+                    privacy: "Não quero conectar meu WhatsApp",
+                    other: "Outro motivo",
+                },
+                otherPlaceholder: "Conte mais (opcional)",
+                continue: "Continuar",
+                failed: "Não foi possível salvar sua resposta. Tente de novo.",
             },
             questionnaire: {
                 title: "Algumas perguntas rápidas",

@@ -33,8 +33,8 @@ const send = (method: "GET" | "POST", user_id: number, body?: unknown) =>
 const saved = async (user_id: number) => await db.selectFrom("onboarding_answers").selectAll().where("user_id", "=", user_id).orderBy("at").execute()
 const answer = (user_id: number, body: unknown) => app.request("/dash/onboarding/questionnaire/answer", { method: "POST", headers: { "content-type": "application/json", origin: "http://localhost", cookie: cookieFor(user_id), "accept-language": "en" }, body: JSON.stringify(body) })
 
-const call = (method: "GET" | "POST", path: string, user_id: number) =>
-    app.request(`/dash/onboarding${path}`, { method, headers: { "content-type": "application/json", origin: "http://localhost", cookie: cookieFor(user_id) }, body: method === "POST" ? "{}" : undefined })
+const call = (method: "GET" | "POST", path: string, user_id: number, body: unknown = {}) =>
+    app.request(`/dash/onboarding${path}`, { method, headers: { "content-type": "application/json", origin: "http://localhost", cookie: cookieFor(user_id) }, body: method === "POST" ? JSON.stringify(body) : undefined })
 const rows = async (user_id: number, step: number) => (await db.selectFrom("onboarding_steps").select("step").where("user_id", "=", user_id).where("step", "=", step).execute()).length
 const pair = (user_id: number) => db.insertInto("devices").values({ user_id, name: "P", phone_number: "972501234567", paired: true }).returning("device_id").executeTakeFirstOrThrow()
 
@@ -52,11 +52,11 @@ async function withWorker(f: (reply: { status: number; error?: string }) => Prom
 
 test("GET: questionnaire for a new user, pair after it, test once a device is paired", async () => {
     const u = await makeUser()
-    expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "questionnaire", device_id: null, phone: null })
+    expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "questionnaire", device_id: null, phone: null, pair_skipped: false })
     await call("POST", "/questionnaire/skip", u.user_id)
-    expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "pair", device_id: null, phone: null })
+    expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "pair", device_id: null, phone: null, pair_skipped: false })
     const { device_id } = await pair(u.user_id)
-    expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "test", device_id, phone: "972501234567" })
+    expect(await (await call("GET", "", u.user_id)).json()).toEqual({ step: "test", device_id, phone: "972501234567", pair_skipped: false })
 })
 
 test("POST /device twice returns the same device", async () => {
@@ -210,13 +210,25 @@ test("an invalid answer is 400 and writes nothing", async () => {
     expect(await rows(u.user_id, OnboardingStep.FirstQuestion)).toBe(0)
 })
 
-test("the shipped onboarding surveys are four required questions: want and audience (multiple choice), device and whatsapp (single choice)", async () => {
+test("the shipped onboarding surveys are three required questions: want and audience (multiple choice), device (single choice)", async () => {
     for (const lang of ["en", "he", "es", "pt"]) {
         const s = (await Bun.file(new URL(`../surveys/onboarding-${lang}.json`, import.meta.url)).json()) as { questions: { id: string; type: string; required: boolean; options: { id: string; other?: boolean }[] }[] }
-        expect(s.questions.map((q) => [q.id, q.type, q.required])).toEqual([["want", "multi", true], ["audience", "multi", true], ["device", "single", true], ["whatsapp", "single", true]])
+        expect(s.questions.map((q) => [q.id, q.type, q.required])).toEqual([["want", "multi", true], ["audience", "multi", true], ["device", "single", true]])
         expect(s.questions.slice(0, 2).every((q) => q.options.some((o) => o.other))).toBe(true)
         expect(s.questions[2]!.options.map((o) => o.id)).toEqual(["phone", "computer"])
-        expect(s.questions[3]!.options.map((o) => o.id)).toEqual(["regular", "business", "both"])
     }
 })
 
+
+test("pair step: Skip works once, then the reason is asked, then pairing returns without Skip; a device is still required", async () => {
+    const u = await makeUser()
+    await call("POST", "/questionnaire/skip", u.user_id)
+    expect((await call("POST", "/pair/reason", u.user_id, { reason: "later" })).status).toBe(409) // not asked yet
+    expect((await call("POST", "/pair/skip", u.user_id)).status).toBe(200)
+    expect((await call("POST", "/pair/skip", u.user_id)).status).toBe(409)
+    expect(await (await call("GET", "", u.user_id)).json()).toMatchObject({ step: "skipreason", pair_skipped: true })
+    expect((await call("POST", "/pair/reason", u.user_id, { reason: "nonsense" })).status).toBe(400)
+    expect((await call("POST", "/pair/reason", u.user_id, { reason: "other", other: "just curious" })).status).toBe(200)
+    expect(await (await call("GET", "", u.user_id)).json()).toMatchObject({ step: "pair", pair_skipped: true })
+    expect((await call("POST", "/pair/skip", u.user_id)).status).toBe(409)
+})

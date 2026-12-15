@@ -19,7 +19,7 @@ const FIRST: Record<FunnelEvent, RawBuilder<unknown>> = {
     TemplateCreated: sql`(select min(t.created_at) from templates t where t.user_id = m.user_id)`,
     ScheduleCreated: sql`least((select min(s.created_at) from schedules s where s.user_id = m.user_id), (select min(g.created_at) from group_schedules g where g.user_id = m.user_id))`,
     // onboarding_steps.step: Questionnaire 1, QuestionnaireSkipped 2, TestSent 3, TestSkipped 4, Done 5, FirstQuestion 7, SecondQuestion 8, ThirdQuestion 9.
-    // A skip counts as the step. `OnboardingQuestionnaire` is the fourth (last) question; its name is what ads optimize for.
+    // A skip counts as the step. `OnboardingQuestionnaire` is the last (third) question, the same moment as `OnboardingQuestion3`.
     OnboardingQuestion1: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step in (7, 1, 2))`,
     OnboardingQuestion2: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step in (8, 1, 2))`,
     OnboardingQuestion3: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step in (9, 1, 2))`,

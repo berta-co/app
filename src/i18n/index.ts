@@ -403,10 +403,16 @@ export interface Translation {
                 qrTitle: string
                 useQr: string
                 useCode: string
+                /** Skips pairing, once. */
+                skip: string
+                /** Shown once pairing was skipped: why it is a must. */
+                required: string
                 retry: string
                 /** The codes of the pairing routes and of the QR WebSocket and the link-code status. */
                 errors: Record<string, string>
             }
+            /** The question after skipping pairing: why. `reasons` has one text per `PAIR_SKIP_REASONS` id (src/onboarding.ts). */
+            skipReason: { title: string; lead: string; reasons: Record<string, string>; otherPlaceholder: string; continue: string; failed: string }
             questionnaire: {
                 title: string
                 lead: string

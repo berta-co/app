@@ -326,3 +326,6 @@ export const META_TEST_TTL_S = 3600
 /** How long the repository's GitHub star count is remembered, and how long GitHub may take (src/github-stars.ts). */
 export const GITHUB_STARS_TTL_MS = 60 * 60_000
 export const GITHUB_STARS_TIMEOUT_MS = 3_000
+
+/** The reasons offered when the onboarding's pair step is skipped (stored as the option id; texts in `dash.onboarding.skipReason.reasons`). */
+export const PAIR_SKIP_REASONS = ["no_phone", "not_sure", "later", "privacy", "other"] as const

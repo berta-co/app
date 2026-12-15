@@ -605,6 +605,8 @@ export const es: Translation = {
                 qrTitle: "Escanea este código QR desde WhatsApp",
                 useQr: "Mejor escanear un código QR",
                 useCode: "Mejor usar un código de vinculación",
+                skip: "Omitir por ahora",
+                required: "Berta solo puede enviar tus mensajes desde tu propio WhatsApp, así que la configuración termina cuando está conectado. Toma un minuto y puedes desconectarlo cuando quieras.",
                 retry: "Intentar de nuevo",
                 errors: {
                     invalid: "Escribe tu número con el código de país, por ejemplo +52 55 1234 5678.",
@@ -623,6 +625,20 @@ export const es: Translation = {
                     internal: "Algo salió mal. Inténtalo de nuevo.",
                     no_start: "No se pudo iniciar la vinculación. Inténtalo en un minuto.",
                 },
+            },
+            skipReason: {
+                title: "¿Por qué omitir?",
+                lead: "Berta no puede funcionar sin un WhatsApp conectado, así que lo conectarás a continuación. Cuéntanos qué te frenó, nos ayuda.",
+                reasons: {
+                    no_phone: "No tengo mi teléfono a mano",
+                    not_sure: "No estoy seguro de que sea seguro o de qué hace",
+                    later: "Solo quiero mirar primero",
+                    privacy: "No quiero conectar mi WhatsApp",
+                    other: "Otro motivo",
+                },
+                otherPlaceholder: "Cuéntanos más (opcional)",
+                continue: "Continuar",
+                failed: "No se pudo guardar tu respuesta. Inténtalo de nuevo.",
             },
             questionnaire: {
                 title: "Unas preguntas rápidas",
