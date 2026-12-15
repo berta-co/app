@@ -45,8 +45,11 @@ export const gateNext = (prev: Gate, server: OnbStep | "done" | undefined, event
 /** The tab to show for the URL hash (#contacts, ...); an unknown or empty hash is Contacts. */
 export const openTab = (hash: string, phone = false): TabId => tabsFor(phone).find((id) => id === hash.slice(1)) ?? "contacts"
 
-/** The tabs in menu order; the Connections tab (AI assistants) is not offered on phones. */
-export const tabsFor = (phone: boolean): readonly TabId[] => (phone ? TAB_IDS.filter((id) => id !== "connections") : TAB_IDS)
+/** Tabs that computers have and phones do not. */
+const COMPUTER_ONLY: readonly TabId[] = ["connections", "analytics"]
+
+/** The tabs in menu order; Connections (AI assistants) and Analytics are not offered on phones. */
+export const tabsFor = (phone: boolean): readonly TabId[] => (phone ? TAB_IDS.filter((id) => !COMPUTER_ONLY.includes(id)) : TAB_IDS)
 
 /** The unpaired device the page's `?pair=<id>` names (the link pair_device gives): its QR dialog opens at once. */
 export function pairTarget<D extends { device_id: number; paired: boolean }>(search: string, devices: D[]): D | null {

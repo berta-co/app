@@ -67,6 +67,9 @@ test("Connections is a tab on computers, not on phones", () => {
     expect(openTab("#connections", true)).toBe("contacts")
     expect(tabsFor(true)).not.toContain("connections")
     expect(tabsFor(false)).toContain("connections")
+    expect(openTab("#analytics", true)).toBe("contacts")
+    expect(tabsFor(true)).not.toContain("analytics")
+    expect(tabsFor(false)).toContain("analytics")
 })
 
 test("openTab: the tab the hash names, else (unknown or empty hash) Contacts", () => {
