@@ -111,10 +111,6 @@ export function Contacts() {
         }
         return () => channel.close()
     }, [])
-    // Opens the Google consent in a new tab (the dashboard keeps its place); a blocked popup falls back to the plain link.
-    const importGoogle = (e: Event) => {
-        if (window.open("/login?contacts=1", "berta-import")) e.preventDefault()
-    }
     const add = async (e: Event) => {
         e.preventDefault()
         const form = e.currentTarget as HTMLFormElement
@@ -132,7 +128,7 @@ export function Contacts() {
     return (
         <>
             <div class="group">
-                <p><a class="button google" href="/login?contacts=1" onClick={importGoogle} title={t.dash.contacts.importGoogleTitle}><GoogleIcon />{t.dash.contacts.importGoogle}</a></p>
+                <p><a class="button google" href="/import-contacts" title={t.dash.contacts.importGoogleTitle}><GoogleIcon />{t.dash.contacts.importGoogle}</a></p>
             </div>
             <div class="group">
                 <h2>{t.dash.contacts.newTitle}</h2>

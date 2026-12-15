@@ -136,17 +136,23 @@ const ContactsDonePage = ({ lang, r }: { lang: Lang; r: ImportOutcome }) => {
     );
 };
 
-const pending = new Map<number, { candidates: Candidates; expires: number }>();
+const pending = new Map<number, { people: Person[]; expires: number }>();
 
-/** GET /import-contacts: the picker for the list the Google callback just fetched; no list (expired, restarted) starts the import again. */
-export const importPage = (c: Context) => {
+/** GET /import-contacts: the picker for the list the Google callback fetched (the Import button opens it); no list (expired, restarted, all imported) starts the import again. */
+export const importPage = async (c: Context) => {
     const userId = getSession(c)?.user_id;
     if (!userId) return c.redirect("/login");
     const entry = pending.get(userId);
     if (!entry || entry.expires < Date.now()) return c.redirect("/login?contacts=1");
+    // Worked out again on every visit: what was imported meanwhile drops out, and the room is current.
+    const candidates = await candidatePeople(userId, entry.people);
+    if (!candidates.rows.length) {
+        pending.delete(userId);
+        return c.redirect("/login?contacts=1");
+    }
     const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"));
     c.header("cache-control", "no-store");
-    return c.html(<PickPage lang={lang} c={entry.candidates} />);
+    return c.html(<PickPage lang={lang} c={candidates} />);
 };
 
 const PickPage = ({ lang, c }: { lang: Lang; c: Candidates }) => {
@@ -216,7 +222,7 @@ export async function finishContactsImport(c: Context, redirectUri: string) {
         // The token is gone after this request: the list waits in memory (one web instance) for the picker page.
         const now = Date.now();
         for (const [id, p] of pending) if (p.expires < now) pending.delete(id);
-        pending.set(userId, { candidates, expires: now + GOOGLE_IMPORT_PICK_TTL_S * 1000 });
+        pending.set(userId, { people, expires: now + GOOGLE_IMPORT_PICK_TTL_S * 1000 });
         return c.redirect("/import-contacts", 303);
     } catch (err) {
         reportError("google contacts import", err);

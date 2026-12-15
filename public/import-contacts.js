@@ -59,7 +59,7 @@
         channel?.postMessage({ type: "contacts-imported", status: "ok", created, skipped: picked.length - created, found: 0, room });
         root.querySelector("article").replaceChildren($("pick-done"));
         $("pick-done").hidden = false;
-        setTimeout(() => window.close(), 1500);
+        setTimeout(() => (location.href = $("pick-done").querySelector("a").href), 1500); // back to the dashboard
     });
 
     update();
