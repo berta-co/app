@@ -335,8 +335,10 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
   .shell { flex-direction: column; }
   /* the brand and sign out on the first row, every tab visible below them */
   .sidebar { position: static; height: auto; width: auto; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem; border-inline-end: 0; border-bottom: 1px solid var(--line); }
-  .sidebar nav { order: 1; flex: 1 0 100%; flex-direction: row; flex-wrap: wrap; margin: .25rem 0 0; }
-  .sidebar nav a { gap: .4rem; padding: .35rem .6rem; font-size: .875rem; }
+  .sidebar nav { order: 1; flex: 1 0 100%; flex-direction: row; flex-wrap: nowrap; justify-content: space-between; margin: .25rem 0 0; }
+  .sidebar nav a { flex: 1 1 0; min-width: 0; justify-content: center; position: relative; padding: .5rem 0; }
+  .sidebar nav .tab-label { display: none; } /* icons only, one row; the name stays as aria-label and title */
+  .sidebar nav .dot { position: absolute; top: .3rem; inset-inline-end: 20%; }
   .sidebar button.signout { width: auto; white-space: nowrap; }
   .content { padding: 1rem; }
   .devices { width: 100%; }

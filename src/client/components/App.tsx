@@ -83,9 +83,9 @@ function Shell() {
                     </a>
                     <nav>
                         {TAB_IDS.map((id) => {
-                            return <a href={`#${id}`} data-tab={id} class={id === tab ? "active" : undefined} aria-current={id === tab ? "page" : undefined}>
+                            return <a href={`#${id}`} data-tab={id} title={t.dash.tabs[id]} aria-label={t.dash.tabs[id]} class={id === tab ? "active" : undefined} aria-current={id === tab ? "page" : undefined}>
                                 <Icon icon={TAB_ICONS[id]} />
-                                {t.dash.tabs[id]}
+                                <span class="tab-label">{t.dash.tabs[id]}</span>
                                 {id === "usage" && credits?.low && <span class="dot" title={t.dash.lowCredits} aria-label={t.dash.lowCredits}></span>}
                             </a>
                         })}
