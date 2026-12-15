@@ -658,7 +658,6 @@ export const pt: Translation = {
         tabs: { setup: "Configuração", contacts: "Contatos", groups: "Grupos", templates: "Modelos", scheduling: "Agendamentos", queue: "Fila", analytics: "Estatísticas", usage: "Uso", referral: "Indique um amigo" },
         signOut: "Sair",
         lowCredits: "Poucos créditos",
-        readOnly: "No celular esta página é somente leitura. Use um computador para fazer alterações aqui.",
         status: {
             aria: "Uso",
             messages: "Mensagens",
@@ -910,7 +909,6 @@ export const pt: Translation = {
             testSending: "Enviando…",
             testSent: "Enviada! Confira o WhatsApp",
             testTooSoon: "Espere um momento antes de enviar outra.",
-            useComputer: { title: "Para conectar o WhatsApp, abra o berta.co em um computador.", body: "Você vai usar este celular para escanear o código QR mostrado lá." },
             testNotPaired: "Este dispositivo não está mais conectado. Conecte de novo.",
             testFailed: "Não foi possível enviar. O worker está rodando e o celular está online?",
             testMessage: (deviceName) =>

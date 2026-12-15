@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from "hono/jsx/dom"
-import { CirclePlay } from "lucide"
+import { CirclePlay, KeyRound, QrCode as QrIcon } from "lucide"
 import { LINK_VIDEO_URL } from "../../link-video"
 import { env } from "../env"
 import { tr } from "../i18n"
+import { pairMode, prefersCodePairing, realOnboardingApi, type PairMode } from "../onboarding-api"
 import { qrSvg } from "../qr"
 import { stores } from "../stores"
 import { Icon } from "./Icon"
+import { CodePairing } from "./OnboardingPair"
 import { QrCode, Step } from "./PairParts"
 
-/** The pairing dialog: the worker streams QR codes over a WebSocket until the phone scans one. `device` is the one being paired (null = closed). */
-export function Pairing({ device, onClose }: { device: { device_id: number; name: string } | null; onClose: () => void }) {
+/** The pairing dialog: a link code typed into WhatsApp on a phone, or the QR codes the worker streams over a WebSocket until one is scanned. `device` is the one being paired (null = closed). */
+export function Pairing({ device, onClose }: { device: { device_id: number; name: string; phone_number?: string | null } | null; onClose: () => void }) {
     const t = tr().dash.pairing
+    const o = tr().dash.onboarding.pair
+    const [choice, setChoice] = useState<PairMode | null>(null)
+    const mode = pairMode(prefersCodePairing(), choice)
     const dialog = useRef<HTMLDialogElement>(null)
     const [qr, setQr] = useState("")
     const [status, setStatus] = useState("")
@@ -18,11 +23,12 @@ export function Pairing({ device, onClose }: { device: { device_id: number; name
     useEffect(() => {
         const d = dialog.current!
         if (!device) return void (d.open && d.close())
+        if (!d.open) d.showModal()
+        if (mode !== "qr") return
         let ws: WebSocket | null = null
         let got = false
         setQr("")
         setStatus(t.connecting)
-        if (!d.open) d.showModal()
         ws = new WebSocket(`${env().wsUrl}?device_id=${encodeURIComponent(device.device_id)}`)
         ws.onmessage = async (ev) => {
             const msg = JSON.parse(ev.data)
@@ -46,17 +52,27 @@ export function Pairing({ device, onClose }: { device: { device_id: number; name
             ws!.onclose = null
             ws!.close()
         }
-    }, [device?.device_id])
+    }, [device?.device_id, mode])
 
     return (
         <dialog id="pair" ref={dialog} onClose={onClose}>
-            <QrCode id="pair-qr" svg={qr} />
-            <p id="pair-status" class="muted small" role="status">{status}</p>
             <h2 id="pair-title">{t.title(device?.name ?? null)}</h2>
-            <ol class="pair-steps">
-                {t.steps.map((step) => <Step text={step} />)}
-            </ol>
-            <p class="pair-warning small">{t.noCamera}</p>
+            {device && mode === "code" ? (
+                <CodePairing api={realOnboardingApi} deviceId={device.device_id} phone={device.phone_number ?? null} onPaired={() => (void stores.devices.refetch(), onClose())} />
+            ) : (
+                <>
+                    <QrCode id="pair-qr" svg={qr} />
+                    <p id="pair-status" class="muted small" role="status">{status}</p>
+                    <ol class="pair-steps">
+                        {t.steps.map((step) => <Step text={step} />)}
+                    </ol>
+                    <p class="pair-warning small">{t.noCamera}</p>
+                </>
+            )}
+            <button type="button" class="onb-link" onClick={() => setChoice(mode === "code" ? "qr" : "code")}>
+                <Icon icon={mode === "code" ? QrIcon : KeyRound} size={18} />
+                {mode === "code" ? o.useQr : o.useCode}
+            </button>
             <p class="small"><a class="video-link" href={LINK_VIDEO_URL} target="_blank" rel="noopener"><Icon icon={CirclePlay} size={18} />{tr().common.linkVideo}</a></p>
             <div class="pair-actions">
                 <button type="button" id="pair-close" class="secondary" onClick={() => dialog.current?.close()}>{tr().common.cancel}</button>

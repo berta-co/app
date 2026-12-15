@@ -1,7 +1,6 @@
 import { useState } from "hono/jsx/dom"
 import { api, dashApi, unwrap } from "../api"
 import { env } from "../env"
-import { useReadOnly } from "../read-only"
 import { switchHref, tr } from "../i18n"
 import { CONNECT_APPS, claudeCodeCommand } from "../../connect"
 import { Devices } from "./Devices"
@@ -18,7 +17,6 @@ function Timezone() {
     const [status, note] = useStatus()
     const zones = [...new Set(["UTC", current, ...(Intl.supportedValuesOf?.("timeZone") ?? [])])].sort()
     const value = chosen ?? current
-    const readOnly = useReadOnly()
     const save = async (e: Event) => {
         e.preventDefault()
         const timezone = ((e.currentTarget as HTMLFormElement).elements[0] as HTMLSelectElement).value
@@ -34,24 +32,23 @@ function Timezone() {
     return (
         <div class="group">
             <h2>{t.dash.settings.timezone}</h2>
-            {readOnly ? <p dir="ltr">{current}</p> : <form class="inline" onSubmit={save}>
+            <form class="inline" onSubmit={save}>
                 <select aria-label={t.dash.settings.timezone} onChange={(e) => setChosen((e.target as HTMLSelectElement).value)}>
                     {zones.map((z) => <option value={z} selected={z === value}>{z}</option>)}
                 </select>
                 <button type="submit">{t.common.save}</button>
                 <span class="status muted small" role="status">{status}</span>
-            </form>}
+            </form>
         </div>
     )
 }
 
 function Connections() {
     const t = tr()
-    const readOnly = useReadOnly()
     return (
         <div class="group">
             <h2>{t.dash.settings.mcp}</h2>
-            {!readOnly && <div class="connect-row">
+            {<div class="connect-row">
                 {CONNECT_APPS.map((a) => (
                     <a class="button connect" key={a.id} href={a.url(env().mcpUrl)} target="_blank" rel="noopener">
                         <img src={env().assets[a.id]} alt="" width="20" height="20" />
@@ -75,7 +72,6 @@ function Apps() {
     const t = tr()
     const apps = stores.apps.use().data ?? []
     const [status, note] = useStatus()
-    const readOnly = useReadOnly()
     const disconnect = async (a: { client_id: string; client_name: string }) => {
         if (!(await ask(t.dash.settings.disconnectConfirm(a.client_name), t.dash.settings.disconnect))) return
         try {
@@ -94,7 +90,7 @@ function Apps() {
                     {apps.map((a) => (
                         <li class="device app" key={a.client_id}>
                             <span class="phone">{a.client_name}</span>
-                            {!readOnly && <button type="button" class="danger" onClick={() => disconnect(a)}>{t.dash.settings.disconnect}</button>}
+                            {<button type="button" class="danger" onClick={() => disconnect(a)}>{t.dash.settings.disconnect}</button>}
                         </li>
                     ))}
                 </ul>

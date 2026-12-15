@@ -1,7 +1,6 @@
 import { useEffect, useState } from "hono/jsx/dom"
 import { api } from "../api"
 import { env } from "../env"
-import { useReadOnly } from "../read-only"
 import { tr } from "../i18n"
 import { noticeState } from "../live-notice"
 import { LIVE_TOKEN_KEY, registerToken } from "../live"
@@ -65,7 +64,6 @@ export function LiveControls({ menu, children }: { menu: unknown; children?: unk
     const [, bump] = useState(0)
     const [busy, setBusy] = useState(false)
     const [failure, setFailure] = useState<string | null>(null)
-    const readOnly = useReadOnly()
     const rerender = () => bump((n) => n + 1)
 
     useEffect(() => {
@@ -102,7 +100,7 @@ export function LiveControls({ menu, children }: { menu: unknown; children?: unk
             <div class="statusdock">
                 <StatusBar />
             </div>
-            {state && !readOnly && (
+            {state && (
                 <div id="live-notice" class={`live-notice ${state}`} role="status">
                     <span>{t[state]}</span>
                     <button type="button" disabled={busy} onClick={toggle}>{t.enable}</button>

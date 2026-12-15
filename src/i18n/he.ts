@@ -639,7 +639,6 @@ export const he: Translation = {
         tabs: { setup: "הגדרות", contacts: "אנשי קשר", groups: "קבוצות", templates: "תבניות", scheduling: "תזמון", queue: "תור", analytics: "ניתוח נתונים", usage: "שימוש", referral: "הזמנת חברים" },
         signOut: "התנתקות",
         lowCredits: "הקרדיטים אוזלים",
-        readOnly: "בטלפון הדף הזה לצפייה בלבד. כדי לבצע כאן שינויים, היכנסו ממחשב.",
         status: {
             aria: "שימוש",
             messages: "הודעות",
@@ -880,7 +879,6 @@ export const he: Translation = {
             testSending: "שולח…",
             testSent: "נשלח! בדקו בוואטסאפ",
             testTooSoon: "המתינו רגע לפני שליחה נוספת.",
-            useComputer: { title: "כדי לחבר את וואטסאפ, פתחו את berta.co במחשב.", body: "תסרקו עם הטלפון הזה את קוד ה-QR שיוצג שם." },
             testNotPaired: "המכשיר כבר לא מצומד. צמדו אותו מחדש.",
             testFailed: "השליחה נכשלה. האם השרת פועל והטלפון מחובר?",
             testMessage: (deviceName) =>

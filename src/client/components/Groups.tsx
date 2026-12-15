@@ -2,7 +2,6 @@ import { UsersRound } from "lucide"
 import { useState } from "hono/jsx/dom"
 import { ApiError, api, unwrap } from "../api"
 import { stores, type Boot } from "../stores"
-import { useReadOnly } from "../read-only"
 import { tr } from "../i18n"
 import { ask } from "./Confirm"
 import { Icon } from "./Icon"
@@ -33,7 +32,6 @@ export function GroupIcon({ g }: { g: Pick<Group, "group_id" | "has_icon" | "upd
 
 function Row({ g, note }: { g: Group; note: Note }) {
     const t = tr()
-    const readOnly = useReadOnly()
     const remove = async () => {
         if (!(await ask(t.dash.groups.deleteConfirm(g.name)))) return
         try {
@@ -48,7 +46,7 @@ function Row({ g, note }: { g: Group; note: Note }) {
             <GroupIcon g={g} />
             <strong><bdi>{g.name}</bdi></strong>
             <span class="muted small">{g.device_name}</span>
-            {!readOnly && (
+            {(
                 <div class="actions">
                     <TrashButton onClick={remove} />
                 </div>
@@ -150,10 +148,9 @@ export function Groups() {
     const t = tr()
     const groups = stores.groups.use().data ?? []
     const [status, note] = useStatus()
-    const readOnly = useReadOnly()
     return (
         <>
-            {!readOnly && <Import />}
+            {<Import />}
             <div class="group">
                 {groups.length === 0 && <p class="muted">{t.dash.groups.empty}</p>}
                 <ul class="group-list">

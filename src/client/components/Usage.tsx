@@ -1,7 +1,6 @@
 import { useState } from "hono/jsx/dom"
 import { api, dashApi, unwrap } from "../api"
 import { env } from "../env"
-import { useReadOnly } from "../read-only"
 import { tr } from "../i18n"
 import { stores } from "../stores"
 import { Status, useStatus } from "./Status"
@@ -64,7 +63,6 @@ export function Usage() {
     const zone = stores.me.use().data?.timezone ?? "UTC"
     const [status, note] = useStatus()
     const [busy, setBusy] = useState<string | null>(null)
-    const readOnly = useReadOnly()
     say = note
     if (!credits) return <p class="muted">{t.common.loading}</p>
     init()
@@ -91,7 +89,7 @@ export function Usage() {
     const day = new Intl.DateTimeFormat("en-CA", { timeZone: zone })
     return (
         <div>
-            {!readOnly && (
+            {(
                 <div class="group">
                     <h2>{u.buy}</h2>
                     <h3>{u.buyCredits}</h3>

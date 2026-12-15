@@ -2,10 +2,8 @@ import { useEffect, useState } from "hono/jsx/dom"
 import { ApiError, dashApi, unwrap } from "../api"
 import { deviceScheduleCount, pairTarget } from "../derived"
 import { stores, type Boot } from "../stores"
-import { useReadOnly } from "../read-only"
 import { tr } from "../i18n"
 import { Icon } from "./Icon"
-import { Monitor } from "lucide"
 import { ask } from "./Confirm"
 import { Pairing } from "./Pairing"
 import { TrashButton } from "./TrashButton"
@@ -46,7 +44,6 @@ function Row({ d, schedules, pair, note }: { d: Device; schedules: number; pair:
     const t = tr()
     const [name, setName] = useState<string | null>(null) // set while the user edits the name
     const id = { param: { id: String(d.device_id) } }
-    const readOnly = useReadOnly()
     const save = async (input: HTMLInputElement) => {
         const next = input.value.trim()
         setName(null)
@@ -71,7 +68,7 @@ function Row({ d, schedules, pair, note }: { d: Device; schedules: number; pair:
                 <span class={d.paired ? "status-dot on" : "status-dot"} role="img" title={d.paired ? t.dash.devices.paired : t.dash.devices.unpaired} aria-label={d.paired ? t.dash.devices.paired : t.dash.devices.unpaired}></span>
                 {d.phone_number ? `+${d.phone_number}` : t.dash.devices.notPairedYet}
             </span>
-            {readOnly ? <strong>{d.name}</strong> : <form class="rename" onSubmit={(e) => (e.preventDefault(), void save((e.currentTarget as HTMLFormElement).elements.namedItem("name") as HTMLInputElement))}>
+            <form class="rename" onSubmit={(e) => (e.preventDefault(), void save((e.currentTarget as HTMLFormElement).elements.namedItem("name") as HTMLInputElement))}>
                 <input
                     name="name"
                     value={name ?? d.name}
@@ -85,8 +82,8 @@ function Row({ d, schedules, pair, note }: { d: Device; schedules: number; pair:
                         if (e.key === "Escape") (setName(null), (e.target as HTMLInputElement).blur())
                     }}
                 />
-            </form>}
-            {!readOnly && (
+            </form>
+            {(
                 <div class="actions">
                     {d.paired && <TestButton d={d} />}
                     {!d.paired && <button type="button" class="pair-attention" onClick={() => pair(d)}>{d.phone_number ? t.dash.devices.pairAgain : t.dash.devices.pair}</button>}
@@ -103,7 +100,6 @@ export function Devices() {
     const schedules = stores.schedules.use().data ?? []
     const [status, note] = useStatus()
     const [pairing, setPairing] = useState<Device | null>(() => pairTarget(location.search, devices))
-    const readOnly = useReadOnly()
     // The link has done its job: a reload must not start pairing again.
     useEffect(() => {
         const url = new URL(location.href)
@@ -131,15 +127,7 @@ export function Devices() {
         <>
             <div class="group">
                 <h2>{t.dash.devices.listTitle}</h2>
-                {readOnly && !devices.some((d) => d.paired) && (
-                    <p class="readonly-notice use-computer" role="note">
-                        <Icon icon={Monitor} />
-                        <span>
-                            {t.dash.devices.useComputer.title} <span class="detail">{t.dash.devices.useComputer.body}</span>
-                        </span>
-                    </p>
-                )}
-                {!readOnly && (
+                {(
                     <>
                         <form class="inline add" onSubmit={add}>
                             <input name="name" placeholder={t.dash.devices.namePlaceholder} maxlength={DEVICE_NAME_MAX} required />
@@ -156,7 +144,7 @@ export function Devices() {
                     </ul>
                 )}
             </div>
-            <Pairing device={readOnly ? null : pairing} onClose={() => setPairing(null)} />
+            <Pairing device={pairing} onClose={() => setPairing(null)} />
         </>
     )
 }

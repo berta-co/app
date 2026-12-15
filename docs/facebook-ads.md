@@ -125,6 +125,15 @@ Steps 1 to 3 were done on 2026-11-28; check with 4 and 5 after the deploy.
    (`doctl apps logs <app-id> meta`) and Events Manager; if the copied token does not decrypt there, set it again on the
    job in the console.
 
+## Naming
+
+Lowercase, hyphens inside a name, so the same string works as `utm_campaign`.
+
+- **Campaign**: `<region>-<lang>-<YYYY>-<MM>`: `region` is an ISO country code (`br`, `in`, `my`) or an area (`latam`), `lang` is the ad language (`en`, `es`, `pt`, `he`), the date is the launch month. Examples: `in-en-2026-12`, `latam-es-2026-12`. The name says who sees it and in what language, never the goal or the step (`in` always means India, not "onboarding").
+- **Ad set**: `<region> - <devices> - <optimizes for>`, spaces around the dashes, the last part only when the event isn't the campaign's default. Example: `latam - all devices - onboarding`.
+- **Ad**: `<theme>-<lang>-<format>`: `birthday-es-image`, `general-en-video`.
+- `utm_campaign` is the campaign name, character for character. Renaming a live campaign doesn't change the links of existing ads.
+
 ## Preparing the ads
 
 - **Destination**: `https://berta.co/he` or `/en` (the page in the ad's language), with

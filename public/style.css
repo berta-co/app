@@ -410,10 +410,6 @@ select { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: v
 .live-notice.blocked button { display: none; }
 
 /* phones: some tabs only display (src/client/read-only.ts) */
-.readonly-notice { margin: 0; padding: .65rem 1rem; font-size: .875rem; font-weight: 600; background: #eef4ff; border: 1px solid #7ea2e0; border-radius: var(--radius); }
-.use-computer { display: flex; align-items: flex-start; gap: .6rem; margin-block-end: .75rem; font-size: 1rem; }
-.use-computer .icon { flex: none; margin-block-start: .15rem; }
-.use-computer .detail { display: block; font-weight: 400; font-size: .875rem; }
 .contact.read { grid-template-columns: minmax(0, 1fr) auto; padding-block: .5rem; }
 
 /* Permanent notice while sent messages end with the footer */

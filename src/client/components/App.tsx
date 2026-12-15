@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "hono/jsx/dom"
-import { useReadOnly } from "../read-only"
 import { switchHref, tr } from "../i18n"
 import { env } from "../env"
 import { stores } from "../stores"
@@ -66,9 +65,6 @@ export function App() {
     return <Shell />
 }
 
-/** The tabs a phone can change too: what it takes to get a first message scheduled. */
-const PHONE_TABS: readonly string[] = ["contacts", "templates", "scheduling"]
-
 function Shell() {
     const t = tr()
     const hash = useHash()
@@ -76,7 +72,6 @@ function Shell() {
     const label = t.dash.tabs[tab]
     useEffect(() => void (document.title = t.pageTitle(label)), [label])
     const credits = stores.credits.use().data
-    const readOnly = useReadOnly()
     const Body = BODIES[tab] as (() => any) | undefined
     return (
         <>
@@ -117,9 +112,7 @@ function Shell() {
                                 ))}
                             </ul>
                         </details>
-                    }>
-                        {readOnly && !PHONE_TABS.includes(tab) && <p class="readonly-notice" role="note">{t.dash.readOnly}</p>}
-                    </LiveControls>
+                    } />
                     <FooterNotice />
                     <section id={tab} class="tab">
                         <header class="tab-head">

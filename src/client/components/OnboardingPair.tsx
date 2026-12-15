@@ -62,7 +62,7 @@ export function OnboardingPair({ api, state, onAdvance }: OnboardingProps) {
 type Phase = "phone" | "asking" | "code"
 
 /** The phone number, then the code in groups of four while the status is polled until WhatsApp links. */
-function CodePairing({ api, deviceId, phone: known, onPaired }: { api: OnboardingApi; deviceId: number; phone: string | null; onPaired: () => void }) {
+export function CodePairing({ api, deviceId, phone: known, onPaired }: { api: OnboardingApi; deviceId: number; phone: string | null; onPaired: () => void }) {
     const t = tr().dash.onboarding.pair
     const [phone, setPhone] = useState(known ? `+${known}` : "")
     const [phase, setPhase] = useState<Phase>("phone")

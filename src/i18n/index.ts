@@ -440,7 +440,6 @@ export interface Translation {
         signOut: string
         lowCredits: string
         /** Shown on phones, on the tabs that only display there (src/client/read-only.ts). */
-        readOnly: string
         status: {
             aria: string
             messages: string
@@ -695,7 +694,6 @@ export interface Translation {
             testNotPaired: string
             testFailed: string
             /** On a phone, while no device is paired: pairing needs another screen to show the QR code. */
-            useComputer: { title: string; body: string }
             /** The WhatsApp message the test button sends to the device's own number: confirms the pairing and says what to do next. */
             testMessage(deviceName: string): string
             namePlaceholder: string
