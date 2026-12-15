@@ -25,6 +25,10 @@ slideshow in `src/walkthroughs.ts`: a new language adds its imports there. Its f
 placeholders (the dev server needs every file), so run **every** script for it. Right-to-left is handled by the engine
 (typed text and arrows). **After changing a script or the UI, rerun it for every language.**
 
+## Phones
+
+`--mobile` records the script on a phone (390x844, touch, so the dashboard has its phone layout and pairs by link code) into `public/walkthrough/mobile/[<lang>/]<id>/`. A step with `only: desktop` or `only: mobile` belongs to one recording (pairing: the computer scans a QR code, the phone types a number and a link code; the worker's answers are made by the engine). Scripts with hand-taken screenshots (chatgpt) are computer only. The guide puts both recordings in the page and the stylesheet shows the phone's to phones (`.for-computer` / `.for-phone`, the `PHONE_QUERY` of `src/client/onboarding-api.ts`); blog posts and videos use the computer's. **After a UI change rerun every script in every language, with and without `--mobile`.**
+
 ## In blog posts
 
 A post (`docs/blog-migration.md`) names a walkthrough in its `post.json` and a slide by its step `id`. Publishing copies

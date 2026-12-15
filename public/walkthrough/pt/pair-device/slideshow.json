@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "add",
-      "image": "baBXprZnDD6i4P6O.avif",
+      "image": "i1RxBVAjKIiJxHb5.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Na aba Configuração, dê um nome ao dispositivo e aperte Adicionar.",
@@ -86,7 +86,7 @@
     },
     {
       "id": "pair",
-      "image": "LNKIJhWxqIhDnUxI.avif",
+      "image": "oTGpioMJEuU5tlz8.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Aperte Conectar ao lado do novo dispositivo.",
@@ -120,7 +120,7 @@
     },
     {
       "id": "scan",
-      "image": "3aNoZoiWzPT3mb60.avif",
+      "image": "IkGfOFGKYWDaOoeG.avif",
       "width": 2560,
       "height": 1600,
       "alt": "No WhatsApp do celular, abra Dispositivos conectados, toque em Conectar dispositivo e escaneie o código QR. O app Câmera não serve.",
@@ -132,7 +132,7 @@
           "duration": 1400,
           "center": [
             0.5001,
-            0.2434
+            0.3025
           ],
           "zoom": 2.0045
         },
@@ -142,7 +142,7 @@
           "duration": 800,
           "box": [
             0.3938,
-            0.0734,
+            0.1325,
             0.2125,
             0.34
           ],
@@ -154,7 +154,7 @@
           "duration": 1400,
           "center": [
             0.5,
-            0.6429
+            0.6345
           ],
           "zoom": 2.0731
         }
@@ -162,7 +162,7 @@
     },
     {
       "id": "done",
-      "image": "5vZClAKHQ5uwigmJ.avif",
+      "image": "axEf8kN5IBKR4o4g.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Pronto. O dispositivo está conectado e pode enviar suas mensagens.",

@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "who",
-      "image": "Fg7VrufrMp4RQJQJ.avif",
+      "image": "3XZ46OXC8RZEOJzT.avif",
       "width": 2560,
       "height": 1600,
       "alt": "In the Scheduling tab give the schedule a title and choose the template, the contact (or switch to a group) and the paired device that sends it.",
@@ -15,7 +15,7 @@
           "duration": 1400,
           "center": [
             0.0997,
-            0.3166
+            0.3672
           ],
           "zoom": 2.3377
         },
@@ -25,7 +25,7 @@
           "duration": 800,
           "box": [
             0.0094,
-            0.2925,
+            0.3431,
             0.1805,
             0.0481
           ],
@@ -84,7 +84,7 @@
     },
     {
       "id": "when",
-      "image": "9LwHya4MqSup7YgL.avif",
+      "image": "gQrAvDuOO6d4uZ21.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Choose how often to send (once, or every few days, weeks, months or years) and when. A birthday is sent every year on its date. Set a count to stop after that many messages, or leave it empty to keep going.",
@@ -160,7 +160,7 @@
     },
     {
       "id": "add",
-      "image": "Or8AylPFpdHDIWnH.avif",
+      "image": "btI3VBb2oWyKOZZt.avif",
       "width": 2560,
       "height": 1600,
       "alt": "The form shows when the first message goes out, in your timezone. Click Add.",
@@ -216,7 +216,7 @@
     },
     {
       "id": "done",
-      "image": "hySXxX528azg2cBD.avif",
+      "image": "M8D6eFsDbFluCCKi.avif",
       "width": 2560,
       "height": 1600,
       "alt": "The schedule appears below with a preview of its message, colored by how often it repeats. You can pause, edit or delete it.",

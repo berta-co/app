@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "who",
-      "image": "BwvVApQhCi7NnI9k.avif",
+      "image": "67R1WzZ1dZtA0wcc.avif",
       "width": 2560,
       "height": 1600,
       "alt": "En la pestaña Programación, ponle un Título a la programación y elige la Plantilla, el Contacto (o cambia a Grupo) y el Dispositivo vinculado que envía.",
@@ -15,7 +15,7 @@
           "duration": 1400,
           "center": [
             0.0997,
-            0.3166
+            0.3672
           ],
           "zoom": 2.3377
         },
@@ -25,7 +25,7 @@
           "duration": 800,
           "box": [
             0.0094,
-            0.2925,
+            0.3431,
             0.1805,
             0.0481
           ],
@@ -84,7 +84,7 @@
     },
     {
       "id": "when",
-      "image": "35SAdWfEp7CHIlfY.avif",
+      "image": "HOSUR5nB5ohwxYOl.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Elige cada cuánto se envía (una vez, o cada cierto número de días, semanas, meses o años) y cuándo. Una felicitación de cumpleaños se envía cada año en su fecha. Indica un número de Veces para detenerla después de esa cantidad de mensajes, o déjalo vacío para que continúe.",
@@ -160,7 +160,7 @@
     },
     {
       "id": "add",
-      "image": "svFN3p6Jjzaf41c4.avif",
+      "image": "dEP37HbIRLf7ZSrj.avif",
       "width": 2560,
       "height": 1600,
       "alt": "El formulario muestra cuándo saldrá el primer mensaje, en tu zona horaria. Presiona Agregar.",
@@ -216,7 +216,7 @@
     },
     {
       "id": "done",
-      "image": "DUAkC7KvbMijhUwn.avif",
+      "image": "xeZLeVr1fvA0Ew3h.avif",
       "width": 2560,
       "height": 1600,
       "alt": "La programación aparece abajo con una vista previa de su mensaje, con un color según cada cuánto se repite. Puedes pausarla, editarla o eliminarla.",

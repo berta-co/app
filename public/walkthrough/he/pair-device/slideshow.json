@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "add",
-      "image": "LZVomh1UX4jCMyKt.avif",
+      "image": "kAMfPrMpr14i77UQ.avif",
       "width": 2560,
       "height": 1600,
       "alt": "בלשונית הגדרות נותנים למכשיר שם ולוחצים על הוספה.",
@@ -87,7 +87,7 @@
     },
     {
       "id": "pair",
-      "image": "mhaF6p5wu01s4xv9.avif",
+      "image": "spm6OPl1aNqLgOx4.avif",
       "width": 2560,
       "height": 1600,
       "alt": "לוחצים על צימוד ליד המכשיר החדש.",
@@ -121,7 +121,7 @@
     },
     {
       "id": "scan",
-      "image": "9Y3o3garC6Qne2CK.avif",
+      "image": "rBuGqU8PqfYKqzjw.avif",
       "width": 2560,
       "height": 1600,
       "alt": "בוואטסאפ בטלפון פותחים מכשירים מקושרים, מקישים על קישור מכשיר וסורקים את קוד ה-QR. אפליקציית המצלמה לא תעבוד.",
@@ -133,7 +133,7 @@
           "duration": 1400,
           "center": [
             0.5001,
-            0.2716
+            0.3147
           ],
           "zoom": 2.0045
         },
@@ -143,7 +143,7 @@
           "duration": 800,
           "box": [
             0.3938,
-            0.1016,
+            0.1447,
             0.2125,
             0.34
           ],
@@ -155,7 +155,7 @@
           "duration": 1400,
           "center": [
             0.5,
-            0.6428
+            0.6184
           ],
           "zoom": 2.0731
         }
@@ -163,7 +163,7 @@
     },
     {
       "id": "done",
-      "image": "ShUZrAsX3KtFB0Wa.avif",
+      "image": "HUp5ZgNUVozkrCbb.avif",
       "width": 2560,
       "height": 1600,
       "alt": "זהו. המכשיר מצומד ומוכן לשלוח את ההודעות שלכם.",

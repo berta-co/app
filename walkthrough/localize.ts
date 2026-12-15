@@ -49,9 +49,9 @@ export function localize(script: Script, lang: Lang, strings?: Strings): Script 
     return strings!.phone ? (JSON.parse(JSON.stringify(out).replaceAll(PHONE, strings!.phone)) as Script) : out
 }
 
-/** Where a script's slideshow is written: English in the script's folder, another language in `<lang>/` beside it. */
-export function outFolder({ id, out }: Pick<Script, "id" | "out">, lang: Lang): string {
-    const english = out ?? `public/walkthrough/${id}`
+/** Where a script's slideshow is written: English in the script's folder, another language in `<lang>/` beside it; the phone's recording under `mobile/`. */
+export function outFolder({ id, out }: Pick<Script, "id" | "out">, lang: Lang, mobile = false): string {
+    const english = mobile ? `public/walkthrough/mobile/${id}` : (out ?? `public/walkthrough/${id}`)
     if (lang === "en") return english
     const at = english.lastIndexOf("/")
     return `${english.slice(0, at)}/${lang}${english.slice(at)}`

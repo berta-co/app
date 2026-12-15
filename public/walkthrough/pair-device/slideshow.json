@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "add",
-      "image": "5XEoZB8afzNroAhl.avif",
+      "image": "kCUw35kjeGaoZu6p.avif",
       "width": 2560,
       "height": 1600,
       "alt": "In the Setup tab give the device a name and click Add.",
@@ -86,7 +86,7 @@
     },
     {
       "id": "pair",
-      "image": "G5RMuZG4gFQa8n0Y.avif",
+      "image": "fwCF7Z3dz5WSTcpA.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Click Pair on the new device.",
@@ -120,7 +120,7 @@
     },
     {
       "id": "scan",
-      "image": "AQaWHhOwm3OUe6kH.avif",
+      "image": "rknVcTF9Wo8XKdDI.avif",
       "width": 2560,
       "height": 1600,
       "alt": "In WhatsApp on your phone open Linked devices, tap Link a device and scan the QR code. The Camera app won't work.",
@@ -132,7 +132,7 @@
           "duration": 1400,
           "center": [
             0.5001,
-            0.2716
+            0.3147
           ],
           "zoom": 2.0045
         },
@@ -142,7 +142,7 @@
           "duration": 800,
           "box": [
             0.3938,
-            0.1016,
+            0.1447,
             0.2125,
             0.34
           ],
@@ -154,7 +154,7 @@
           "duration": 1400,
           "center": [
             0.5,
-            0.6428
+            0.6184
           ],
           "zoom": 2.0731
         }
@@ -162,7 +162,7 @@
     },
     {
       "id": "done",
-      "image": "yROlD4MxV51qH8BW.avif",
+      "image": "k3BKgjpkzyaAI6s5.avif",
       "width": 2560,
       "height": 1600,
       "alt": "That's it. The device is paired and ready to send your messages.",

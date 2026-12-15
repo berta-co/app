@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "fill",
-      "image": "QV5uJFF97XUurI4S.avif",
+      "image": "E9jFg7uT6TRaCAqD.avif",
       "width": 2560,
       "height": 1600,
       "alt": "Na aba Contatos, preencha Nome, Sobrenome (opcional) e Telefone com o código do país e aperte Adicionar.",
@@ -15,7 +15,7 @@
           "duration": 1400,
           "center": [
             0.0997,
-            0.1647
+            0.2154
           ],
           "zoom": 2.3377
         },
@@ -25,7 +25,7 @@
           "duration": 800,
           "box": [
             0.0094,
-            0.1406,
+            0.1913,
             0.1805,
             0.0481
           ],
@@ -140,7 +140,7 @@
     },
     {
       "id": "done",
-      "image": "NSOPqt4tXZgxMr4d.avif",
+      "image": "QTGBs16IdKpMRDzS.avif",
       "width": 2560,
       "height": 1600,
       "alt": "O contato é salvo e aparece na lista abaixo.",

@@ -1,0 +1,247 @@
+{
+  "title": "Pair your WhatsApp",
+  "slides": [
+    {
+      "id": "add",
+      "image": "ovRW98QkVv1SHTv2.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "In the Setup tab give the device a name and click Add.",
+      "caption": "In the <b>Setup</b> tab give the device a <b>name</b> and click <b>Add</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.0872,
+            0.0972
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0308,
+            0.0758,
+            0.1128,
+            0.0427
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.4122,
+            0.6436
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 560,
+          "text": "My phone",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "box": [
+            0.0513,
+            0.6196,
+            0.7217,
+            0.048
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5560,
+          "duration": 1400,
+          "center": [
+            0.8711,
+            0.6436
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 7160,
+          "duration": 800,
+          "from": [
+            0.7035,
+            0.5196
+          ],
+          "to": [
+            0.7935,
+            0.6196
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "image": "5uVct2GsgAMuBtVB.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Click Pair on the new device.",
+      "caption": "Click <b>Pair</b> on the new device.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.7489,
+            0.8567
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.5985,
+            0.7377
+          ],
+          "to": [
+            0.6885,
+            0.8377
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "number",
+      "image": "P5GXJjpEz2eRliCm.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Type the phone number of the WhatsApp you are pairing and tap Get a link code.",
+      "caption": "Type the <b>phone number</b> of the WhatsApp you are pairing and tap <b>Get a link code</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.4508
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 1900,
+          "duration": 910,
+          "text": "+972509876543",
+          "size": 0.04615,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "600",
+          "inset": 0.03744,
+          "box": [
+            0.1141,
+            0.4223,
+            0.7718,
+            0.0569
+          ]
+        },
+        {
+          "type": "view",
+          "at": 3160,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5212
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "arrow",
+          "at": 4760,
+          "duration": 800,
+          "from": [
+            0.0241,
+            0.3981
+          ],
+          "to": [
+            0.1141,
+            0.4981
+          ],
+          "seed": 22
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "image": "j1iSVAdS2T0Bsgmr.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "In WhatsApp open Linked devices, tap Link a device, tap Link with phone number instead and type this code.",
+      "caption": "In <b>WhatsApp</b> open <b>Linked devices</b>, tap <b>Link a device</b>, tap <b>Link with phone number instead</b> and type this <b>code</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.268
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.1141,
+            0.2275,
+            0.7718,
+            0.0809
+          ],
+          "seed": 28
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "PbHqPfhP3ol47E67.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "That's it. The device is paired and ready to send your messages.",
+      "caption": "That's it. The device is <b>paired</b> and ready to send your messages.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.7499
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.7067,
+            0.8974,
+            0.0863
+          ],
+          "seed": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "title": "Agendar uma mensagem",
+  "slides": [
+    {
+      "id": "who",
+      "image": "nDyUZMgN23U2bqQ4.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Na aba Agendamentos, dê um Título e escolha o Modelo, o Contato (ou mude para Grupo) e o Dispositivo conectado que envia.",
+      "caption": "Na aba <b>Agendamentos</b>, dê um <b>Título</b> e escolha o <b>Modelo</b>, o <b>Contato</b> (ou mude para <b>Grupo</b>) e o <b>Dispositivo</b> conectado que envia.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.559,
+            0.0261
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.5026,
+            0.0047,
+            0.1128,
+            0.0427
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.1329
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 1260,
+          "text": "Aniversário da Ana",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "box": [
+            0.0513,
+            0.1082,
+            0.8974,
+            0.0493
+          ]
+        },
+        {
+          "type": "view",
+          "at": 6260,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.3041
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 7860,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.1745,
+            0.8974,
+            0.2593
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "image": "K1VavD28CHlqt2G4.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Escolha a frequência (uma vez, ou a cada tantos dias, semanas, meses ou anos) e quando. Um parabéns de aniversário sai todo ano na data. Defina Quantas vezes para parar depois desse número de mensagens, ou deixe em branco para continuar.",
+      "caption": "Escolha a <b>frequência</b> (uma vez, ou a cada tantos dias, semanas, meses ou anos) e <b>quando</b>. Um parabéns de aniversário sai <b>todo ano</b> na data. Defina <b>Quantas vezes</b> para parar depois desse número de mensagens, ou deixe em branco para continuar.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5034
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.4787,
+            0.8974,
+            0.0493
+          ],
+          "seed": 14
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6092
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 4650,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.5422,
+            0.8974,
+            0.134
+          ],
+          "seed": 15
+        },
+        {
+          "type": "view",
+          "at": 5800,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.729
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 7400,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.6904,
+            0.8974,
+            0.0771
+          ],
+          "seed": 16
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "image": "K1VavD28CHlqt2G4.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "O formulário mostra quando sai a primeira mensagem, no seu fuso horário. Aperte Adicionar.",
+      "caption": "O formulário mostra quando sai a <b>primeira mensagem</b>, no seu fuso horário. Aperte <b>Adicionar</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.495,
+            0.8834
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.8561,
+            0.8873,
+            0.0545
+          ],
+          "seed": 21
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.1765,
+            0.9539
+          ],
+          "zoom": 1.7149
+        },
+        {
+          "type": "arrow",
+          "at": 4650,
+          "duration": 800,
+          "from": [
+            0.01,
+            0.8308
+          ],
+          "to": [
+            0.0513,
+            0.9308
+          ],
+          "seed": 22
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "2hp1UUVgyOvoKOaq.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "O agendamento aparece abaixo com a prévia da mensagem, colorido conforme a frequência. Você pode pausar, editar ou excluir.",
+      "caption": "O agendamento aparece abaixo com a prévia da mensagem, colorido conforme a frequência. Você pode <b>pausar</b>, editar ou excluir.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6655
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.4705,
+            0.8974,
+            0.39
+          ],
+          "seed": 28
+        }
+      ]
+    }
+  ]
+}

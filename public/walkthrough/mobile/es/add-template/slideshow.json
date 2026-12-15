@@ -1,0 +1,203 @@
+{
+  "title": "Crear una plantilla de mensaje",
+  "slides": [
+    {
+      "id": "fill",
+      "image": "0aKS7KLB1cWjNwAX.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "En la pestaña Plantillas, ponle un Nombre a la plantilla, escribe el Mensaje y presiona Agregar. Las variables como {{first_name}} se completan para cada contacto.",
+      "caption": "En la pestaña <b>Plantillas</b>, ponle un <b>Nombre</b> a la plantilla, escribe el <b>Mensaje</b> y presiona <b>Agregar</b>. Las <b>variables</b> como <code>{{first_name}}</code> se completan para cada contacto.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.441,
+            0.0972
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3846,
+            0.0758,
+            0.1128,
+            0.0427
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.9479
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 4650,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.8297,
+            0.8974,
+            0.2364
+          ],
+          "seed": 8
+        },
+        {
+          "type": "view",
+          "at": 5800,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 7400,
+          "duration": 700,
+          "text": "Cumpleaños",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "box": [
+            0.0513,
+            0.476,
+            0.8974,
+            0.048
+          ]
+        },
+        {
+          "type": "view",
+          "at": 8450,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6011
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 10050,
+          "duration": 2380,
+          "text": "¡Feliz cumpleaños, {{first_name}}!",
+          "size": 0.04103,
+          "color": "rgb(0, 0, 0)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03333,
+          "box": [
+            0.0513,
+            0.5442,
+            0.8974,
+            0.0284
+          ]
+        },
+        {
+          "type": "view",
+          "at": 12780,
+          "duration": 1400,
+          "center": [
+            0.1644,
+            0.7782
+          ],
+          "zoom": 1.89
+        },
+        {
+          "type": "arrow",
+          "at": 14380,
+          "duration": 800,
+          "from": [
+            0.01,
+            0.6551
+          ],
+          "to": [
+            0.0513,
+            0.7551
+          ],
+          "seed": 11
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "image": "SLducZVBlznYdhTP.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Para enviar una imagen con el mensaje, presiona Agregar imagen y elige un archivo (JPEG, PNG o WebP, de hasta 1 MB y 1024 px por lado).",
+      "caption": "Para enviar una imagen con el mensaje, presiona <b>Agregar imagen</b> y elige un archivo (JPEG, PNG o WebP, de hasta 1 MB y 1024 px por lado).",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.2409,
+            1.2194
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.01,
+            0.99
+          ],
+          "to": [
+            0.0846,
+            1.2004
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "vNIxUgPNXPdlQ5IE.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "La imagen se envía con el texto como pie de foto. Puedes cambiarla o eliminarla.",
+      "caption": "La imagen se envía con el texto como pie de foto. Puedes <b>cambiarla</b> o eliminarla.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6515
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.4429,
+            0.8974,
+            0.4171
+          ],
+          "seed": 21
+        }
+      ]
+    }
+  ]
+}

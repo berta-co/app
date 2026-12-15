@@ -1,0 +1,203 @@
+{
+  "title": "Create a message template",
+  "slides": [
+    {
+      "id": "fill",
+      "image": "oeBcbjXrHzC2CRUh.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "In the Templates tab give the template a label, write the message and click Add. Placeholders such as {{first_name}} are filled in for each contact.",
+      "caption": "In the <b>Templates</b> tab give the template a <b>label</b>, write the <b>message</b> and click <b>Add</b>. <b>Placeholders</b> such as <code>{{first_name}}</code> are filled in for each contact.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.441,
+            0.0972
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3846,
+            0.0758,
+            0.1128,
+            0.0427
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.9361
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 4650,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.8297,
+            0.8974,
+            0.2127
+          ],
+          "seed": 8
+        },
+        {
+          "type": "view",
+          "at": 5800,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 7400,
+          "duration": 560,
+          "text": "Birthday",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "box": [
+            0.0513,
+            0.476,
+            0.8974,
+            0.048
+          ]
+        },
+        {
+          "type": "view",
+          "at": 8310,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6011
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 9910,
+          "duration": 2100,
+          "text": "Happy birthday {{first_name}}!",
+          "size": 0.04103,
+          "color": "rgb(0, 0, 0)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03333,
+          "box": [
+            0.0513,
+            0.5442,
+            0.8974,
+            0.0284
+          ]
+        },
+        {
+          "type": "view",
+          "at": 12360,
+          "duration": 1400,
+          "center": [
+            0.1289,
+            0.7782
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 13960,
+          "duration": 800,
+          "from": [
+            0.01,
+            0.6551
+          ],
+          "to": [
+            0.0513,
+            0.7551
+          ],
+          "seed": 11
+        }
+      ]
+    },
+    {
+      "id": "image",
+      "image": "YQHjXTrwYg9jkSUx.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "To send a picture with the message, click Add image and choose a file (JPEG, PNG or WebP, up to 1 MB and 1024 px per side).",
+      "caption": "To send a picture with the message, click <b>Add image</b> and choose a file (JPEG, PNG or WebP, up to 1 MB and 1024 px per side).",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.1988,
+            1.1957
+          ],
+          "zoom": 1.8719
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.01,
+            0.99
+          ],
+          "to": [
+            0.0846,
+            1.1767
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "mxtcbN3tRYCSalMe.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "The picture is sent with the text as its caption. You can replace or delete it.",
+      "caption": "The picture is sent with the text as its caption. You can <b>replace</b> or delete it.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6515
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.4429,
+            0.8974,
+            0.4171
+          ],
+          "seed": 21
+        }
+      ]
+    }
+  ]
+}

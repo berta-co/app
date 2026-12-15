@@ -1,0 +1,248 @@
+{
+  "title": "צימוד הוואטסאפ",
+  "slides": [
+    {
+      "id": "add",
+      "image": "Pq9zBbJPeXG9465L.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "בלשונית הגדרות נותנים למכשיר שם ולוחצים על הוספה.",
+      "caption": "בלשונית <b>הגדרות</b> נותנים למכשיר <b>שם</b> ולוחצים על <b>הוספה</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.9128,
+            0.0972
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.8564,
+            0.0758,
+            0.1128,
+            0.0427
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.6038,
+            0.6187
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 700,
+          "text": "הטלפון שלי",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "rtl": true,
+          "box": [
+            0.2589,
+            0.5947,
+            0.6898,
+            0.048
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5700,
+          "duration": 1400,
+          "center": [
+            0.1448,
+            0.6187
+          ],
+          "zoom": 2.2602
+        },
+        {
+          "type": "arrow",
+          "at": 7300,
+          "duration": 800,
+          "from": [
+            0.3284,
+            0.4947
+          ],
+          "to": [
+            0.2384,
+            0.5947
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "image": "OETCXHx3w3KISA8k.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "לוחצים על צימוד ליד המכשיר החדש.",
+      "caption": "לוחצים על <b>צימוד</b> ליד המכשיר החדש.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.2596,
+            0.8318
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.4184,
+            0.7128
+          ],
+          "to": [
+            0.3284,
+            0.8128
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "number",
+      "image": "Vc9PaMpBEF8Azg5H.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "מקלידים את מספר הטלפון של הוואטסאפ שמצמדים ולוחצים על קבלת קוד קישור.",
+      "caption": "מקלידים את <b>מספר הטלפון</b> של הוואטסאפ שמצמדים ולוחצים על <b>קבלת קוד קישור</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.4508
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 1900,
+          "duration": 910,
+          "text": "+972509876543",
+          "size": 0.04615,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "600",
+          "inset": 0.03744,
+          "box": [
+            0.1141,
+            0.4223,
+            0.7718,
+            0.0569
+          ]
+        },
+        {
+          "type": "view",
+          "at": 3160,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5212
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "arrow",
+          "at": 4760,
+          "duration": 800,
+          "from": [
+            0.9759,
+            0.3981
+          ],
+          "to": [
+            0.8859,
+            0.4981
+          ],
+          "seed": 22
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "image": "Av2e1JsDjrpR8lML.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "בוואטסאפ פותחים מכשירים מקושרים, מקישים על קישור מכשיר, על קישור באמצעות מספר טלפון במקום זאת ומקלידים את הקוד.",
+      "caption": "ב<b>וואטסאפ</b> פותחים <b>מכשירים מקושרים</b>, מקישים על <b>קישור מכשיר</b>, על <b>קישור באמצעות מספר טלפון במקום זאת</b> ומקלידים את <b>הקוד</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.268
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.1141,
+            0.2275,
+            0.7718,
+            0.0809
+          ],
+          "seed": 28
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "LK9J7fdL8nU4ztxZ.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "זהו. המכשיר מצומד ומוכן לשלוח את ההודעות שלכם.",
+      "caption": "זהו. המכשיר <b>מצומד</b> ומוכן לשלוח את ההודעות שלכם.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.725
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.6818,
+            0.8974,
+            0.0863
+          ],
+          "seed": 35
+        }
+      ]
+    }
+  ]
+}

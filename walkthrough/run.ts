@@ -1,4 +1,4 @@
-// bun walkthrough/run.ts walkthrough/scripts/add-contact.yml [out-dir] [--lang he]
+// bun walkthrough/run.ts walkthrough/scripts/add-contact.yml [out-dir] [--lang he] [--mobile]
 // The engine: reads a walkthrough script (a .yml, see walkthrough/README.md), runs it with Playwright against a local dev
 // server and a throwaway PostgreSQL (logged in with a signed dummy cookie, no Google), and writes ONE folder (default
 // public/walkthrough/<id>) with the AVIF screenshots and slideshow.json, the file the SlideShow component reads
@@ -28,6 +28,8 @@ type Step = {
     caption: string;
     /** Alt text of the screenshot (default: the caption without markup). */
     alt?: string;
+    /** Only in the recording for this device (default: both): the steps of a phone differ, e.g. pairing by link code. */
+    only?: "desktop" | "mobile";
     /** Page to open first (path on the dev server). */
     url?: string;
     /** Selector to wait for before the screenshot. */
@@ -70,15 +72,23 @@ const perform = async (page: { locator: (s: string) => any }, a: Action) => {
 };
 
 const args = process.argv.slice(2);
+const mobileFlag = args.indexOf("--mobile");
+const mobile = mobileFlag >= 0;
+if (mobile) args.splice(mobileFlag, 1);
 const flag = args.indexOf("--lang");
 const lang = flag < 0 ? "en" : args.splice(flag, 2)[1];
 const [scriptPath, outArg] = args;
-if (!scriptPath || !isLang(lang)) throw new Error(`usage: bun walkthrough/run.ts <script.yml> [out-dir] [--lang ${LANGS.join("|")}]`);
+if (!scriptPath || !isLang(lang)) throw new Error(`usage: bun walkthrough/run.ts <script.yml> [out-dir] [--lang ${LANGS.join("|")}] [--mobile]`);
 const words = lang === "en" ? undefined : (Bun.YAML.parse(await Bun.file(`${import.meta.dir}/i18n/${lang}.yml`).text()) as Strings);
 const script = localize(Bun.YAML.parse(await Bun.file(scriptPath).text()) as Script, lang, words);
+if (mobile) {
+    if (script.out) throw new Error(`${script.id}: hand-taken screenshots are desktop only`);
+    script.steps = script.steps.filter((s) => s.only !== "desktop");
+} else script.steps = script.steps.filter((s) => s.only !== "mobile");
 const { dir, locale } = langs[lang];
-const out = outArg ?? resolve(root, outFolder(script, lang));
-const viewport = script.viewport ?? { width: 1280, height: 800 };
+const out = outArg ?? resolve(root, outFolder(script, lang, mobile));
+// A phone: a narrow touch screen (so the dashboard is in its phone layout and pairs by link code).
+const viewport = mobile ? { width: 390, height: 844 } : (script.viewport ?? { width: 1280, height: 800 });
 const scale = 2;
 
 // Hand-taken screenshots are checked before anything starts, all problems at once.
@@ -105,11 +115,14 @@ if (problems.length) {
 // The dev server imports every language's slideshows (src/walkthroughs.ts), so it cannot start while one is missing: a new
 // language starts as copies of the English folders, each replaced by its script's run (src/walkthroughs.test.tsx fails on
 // a copy that is left).
-if (lang !== "en") {
-    for (const file of new Bun.Glob("*.yml").scanSync(`${import.meta.dir}/scripts`)) {
-        const other = Bun.YAML.parse(await Bun.file(`${import.meta.dir}/scripts/${file}`).text()) as Script;
-        const folder = resolve(root, outFolder(other, lang));
-        if (!(await Bun.file(`${folder}/slideshow.json`).exists())) await cp(resolve(root, outFolder(other, "en")), folder, { recursive: true });
+// The phone's recordings (public/walkthrough/mobile/) start as copies of the computer's the same way.
+for (const file of new Bun.Glob("*.yml").scanSync(`${import.meta.dir}/scripts`)) {
+    const other = Bun.YAML.parse(await Bun.file(`${import.meta.dir}/scripts/${file}`).text()) as Script;
+    for (const l of LANGS) {
+        for (const phone of other.out ? [false] : [false, true]) {
+            const folder = resolve(root, outFolder(other, l, phone));
+            if (!(await Bun.file(`${folder}/slideshow.json`).exists())) await cp(resolve(root, outFolder(other, l)), folder, { recursive: true });
+        }
     }
 }
 
@@ -149,7 +162,7 @@ try {
         // Chrome's own widgets (date and time fields) follow the browser's language, not the page's.
         ...(lang !== "en" && { args: [`--lang=${locale}`], env: { ...process.env, LANGUAGE: locale } }),
     });
-    const context = await browser.newContext({ viewport, locale: lang === "en" ? "en-US" : locale, deviceScaleFactor: scale, ...(words?.timezone && { timezoneId: words.timezone }) });
+    const context = await browser.newContext({ viewport, ...(mobile && { isMobile: true, hasTouch: true }), locale: lang === "en" ? "en-US" : locale, deviceScaleFactor: scale, ...(words?.timezone && { timezoneId: words.timezone }) });
     const cookie = sign(JSON.stringify({ timestamp: Date.now(), user_id: user.user_id }), secret);
     await context.addCookies([
         { name: "session", value: encodeURIComponent(cookie), url: base },
@@ -169,6 +182,12 @@ try {
         // The shape and length of a real code, so it looks like one, but it leads to the guide.
         pairing.send(JSON.stringify({ type: "qr", qr: `https://berta.co/${lang}/guide#${"example-pairing-code,".repeat(9)}` }));
     });
+    // A phone pairs by link code: the worker's answers are made here (a harmless code, never a real one).
+    let linked = false;
+    if (mobile) {
+        await context.route(/\/dash\/devices\/\d+\/pair-code/, (route) => route.fulfill({ json: { code: "WALK1234", expires_in: 160 } }));
+        await context.route(/\/dash\/devices\/\d+\/pairing/, (route) => route.fulfill({ json: { status: linked ? "paired" : "waiting" } }));
+    }
     const page = await context.newPage();
 
     // Everything is written next to `out` and swapped in at the end: a failed run keeps the previous walkthrough (which the
@@ -178,6 +197,12 @@ try {
     await mkdir(tmp, { recursive: true });
     // What the worker does after a scan: the device gets the number and the open dialog is told so.
     const pair = async (phone: string, step: string) => {
+        if (mobile) {
+            const { device_id: id } = await db.selectFrom("devices").select("device_id").where("paired", "=", false).orderBy("device_id", "desc").executeTakeFirstOrThrow();
+            await db.updateTable("devices").set({ phone_number: phone, paired: true }).where("device_id", "=", id).execute();
+            linked = true;
+            return;
+        }
         if (!pairing) throw new Error(`step ${step}: no pairing dialog was opened`);
         await db.updateTable("devices").set({ phone_number: phone, paired: true }).where("device_id", "=", pairing.device_id).execute();
         pairing.send(JSON.stringify({ type: "paired", device_id: pairing.device_id, phone_number: phone }));

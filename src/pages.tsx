@@ -10,7 +10,7 @@ import { PACKS } from "./billing";
 import { ADDON, BASE } from "./limits";
 import type { Child } from "hono/jsx";
 import { Slideshow } from "./slideshow";
-import { WALKTHROUGHS, type WalkthroughId } from "./walkthroughs";
+import { MOBILE_WALKTHROUGHS, WALKTHROUGHS, type WalkthroughId } from "./walkthroughs";
 import { LINK_VIDEO_URL } from "./link-video";
 import { LANGS, langs } from "./i18n/langs";
 import type { GuideSectionId, Lang, TabId } from "./i18n";
@@ -243,10 +243,21 @@ const ConnectRow = ({ lang }: { lang: Lang }) => (
     </div>
 );
 
-/** A walkthrough in the page's language; the guide text refers to it as {walkthrough:<id>} ({slideshow}: ChatGPT's). */
+/**
+ * A walkthrough in the page's language; the guide text refers to it as {walkthrough:<id>} ({slideshow}: ChatGPT's). With a
+ * recording made on a phone, both are in the page and the stylesheet shows the one for the device (the phone's query of
+ * `public/style.css`): the page is cached, so the server cannot choose, and the one hidden loads nothing.
+ */
 const Guided = ({ id, lang }: { id: WalkthroughId; lang: Lang }) => {
     const { data, base } = WALKTHROUGHS[lang][id];
-    return <Slideshow data={data} base={base} lang={lang} />;
+    const phone = id === "chatgpt" ? undefined : MOBILE_WALKTHROUGHS[lang][id];
+    if (!phone) return <Slideshow data={data} base={base} lang={lang} />;
+    return (
+        <>
+            <div class="for-computer"><Slideshow data={data} base={base} lang={lang} /></div>
+            <div class="for-phone"><Slideshow data={phone.data} base={phone.base} lang={lang} /></div>
+        </>
+    );
 };
 
 /** A guide text with its placeholders ({box:<id>}, {connect}, {slideshow}, {walkthrough:<id>}, {video}, {animation:<name>}) replaced by the components. */

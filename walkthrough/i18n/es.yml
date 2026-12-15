@@ -26,6 +26,8 @@ scripts:
     captions:
       add: En la pestaña <b>Configuración</b>, ponle un <b>nombre</b> al dispositivo y presiona <b>Agregar</b>.
       pair: Presiona <b>Vincular</b> junto al nuevo dispositivo.
+      number: Escribe el <b>número de teléfono</b> del WhatsApp que vas a vincular y toca <b>Obtener un código de vinculación</b>.
+      code: En <b>WhatsApp</b> abre <b>Dispositivos vinculados</b>, toca <b>Vincular un dispositivo</b>, <b>Vincular con el número de teléfono</b> y escribe este <b>código</b>.
       scan: En <b>WhatsApp</b>, en tu teléfono, abre <b>Dispositivos vinculados</b>, toca <b>Vincular un dispositivo</b> y escanea el <b>código QR</b>. La app Cámara no sirve para esto.
       done: Listo. El dispositivo está <b>vinculado</b> y puede enviar tus mensajes.
   schedule:

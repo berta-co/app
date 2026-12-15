@@ -1,0 +1,250 @@
+{
+  "title": "Programar un mensaje",
+  "slides": [
+    {
+      "id": "who",
+      "image": "iUYaulKwTpG2vY0M.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "En la pestaña Programación, ponle un Título a la programación y elige la Plantilla, el Contacto (o cambia a Grupo) y el Dispositivo vinculado que envía.",
+      "caption": "En la pestaña <b>Programación</b>, ponle un <b>Título</b> a la programación y elige la <b>Plantilla</b>, el <b>Contacto</b> (o cambia a <b>Grupo</b>) y el <b>Dispositivo</b> vinculado que envía.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.559,
+            0.0261
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.5026,
+            0.0047,
+            0.1128,
+            0.0427
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.147
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 1190,
+          "text": "Cumpleaños de Ana",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "box": [
+            0.0513,
+            0.1224,
+            0.8974,
+            0.0493
+          ]
+        },
+        {
+          "type": "view",
+          "at": 6190,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.3184
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 7790,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.1887,
+            0.8974,
+            0.2593
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "image": "F089xrGKOF5dyIBU.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Elige cada cuánto se envía (una vez, o cada cierto número de días, semanas, meses o años) y cuándo. Una felicitación de cumpleaños se envía cada año en su fecha. Indica un número de Veces para detenerla después de esa cantidad de mensajes, o déjalo vacío para que continúe.",
+      "caption": "Elige <b>cada cuánto</b> se envía (una vez, o cada cierto número de días, semanas, meses o años) y <b>cuándo</b>. Una felicitación de cumpleaños se envía <b>cada año</b> en su fecha. Indica un número de <b>Veces</b> para detenerla después de esa cantidad de mensajes, o déjalo vacío para que continúe.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5176
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.4929,
+            0.8974,
+            0.0493
+          ],
+          "seed": 14
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6234
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 4650,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.5564,
+            0.8974,
+            0.134
+          ],
+          "seed": 15
+        },
+        {
+          "type": "view",
+          "at": 5800,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.7432
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 7400,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.7046,
+            0.8974,
+            0.0771
+          ],
+          "seed": 16
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "image": "F089xrGKOF5dyIBU.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "El formulario muestra cuándo saldrá el primer mensaje, en tu zona horaria. Presiona Agregar.",
+      "caption": "El formulario muestra cuándo saldrá el <b>primer mensaje</b>, en tu zona horaria. Presiona <b>Agregar</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.6025,
+            0.8835
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3777,
+            0.8704,
+            0.4497,
+            0.0261
+          ],
+          "seed": 21
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.1644,
+            0.9397
+          ],
+          "zoom": 1.89
+        },
+        {
+          "type": "arrow",
+          "at": 4650,
+          "duration": 800,
+          "from": [
+            0.01,
+            0.8166
+          ],
+          "to": [
+            0.0513,
+            0.9166
+          ],
+          "seed": 22
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "pGH1PYo2R6GxEmFS.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "La programación aparece abajo con una vista previa de su mensaje, con un color según cada cuánto se repite. Puedes pausarla, editarla o eliminarla.",
+      "caption": "La programación aparece abajo con una vista previa de su mensaje, con un color según cada cuánto se repite. Puedes <b>pausarla</b>, editarla o eliminarla.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6655
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.4705,
+            0.8974,
+            0.39
+          ],
+          "seed": 28
+        }
+      ]
+    }
+  ]
+}

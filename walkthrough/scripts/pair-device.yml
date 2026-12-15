@@ -22,7 +22,25 @@ steps:
     action: click
     el: "li.device .actions button.pair-attention"
 
+  # A phone pairs by link code: its number, then the code typed into WhatsApp.
+  - id: number
+    only: mobile
+    caption: Type the <b>phone number</b> of the WhatsApp you are pairing and tap <b>Get a link code</b>.
+    wait: "dialog#pair input[name=phone]"
+    targets:
+      - { el: "dialog#pair input[name=phone]", type: "+972509876543" }
+      - { el: "dialog#pair button.onb-primary", mark: arrow }
+    action: click
+    el: "dialog#pair button.onb-primary"
+
+  - id: code
+    only: mobile
+    caption: In <b>WhatsApp</b> open <b>Linked devices</b>, tap <b>Link a device</b>, tap <b>Link with phone number instead</b> and type this <b>code</b>.
+    wait: "dialog#pair .onb-code"
+    targets: ["dialog#pair .onb-code"]
+
   - id: scan
+    only: desktop
     caption: In <b>WhatsApp</b> on your phone open <b>Linked devices</b>, tap <b>Link a device</b> and scan the <b>QR code</b>. The Camera app won't work.
     wait: "#pair-qr svg"
     targets: ["#pair-qr", { el: ".pair-steps", mark: none }]

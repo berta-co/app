@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "fill",
-      "image": "6ZEBEywUlXViX8Gj.avif",
+      "image": "nLgnCsXHern1sWxX.avif",
       "width": 2560,
       "height": 1600,
       "alt": "In the Contacts tab fill in the first name, the last name (optional) and the phone number with the country code, then click Add.",
@@ -15,7 +15,7 @@
           "duration": 1400,
           "center": [
             0.0997,
-            0.1647
+            0.2154
           ],
           "zoom": 2.3377
         },
@@ -25,7 +25,7 @@
           "duration": 800,
           "box": [
             0.0094,
-            0.1406,
+            0.1913,
             0.1805,
             0.0481
           ],
@@ -140,7 +140,7 @@
     },
     {
       "id": "done",
-      "image": "WKHuxIzPOZAUgbaD.avif",
+      "image": "eiF9Xh3LtIzAIwsL.avif",
       "width": 2560,
       "height": 1600,
       "alt": "The contact is saved and appears in the list below.",

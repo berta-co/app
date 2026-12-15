@@ -1,0 +1,250 @@
+{
+  "title": "Schedule a message",
+  "slides": [
+    {
+      "id": "who",
+      "image": "13INTxmyb7uuk3sj.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "In the Scheduling tab give the schedule a title and choose the template, the contact (or switch to a group) and the paired device that sends it.",
+      "caption": "In the <b>Scheduling</b> tab give the schedule a <b>title</b> and choose the <b>template</b>, the <b>contact</b> (or switch to a <b>group</b>) and the paired <b>device</b> that sends it.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.559,
+            0.0261
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.5026,
+            0.0047,
+            0.1128,
+            0.0427
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.147
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 1050,
+          "text": "Dana's birthday",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "box": [
+            0.0513,
+            0.1224,
+            0.8974,
+            0.0493
+          ]
+        },
+        {
+          "type": "view",
+          "at": 6050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.3184
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 7650,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.1887,
+            0.8974,
+            0.2593
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "when",
+      "image": "VkjAAEeakbkLIxr3.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Choose how often to send (once, or every few days, weeks, months or years) and when. A birthday is sent every year on its date. Set a count to stop after that many messages, or leave it empty to keep going.",
+      "caption": "Choose <b>how often</b> to send (once, or every few days, weeks, months or years) and <b>when</b>. A birthday is sent <b>every year</b> on its date. Set a <b>count</b> to stop after that many messages, or leave it empty to keep going.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5176
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.4929,
+            0.8974,
+            0.0493
+          ],
+          "seed": 14
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6234
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 4650,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.5564,
+            0.8974,
+            0.134
+          ],
+          "seed": 15
+        },
+        {
+          "type": "view",
+          "at": 5800,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.7432
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 7400,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.7046,
+            0.8974,
+            0.0771
+          ],
+          "seed": 16
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "image": "VkjAAEeakbkLIxr3.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "The form shows when the first message goes out, in your timezone. Click Add.",
+      "caption": "The form shows when the <b>first message</b> goes out, in your timezone. Click <b>Add</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.575,
+            0.8835
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.3391,
+            0.8704,
+            0.4718,
+            0.0261
+          ],
+          "seed": 21
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.1289,
+            0.9397
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "arrow",
+          "at": 4650,
+          "duration": 800,
+          "from": [
+            0.01,
+            0.8166
+          ],
+          "to": [
+            0.0513,
+            0.9166
+          ],
+          "seed": 22
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "5doQ4WuFPzqUBYDH.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "The schedule appears below with a preview of its message, colored by how often it repeats. You can pause, edit or delete it.",
+      "caption": "The schedule appears below with a preview of its message, colored by how often it repeats. You can <b>pause</b>, edit or delete it.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6655
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.4705,
+            0.8974,
+            0.39
+          ],
+          "seed": 28
+        }
+      ]
+    }
+  ]
+}

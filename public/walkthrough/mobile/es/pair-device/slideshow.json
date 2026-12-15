@@ -1,0 +1,247 @@
+{
+  "title": "Vincular tu WhatsApp",
+  "slides": [
+    {
+      "id": "add",
+      "image": "21bYr4XfCyUtO8MY.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "En la pestaña Configuración, ponle un nombre al dispositivo y presiona Agregar.",
+      "caption": "En la pestaña <b>Configuración</b>, ponle un <b>nombre</b> al dispositivo y presiona <b>Agregar</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.0872,
+            0.0972
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0308,
+            0.0758,
+            0.1128,
+            0.0427
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.3767,
+            0.6436
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 770,
+          "text": "Mi teléfono",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "box": [
+            0.0513,
+            0.6196,
+            0.6508,
+            0.048
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5770,
+          "duration": 1400,
+          "center": [
+            0.8357,
+            0.6436
+          ],
+          "zoom": 1.89
+        },
+        {
+          "type": "arrow",
+          "at": 7370,
+          "duration": 800,
+          "from": [
+            0.6326,
+            0.5196
+          ],
+          "to": [
+            0.7226,
+            0.6196
+          ],
+          "seed": 9
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "image": "0QznaAGwVXr9rdQB.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Presiona Vincular junto al nuevo dispositivo.",
+      "caption": "Presiona <b>Vincular</b> junto al nuevo dispositivo.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.713,
+            0.8567
+          ],
+          "zoom": 2.2005
+        },
+        {
+          "type": "arrow",
+          "at": 1900,
+          "duration": 800,
+          "from": [
+            0.5267,
+            0.7377
+          ],
+          "to": [
+            0.6167,
+            0.8377
+          ],
+          "seed": 14
+        }
+      ]
+    },
+    {
+      "id": "number",
+      "image": "puiZhMykpE2o4veh.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Escribe el número de teléfono del WhatsApp que vas a vincular y toca Obtener un código de vinculación.",
+      "caption": "Escribe el <b>número de teléfono</b> del WhatsApp que vas a vincular y toca <b>Obtener un código de vinculación</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.4508
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "type",
+          "at": 1900,
+          "duration": 910,
+          "text": "+972509876543",
+          "size": 0.04615,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "600",
+          "inset": 0.03744,
+          "box": [
+            0.1141,
+            0.4223,
+            0.7718,
+            0.0569
+          ]
+        },
+        {
+          "type": "view",
+          "at": 3160,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.5212
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "arrow",
+          "at": 4760,
+          "duration": 800,
+          "from": [
+            0.0241,
+            0.3981
+          ],
+          "to": [
+            0.1141,
+            0.4981
+          ],
+          "seed": 22
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "image": "HKn1HvNAoP8WT0mG.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "En WhatsApp abre Dispositivos vinculados, toca Vincular un dispositivo, Vincular con el número de teléfono y escribe este código.",
+      "caption": "En <b>WhatsApp</b> abre <b>Dispositivos vinculados</b>, toca <b>Vincular un dispositivo</b>, <b>Vincular con el número de teléfono</b> y escribe este <b>código</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.3035
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.1141,
+            0.263,
+            0.7718,
+            0.0809
+          ],
+          "seed": 28
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "vnmafsZvVlUVjYU5.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "Listo. El dispositivo está vinculado y puede enviar tus mensajes.",
+      "caption": "Listo. El dispositivo está <b>vinculado</b> y puede enviar tus mensajes.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.7499
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.7067,
+            0.8974,
+            0.0863
+          ],
+          "seed": 35
+        }
+      ]
+    }
+  ]
+}

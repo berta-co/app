@@ -3,7 +3,7 @@
   "slides": [
     {
       "id": "fill",
-      "image": "ndKjhl3OhNJnJbBc.avif",
+      "image": "Btvoty0guBtWNsik.avif",
       "width": 2560,
       "height": 1600,
       "alt": "En la pestaña Contactos, completa Nombre, Apellido (opcional) y el Teléfono con el código de país, y presiona Agregar.",
@@ -15,7 +15,7 @@
           "duration": 1400,
           "center": [
             0.0997,
-            0.1647
+            0.2154
           ],
           "zoom": 2.3377
         },
@@ -25,7 +25,7 @@
           "duration": 800,
           "box": [
             0.0094,
-            0.1406,
+            0.1913,
             0.1805,
             0.0481
           ],
@@ -140,7 +140,7 @@
     },
     {
       "id": "done",
-      "image": "CWEZ9yblisnTuMqe.avif",
+      "image": "Hw8h9vmnrpw06Axi.avif",
       "width": 2560,
       "height": 1600,
       "alt": "El contacto queda guardado y aparece en la lista de abajo.",

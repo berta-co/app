@@ -1,0 +1,176 @@
+{
+  "title": "הוספת איש קשר",
+  "slides": [
+    {
+      "id": "fill",
+      "image": "aqf93NIGNtITA3Aj.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "בלשונית אנשי קשר ממלאים שם פרטי, שם משפחה (לא חובה) ומספר טלפון עם קידומת המדינה, ולוחצים על הוספה.",
+      "caption": "בלשונית <b>אנשי קשר</b> ממלאים <b>שם פרטי</b>, <b>שם משפחה</b> (לא חובה) ו<b>מספר טלפון</b> עם קידומת המדינה, ולוחצים על <b>הוספה</b>.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.7949,
+            0.0972
+          ],
+          "zoom": 2.4
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.7385,
+            0.0758,
+            0.1128,
+            0.0427
+          ],
+          "seed": 7
+        },
+        {
+          "type": "view",
+          "at": 3050,
+          "duration": 1400,
+          "center": [
+            0.7295,
+            0.5792
+          ],
+          "zoom": 1.8244
+        },
+        {
+          "type": "type",
+          "at": 4650,
+          "duration": 400,
+          "text": "דנה",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "rtl": true,
+          "box": [
+            0.5103,
+            0.5552,
+            0.4385,
+            0.048
+          ]
+        },
+        {
+          "type": "view",
+          "at": 5400,
+          "duration": 1400,
+          "center": [
+            0.2706,
+            0.5792
+          ],
+          "zoom": 1.8244
+        },
+        {
+          "type": "type",
+          "at": 7000,
+          "duration": 400,
+          "text": "לוי",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "rtl": true,
+          "box": [
+            0.0513,
+            0.5552,
+            0.4385,
+            0.048
+          ]
+        },
+        {
+          "type": "view",
+          "at": 7750,
+          "duration": 1400,
+          "center": [
+            0.7295,
+            0.6366
+          ],
+          "zoom": 1.8244
+        },
+        {
+          "type": "type",
+          "at": 9350,
+          "duration": 910,
+          "text": "+972501234567",
+          "size": 0.03846,
+          "color": "rgb(13, 13, 13)",
+          "family": "ui-sans-serif, -apple-system, system-ui, \"Segoe UI\", Helvetica, \"Apple Color Emoji\", Arial, sans-serif",
+          "weight": "400",
+          "inset": 0.03744,
+          "box": [
+            0.5103,
+            0.6126,
+            0.4385,
+            0.048
+          ]
+        },
+        {
+          "type": "view",
+          "at": 10610,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.6932
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "arrow",
+          "at": 12210,
+          "duration": 800,
+          "from": [
+            0.99,
+            0.5701
+          ],
+          "to": [
+            0.9487,
+            0.6701
+          ],
+          "seed": 11
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "image": "7LDnSg7CeFGICXnu.avif",
+      "width": 780,
+      "height": 1688,
+      "alt": "איש הקשר נשמר ומופיע ברשימה שלמטה.",
+      "caption": "איש הקשר נשמר ומופיע ברשימה שלמטה.",
+      "timeline": [
+        {
+          "type": "view",
+          "at": 300,
+          "duration": 1400,
+          "center": [
+            0.5,
+            0.8453
+          ],
+          "zoom": 1.5
+        },
+        {
+          "type": "circle",
+          "at": 1900,
+          "duration": 800,
+          "box": [
+            0.0513,
+            0.804,
+            0.8974,
+            0.0826
+          ],
+          "seed": 14
+        }
+      ]
+    }
+  ]
+}
