@@ -20,7 +20,9 @@
         submit.textContent = n ? `${label} (${n})` : label;
         const over = Math.max(0, n - room);
         status.textContent = over ? fill(root.dataset.over, { room, over }) : fill(root.dataset.count, { n, room });
+        status.classList.toggle("over", over > 0); // red: more than the contacts limit allows
         submit.disabled = n === 0 || over > 0;
+        submit.title = over ? status.textContent : "";
     };
 
     $("pick-filter").addEventListener("input", (e) => {
@@ -32,14 +34,6 @@
             if (match) shown++;
         }
         $("pick-empty").hidden = shown > 0;
-    });
-    $("pick-all").addEventListener("click", () => {
-        for (const li of items) if (!li.hidden) box(li).checked = true;
-        update();
-    });
-    $("pick-none").addEventListener("click", () => {
-        for (const li of items) box(li).checked = false;
-        update();
     });
     $("pick-list").addEventListener("change", update);
 

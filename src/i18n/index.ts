@@ -490,8 +490,6 @@ export interface Translation {
             pickTitle: string
             pickLead: (n: number) => string
             pickFilter: string
-            pickAll: string
-            pickNone: string
             pickCount: string
             pickOver: string
             pickImport: string

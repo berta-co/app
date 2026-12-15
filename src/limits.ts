@@ -129,6 +129,8 @@ export const CREDIT_PACKS_LISTED = 20
 /** Google contacts import: pages read, and contacts per page. */
 export const GOOGLE_IMPORT_MAX_PAGES = 10
 export const GOOGLE_IMPORT_PAGE_SIZE = 1000
+/** How long the fetched Google contacts wait for the user to pick (kept in memory; the Google token is not kept). */
+export const GOOGLE_IMPORT_PICK_TTL_S = 15 * 60
 
 // ---------------------------------------------------------------------------
 // WhatsApp groups

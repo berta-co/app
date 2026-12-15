@@ -684,8 +684,6 @@ export const en: Translation = {
             pickTitle: "Choose contacts to import",
             pickLead: n => `${n} new ${n === 1 ? "contact" : "contacts"} with a phone number found in your Google Contacts. Choose the ones to add.`,
             pickFilter: "Filter by name or phone",
-            pickAll: "Select shown",
-            pickNone: "Clear selection",
             pickCount: "{n} selected, room for {room} more",
             pickOver: "Too many: only {room} more fit in your contacts limit. Unselect {over}.",
             pickImport: "Import selected",

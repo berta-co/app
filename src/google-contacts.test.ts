@@ -50,8 +50,12 @@ test("the callback lists the new contacts to choose from, imports nothing, and s
     const cookie = `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1`;
     const bad = await (await app.request("/login?code=c&state=zzz", { headers: { cookie } })).text();
     expect(bad).toContain('data-status="failed"');
-    const ok = await (await app.request("/login?code=c&state=s1", { headers: { cookie } })).text();
+    const back = await app.request("/login?code=c&state=s1", { headers: { cookie }, redirect: "manual" });
+    expect(back.status).toBe(303);
+    expect(back.headers.get("location")).toBe("/import-contacts");
+    const ok = await (await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } })).text();
     expect(ok).toContain("data-pick");
+    expect(ok).not.toContain("pick-all");
     expect(ok).toContain('data-room="50"');
     expect(ok).toContain('data-phone="+972541110001"');
     expect(ok).toContain('data-phone="+972541110002"');
@@ -86,8 +90,16 @@ test("when the new contacts exceed the limit the page still lists them and gives
     const connections = Array.from({ length: 51 }, (_, i) => ({ names: [{ givenName: `P${i}` }], phoneNumbers: [{ canonicalForm: `+97254${String(2000000 + i)}` }] }));
     setGoogleContactsFetch(async (url) => (String(url).includes("oauth2.googleapis.com") ? Response.json({ access_token: "at", scope: CONTACTS_SCOPE }) : Response.json({ connections })));
     const cookie = `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1`;
-    const html = await (await app.request("/login?code=c&state=s1", { headers: { cookie } })).text();
+    await app.request("/login?code=c&state=s1", { headers: { cookie }, redirect: "manual" });
+    const html = await (await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } })).text();
     expect(html).toContain('data-room="50"');
     expect(html.match(/data-phone=/g)!.length).toBe(51);
     expect(await db.selectFrom("contacts").select("phone").where("user_id", "=", u.user_id).execute()).toEqual([]);
+});
+
+test("/import-contacts without a fetched list starts the import again; logged out goes to login", async () => {
+    const u = await makeUser();
+    const again = await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) }, redirect: "manual" });
+    expect(again.headers.get("location")).toBe("/login?contacts=1");
+    expect((await app.request("/import-contacts", { redirect: "manual" })).headers.get("location")).toBe("/login");
 });

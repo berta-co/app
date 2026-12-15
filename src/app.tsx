@@ -40,7 +40,7 @@ import { adClick, keepAdClick, keepForMeta, splitState, stateWithClick, trackMet
 import { LANGS, LANG_COOKIE, isLang, pickLang, splitLangPath } from "./i18n/langs";
 import type { Lang } from "./i18n";
 import { handleDodoEvent, verifyWebhookAny } from "./billing";
-import { finishContactsImport, isContactsImport, startContactsImport } from "./google-contacts";
+import { finishContactsImport, importPage, isContactsImport, startContactsImport } from "./google-contacts";
 import { hostRedirect, isSameOriginRequest, origin } from "./origin";
 import { clearSession, getSession, setSession } from "./session";
 import { IMAGE_MAX_BYTES, LOGIN_COOKIE_TTL_S, REFERRAL_COOKIE_DAYS } from "./limits";
@@ -192,6 +192,7 @@ const GOOGLE_STATE = "g_state";
 const redirectUri = (c: Context) => `${origin(c)}/login`;
 
 // /login is both the entry point and Google's redirect URI.
+app.get("/import-contacts", importPage);
 app.get("/login", async (c) => (c.req.query("code") || c.req.query("error") ? await googleCallback(c) : googleStart(c)));
 
 // Step 1: send the user to Google's consent screen.

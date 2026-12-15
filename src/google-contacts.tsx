@@ -13,7 +13,7 @@ import { asset } from "./assets"
 import { langs } from "./i18n/langs"
 import type { Lang } from "./i18n"
 import { reportError } from "./discord"
-import { CONTACT_NAME_MAX, GOOGLE_IMPORT_MAX_PAGES, GOOGLE_IMPORT_PAGE_SIZE, LOGIN_COOKIE_TTL_S } from "./limits"
+import { CONTACT_NAME_MAX, GOOGLE_IMPORT_MAX_PAGES, GOOGLE_IMPORT_PAGE_SIZE, GOOGLE_IMPORT_PICK_TTL_S, LOGIN_COOKIE_TTL_S } from "./limits"
 
 // One-off "Import from Google" flow. Login only asks for `openid email`; this separate, user-initiated consent asks for the
 // sensitive contacts scope. The access token is used once during the callback and never stored (no offline access).
@@ -136,18 +136,29 @@ const ContactsDonePage = ({ lang, r }: { lang: Lang; r: ImportOutcome }) => {
     );
 };
 
+const pending = new Map<number, { candidates: Candidates; expires: number }>();
+
+/** GET /import-contacts: the picker for the list the Google callback just fetched; no list (expired, restarted) starts the import again. */
+export const importPage = (c: Context) => {
+    const userId = getSession(c)?.user_id;
+    if (!userId) return c.redirect("/login");
+    const entry = pending.get(userId);
+    if (!entry || entry.expires < Date.now()) return c.redirect("/login?contacts=1");
+    const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"));
+    c.header("cache-control", "no-store");
+    return c.html(<PickPage lang={lang} c={entry.candidates} />);
+};
+
 const PickPage = ({ lang, c }: { lang: Lang; c: Candidates }) => {
     const t = langs[lang].dash.contacts;
     return (
-        <Layout title={langs[lang].pageTitle(t.pickTitle)} path="/login" lang={lang}>
+        <Layout title={langs[lang].pageTitle(t.pickTitle)} path="/import-contacts" lang={lang}>
             <main class="doc pick" data-pick data-room={c.room} data-count={t.pickCount} data-over={t.pickOver} data-failed={t.googleFailed}>
                 <article>
                     <h1>{t.pickTitle}</h1>
                     <p>{t.pickLead(c.rows.length)}</p>
                     <div class="pick-bar">
                         <input type="search" id="pick-filter" placeholder={t.pickFilter} aria-label={t.pickFilter} autocomplete="off" />
-                        <button type="button" id="pick-all" class="secondary">{t.pickAll}</button>
-                        <button type="button" id="pick-none" class="secondary">{t.pickNone}</button>
                     </div>
                     <ul id="pick-list" class="pick-list">
                         {c.rows.map((r) => (
@@ -162,7 +173,7 @@ const PickPage = ({ lang, c }: { lang: Lang; c: Candidates }) => {
                     </ul>
                     <p class="muted" id="pick-empty" hidden>{t.pickNoMatch}</p>
                     <div class="pick-foot">
-                        <span id="pick-status" class="muted" role="status"></span>
+                        <span id="pick-status" class="muted" role="status" aria-live="polite"></span>
                         <button type="button" id="pick-submit" disabled>{t.pickImport}</button>
                     </div>
                     <p id="pick-done" hidden>
@@ -202,7 +213,11 @@ export async function finishContactsImport(c: Context, redirectUri: string) {
         const candidates = await candidatePeople(userId, people);
         // Nothing new to choose from: say so like a finished import. Otherwise the user picks (public/import-contacts.js).
         if (!candidates.rows.length) return page({ status: "ok", skipped: people.length });
-        return c.html(<PickPage lang={lang} c={candidates} />);
+        // The token is gone after this request: the list waits in memory (one web instance) for the picker page.
+        const now = Date.now();
+        for (const [id, p] of pending) if (p.expires < now) pending.delete(id);
+        pending.set(userId, { candidates, expires: now + GOOGLE_IMPORT_PICK_TTL_S * 1000 });
+        return c.redirect("/import-contacts", 303);
     } catch (err) {
         reportError("google contacts import", err);
         return page({ status: "failed" });
