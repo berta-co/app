@@ -31,7 +31,7 @@ test("/login?contacts=1 redirects a logged-in user to Google with only the conta
     expect(anon.searchParams.get("scope")).toBe("openid email");
 });
 
-test("the callback imports contacts once, skips duplicates and invalid, and the page announces the result", async () => {
+test("the callback lists the new contacts to choose from, imports nothing, and skips duplicates and invalid ones", async () => {
     process.env.GOOGLE_CLIENT_SECRET ||= "secret";
     const u = await makeUser();
     setGoogleContactsFetch(async (url) => {
@@ -51,29 +51,43 @@ test("the callback imports contacts once, skips duplicates and invalid, and the 
     const bad = await (await app.request("/login?code=c&state=zzz", { headers: { cookie } })).text();
     expect(bad).toContain('data-status="failed"');
     const ok = await (await app.request("/login?code=c&state=s1", { headers: { cookie } })).text();
-    expect(ok).toContain("data-contacts-done");
-    expect(ok).toContain('data-status="ok"');
-    expect(ok).toContain('data-created="2"');
-    expect(ok).toContain('data-skipped="3"');
-    const rows = await db.selectFrom("contacts").select(["first_name", "gender"]).where("user_id", "=", u.user_id).orderBy("first_name").execute();
-    expect(rows).toEqual([{ first_name: "A", gender: null }, { first_name: "B", gender: 1 }]);
+    expect(ok).toContain("data-pick");
+    expect(ok).toContain('data-room="50"');
+    expect(ok).toContain('data-phone="+972541110001"');
+    expect(ok).toContain('data-phone="+972541110002"');
+    expect(ok.match(/data-phone=/g)!.length).toBe(2);
+    expect(await db.selectFrom("contacts").select("phone").where("user_id", "=", u.user_id).execute()).toEqual([]);
     const denied = await (await app.request("/login?error=access_denied&state=s1", { headers: { cookie } })).text();
     expect(denied).toContain('data-status="denied"');
+});
+
+test("a picked batch is added through /api/contacts, with the gender", async () => {
+    const u = await makeUser();
+    const res = await app.request("/api/contacts", {
+        method: "POST",
+        headers: { cookie: cookieFor(u.user_id), "content-type": "application/json" },
+        body: JSON.stringify({ contacts: [{ first_name: "B", last_name: "", phone: "+972541110002", gender: 1 }] }),
+    });
+    expect(res.status).toBe(201);
+    expect((await db.selectFrom("contacts").select(["first_name", "gender"]).where("user_id", "=", u.user_id).execute())).toEqual([{ first_name: "B", gender: 1 }]);
 });
 
 test("login.js announces the import result on the channel", async () => {
     expect(await (await app.request("/login.js")).text()).toContain("contacts-imported");
 });
 
-test("too many new Google contacts: nothing is imported and the page warns", async () => {
+test("the picker script and its page are served", async () => {
+    expect(await (await app.request("/import-contacts.js")).text()).toContain("/api/contacts");
+});
+
+test("when the new contacts exceed the limit the page still lists them and gives the room, nothing is imported", async () => {
     process.env.GOOGLE_CLIENT_SECRET ||= "secret";
     const u = await makeUser();
     const connections = Array.from({ length: 51 }, (_, i) => ({ names: [{ givenName: `P${i}` }], phoneNumbers: [{ canonicalForm: `+97254${String(2000000 + i)}` }] }));
     setGoogleContactsFetch(async (url) => (String(url).includes("oauth2.googleapis.com") ? Response.json({ access_token: "at", scope: CONTACTS_SCOPE }) : Response.json({ connections })));
     const cookie = `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1`;
     const html = await (await app.request("/login?code=c&state=s1", { headers: { cookie } })).text();
-    expect(html).toContain('data-status="toomany"');
-    expect(html).toContain('data-found="51"');
     expect(html).toContain('data-room="50"');
+    expect(html.match(/data-phone=/g)!.length).toBe(51);
     expect(await db.selectFrom("contacts").select("phone").where("user_id", "=", u.user_id).execute()).toEqual([]);
 });

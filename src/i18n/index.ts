@@ -487,6 +487,16 @@ export interface Translation {
             googleTooMany(found: number, room: number): string
             googleDenied: string
             googleFailed: string
+            pickTitle: string
+            pickLead: (n: number) => string
+            pickFilter: string
+            pickAll: string
+            pickNone: string
+            pickCount: string
+            pickOver: string
+            pickImport: string
+            pickNoMatch: string
+            pickDone: string
         }
         groups: {
             empty: string

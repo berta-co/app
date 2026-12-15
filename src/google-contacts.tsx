@@ -1,7 +1,7 @@
 import type { Context } from "hono"
 import { deleteCookie, getCookie, setCookie } from "hono/cookie"
 import { config } from "../config"
-import { GENDERS, addContactInput, addContacts } from "./api"
+import { GENDERS, addContactInput } from "./api"
 import { db } from "../db"
 import { LANG_COOKIE, pickLang } from "./i18n/langs"
 import { getUsage } from "./quota"
@@ -9,6 +9,7 @@ import { origin } from "./origin"
 import { getSession } from "./session"
 import { Layout } from "./layout"
 import { LoginScript } from "./login"
+import { asset } from "./assets"
 import { langs } from "./i18n/langs"
 import type { Lang } from "./i18n"
 import { reportError } from "./discord"
@@ -65,14 +66,13 @@ const fetchPeople = async (accessToken: string): Promise<Person[]> => {
     return people
 }
 
-export type ImportResult = { created: number; skipped: number; tooMany: boolean; found: number; room: number }
+export type Candidates = { rows: NonNullable<ReturnType<typeof toContactRow>>[]; room: number }
 
 /**
- * Imports the Google contacts that have a name and a valid phone; duplicates and invalid numbers are skipped. First counts the
- * contacts that would really be new: when they don't fit under the contacts limit nothing is imported (`tooMany`, with how many
- * were found and how many still fit) and the user is warned instead.
+ * The Google contacts the user can choose from: those with a name and a valid phone that are not stored yet (duplicates and
+ * invalid numbers are left out), and how many more contacts fit under the limit. Nothing is imported here: the user picks.
  */
-export async function importPeople(userId: number, people: Person[]): Promise<ImportResult> {
+export async function candidatePeople(userId: number, people: Person[]): Promise<Candidates> {
     const seen = new Set<string>()
     const usable: NonNullable<ReturnType<typeof toContactRow>>[] = []
     for (const row of people.map(toContactRow)) {
@@ -82,13 +82,9 @@ export async function importPeople(userId: number, people: Person[]): Promise<Im
         usable.push(row!)
     }
     const stored = usable.length ? new Set((await db.selectFrom("contacts").select("phone").where("user_id", "=", userId).execute()).map((r) => r.phone)) : new Set<string>()
-    const fresh = usable.filter((row) => !stored.has(addContactInput.parse(row).phone))
+    const rows = usable.filter((row) => !stored.has(addContactInput.parse(row).phone))
     const { contacts } = await getUsage(userId)
-    const room = Math.max(0, contacts.limit - contacts.used)
-    if (fresh.length > room) return { created: 0, skipped: people.length, tooMany: true, found: fresh.length, room }
-    let created = 0
-    for (let i = 0; i < fresh.length; i += 100) created += (await addContacts(userId, { contacts: fresh.slice(i, i + 100) })).created.length
-    return { created, skipped: people.length - created, tooMany: false, found: fresh.length, room }
+    return { rows, room: Math.max(0, contacts.limit - contacts.used) }
 }
 
 // The flow runs through /login (Google's one registered redirect URI), opened in a new tab by the Contacts tab:
@@ -118,6 +114,8 @@ export const isContactsImport = (c: Context) => getCookie(c, CONTACTS_FLAG) === 
 
 export type ImportOutcome = { status: "ok" | "toomany" | "denied" | "failed"; created: number; skipped: number; found: number; room: number };
 
+const genderValue = (g: number | null) => (g === null ? "" : String(g));
+
 const ContactsDonePage = ({ lang, r }: { lang: Lang; r: ImportOutcome }) => {
     const t = langs[lang].dash.contacts;
     const text = r.status === "ok" ? t.googleImported(r.created, r.skipped) : r.status === "toomany" ? t.googleTooMany(r.found, r.room) : r.status === "denied" ? t.googleDenied : t.googleFailed;
@@ -134,6 +132,45 @@ const ContactsDonePage = ({ lang, r }: { lang: Lang; r: ImportOutcome }) => {
                 </article>
             </main>
             <LoginScript />
+        </Layout>
+    );
+};
+
+const PickPage = ({ lang, c }: { lang: Lang; c: Candidates }) => {
+    const t = langs[lang].dash.contacts;
+    return (
+        <Layout title={langs[lang].pageTitle(t.pickTitle)} path="/login" lang={lang}>
+            <main class="doc pick" data-pick data-room={c.room} data-count={t.pickCount} data-over={t.pickOver} data-failed={t.googleFailed}>
+                <article>
+                    <h1>{t.pickTitle}</h1>
+                    <p>{t.pickLead(c.rows.length)}</p>
+                    <div class="pick-bar">
+                        <input type="search" id="pick-filter" placeholder={t.pickFilter} aria-label={t.pickFilter} autocomplete="off" />
+                        <button type="button" id="pick-all" class="secondary">{t.pickAll}</button>
+                        <button type="button" id="pick-none" class="secondary">{t.pickNone}</button>
+                    </div>
+                    <ul id="pick-list" class="pick-list">
+                        {c.rows.map((r) => (
+                            <li data-first={r.first_name} data-last={r.last_name} data-phone={r.phone} data-gender={genderValue(r.gender)}>
+                                <label>
+                                    <input type="checkbox" />
+                                    <span class="pick-name">{`${r.first_name} ${r.last_name}`.trim()}</span>
+                                    <span class="pick-phone" dir="ltr">{r.phone}</span>
+                                </label>
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="muted" id="pick-empty" hidden>{t.pickNoMatch}</p>
+                    <div class="pick-foot">
+                        <span id="pick-status" class="muted" role="status"></span>
+                        <button type="button" id="pick-submit" disabled>{t.pickImport}</button>
+                    </div>
+                    <p id="pick-done" hidden>
+                        {t.pickDone} <a class="button" href={`/${lang}/dash#contacts`}>{langs[lang].login.continue}</a>
+                    </p>
+                </article>
+            </main>
+            <script src={asset("/import-contacts.js")} defer></script>
         </Layout>
     );
 };
@@ -161,8 +198,11 @@ export async function finishContactsImport(c: Context, redirectUri: string) {
         if (!access_token) throw new Error("no access token");
         // The user can untick the permission on Google's screen: then the token has no contacts access.
         if (!scope?.split(" ").includes(CONTACTS_SCOPE)) return page({ status: "denied" });
-        const r = await importPeople(userId, await fetchPeople(access_token));
-        return page({ ...r, status: r.tooMany ? "toomany" : "ok" });
+        const people = await fetchPeople(access_token);
+        const candidates = await candidatePeople(userId, people);
+        // Nothing new to choose from: say so like a finished import. Otherwise the user picks (public/import-contacts.js).
+        if (!candidates.rows.length) return page({ status: "ok", skipped: people.length });
+        return c.html(<PickPage lang={lang} c={candidates} />);
     } catch (err) {
         reportError("google contacts import", err);
         return page({ status: "failed" });
