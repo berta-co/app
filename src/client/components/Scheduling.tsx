@@ -248,7 +248,7 @@ function EditCard({ s, note, onClose }: { s: Schedule; note: Note; onClose: () =
     )
 }
 
-/** One schedule: the message as it will be sent, when it repeats and goes out next, and what can be done with it. */
+/** One schedule: the message as it will be sent, the rule it repeats by, and what can be done with it. */
 function Card({ s, note }: { s: Schedule; note: Note }) {
     const t = tr()
     const zone = stores.me.use().data?.timezone ?? "UTC"
@@ -272,15 +272,13 @@ function Card({ s, note }: { s: Schedule; note: Note }) {
         }
     }
     if (editing && !s.completed) return <EditCard s={s} note={note} onClose={() => setEditing(false)} />
-    const next = s.active && s.next_run ? new Date(s.next_run) : null
-    const when = next && new Intl.DateTimeFormat(t.locale, { dateStyle: "medium", timeStyle: "short", timeZone: zone }).format(next)
-    // The bubble's time: of the next send, else of the start (already the user's wall clock).
-    const time = new Intl.DateTimeFormat(t.locale, { timeStyle: "short", timeZone: next ? zone : "UTC" }).format(next ?? new Date(`${s.dtstart}Z`))
+    // The bubble's time: the schedule's own time of day (dtstart is already the user's wall clock). The next send is the Queue tab's.
+    const time = new Intl.DateTimeFormat(t.locale, { timeStyle: "short", timeZone: "UTC" }).format(new Date(`${s.dtstart}Z`))
     return (
         <article class={`tpl sched-card freq-${freqOf(s.rrule)}${s.completed ? " done" : s.active ? "" : " paused"}`}>
             <div class="tpl-head">
                 <Destination s={s} />
-                <span class="muted small">{when ? `${when} · ` : ""}{s.device_name}</span>
+                <span class="muted small">{s.device_name}</span>
             </div>
             <div class="wa-chat">
                 <WaBubble body={s.message} image_url={s.image_url} time={time} />
