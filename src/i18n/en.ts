@@ -632,7 +632,7 @@ export const en: Translation = {
                 },
             },
         },
-        tabs: { setup: "Setup", contacts: "Contacts", groups: "Groups", templates: "Templates", scheduling: "Scheduling", queue: "Queue", analytics: "Analytics", usage: "Usage", referral: "Refer a friend" },
+        tabs: { connections: "Connections", setup: "Setup", contacts: "Contacts", groups: "Groups", templates: "Templates", scheduling: "Scheduling", queue: "Queue", analytics: "Analytics", usage: "Usage", referral: "Refer a friend" },
         signOut: "Sign out",
         lowCredits: "Low on credits",
         status: {

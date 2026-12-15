@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { deviceScheduleCount, gateNext, gateShows, holdStep, meters, openTab, pairTarget, sentCount } from "./derived"
+import { deviceScheduleCount, gateNext, gateShows, holdStep, meters, openTab, pairTarget, sentCount, tabsFor } from "./derived"
 
 const limits = { max_contacts: 50, max_groups: 10, bought_groups: 0, max_templates: 5, max_schedules: 50, bought_contacts: 0, bought_templates: 0, bought_schedules: 0, max_devices: 2, bought_devices: 0, max_daily_messages: 50, bought_daily_messages: 0, sent_24h: 0 }
 const credits = { balance: 30, granted: 30, low: false }
@@ -60,6 +60,13 @@ test("the 24 hour meter: sent of the limit, full when over it or when the limit 
     expect(m(35, 50)).toMatchObject({ text: "35 / 50", level: "yellow" })
     expect(m(70, 50)).toMatchObject({ text: "70 / 50", level: "red" })
     expect(m(0, 0)).toMatchObject({ pct: 100, level: "red" })
+})
+
+test("Connections is a tab on computers, not on phones", () => {
+    expect(openTab("#connections")).toBe("connections")
+    expect(openTab("#connections", true)).toBe("contacts")
+    expect(tabsFor(true)).not.toContain("connections")
+    expect(tabsFor(false)).toContain("connections")
 })
 
 test("openTab: the tab the hash names, else (unknown or empty hash) Contacts", () => {

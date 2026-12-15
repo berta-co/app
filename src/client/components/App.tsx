@@ -7,7 +7,7 @@ import { ConfirmDialog } from "./Confirm"
 import { CrashFeedback } from "./CrashFeedback"
 import { BookOpen, Languages, LogOut } from "lucide"
 import type { TabId } from "../../i18n"
-import { TAB_ICONS, TAB_IDS } from "../../tabs"
+import { TAB_ICONS } from "../../tabs"
 import { Icon } from "./Icon"
 import { Analytics } from "./Analytics"
 import { Contacts } from "./Contacts"
@@ -15,10 +15,10 @@ import { Groups } from "./Groups"
 import { Queue } from "./Queue"
 import { Referral } from "./Referral"
 import { Scheduling } from "./Scheduling"
-import { Setup } from "./Setup"
-import { gateNext, gateShows, openTab, type Gate } from "../derived"
+import { ConnectionsTab, Setup } from "./Setup"
+import { gateNext, gateShows, openTab, tabsFor, type Gate } from "../derived"
 import { Onboarding } from "./Onboarding"
-import { realOnboardingApi, type OnboardingState } from "../onboarding-api"
+import { PHONE_QUERY, realOnboardingApi, type OnboardingState } from "../onboarding-api"
 import { LiveControls } from "./LiveControls"
 import { FooterNotice } from "./FooterNotice"
 import { Usage } from "./Usage"
@@ -36,7 +36,7 @@ function useHash(): string {
 }
 
 /** Tab bodies other tasks fill in: until then a placeholder. */
-const BODIES: Partial<Record<TabId, () => unknown>> = { contacts: Contacts, groups: Groups, templates: Templates, scheduling: Scheduling, queue: Queue, analytics: Analytics, usage: Usage, referral: Referral, setup: Setup }
+const BODIES: Partial<Record<TabId, () => unknown>> = { contacts: Contacts, groups: Groups, templates: Templates, scheduling: Scheduling, queue: Queue, analytics: Analytics, usage: Usage, referral: Referral, setup: Setup, connections: ConnectionsTab }
 
 /** The onboarding stands in for the shell until the server says "done"; the test step's success screen stays until its Continue. */
 export function App() {
@@ -68,7 +68,8 @@ export function App() {
 function Shell() {
     const t = tr()
     const hash = useHash()
-    const tab = openTab(hash)
+    const phone = matchMedia(PHONE_QUERY).matches
+    const tab = openTab(hash, phone)
     const label = t.dash.tabs[tab]
     useEffect(() => void (document.title = t.pageTitle(label)), [label])
     const credits = stores.credits.use().data
@@ -82,7 +83,7 @@ function Shell() {
                         berta.co
                     </a>
                     <nav>
-                        {TAB_IDS.map((id) => {
+                        {tabsFor(phone).map((id) => {
                             return <a href={`#${id}`} data-tab={id} title={t.dash.tabs[id]} aria-label={t.dash.tabs[id]} class={id === tab ? "active" : undefined} aria-current={id === tab ? "page" : undefined}>
                                 <Icon icon={TAB_ICONS[id]} />
                                 <span class="tab-label">{t.dash.tabs[id]}</span>

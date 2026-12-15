@@ -13,7 +13,7 @@ import { Slideshow } from "./slideshow";
 import { WALKTHROUGHS, type WalkthroughId } from "./walkthroughs";
 import { LINK_VIDEO_URL } from "./link-video";
 import { LANGS, langs } from "./i18n/langs";
-import type { GuideSectionId, Lang } from "./i18n";
+import type { GuideSectionId, Lang, TabId } from "./i18n";
 import { Bot, CirclePlay, Rocket, type IconNode, Star } from "lucide";
 import { Icon } from "./icons";
 import { TAB_ICONS, TAB_IDS } from "./tabs";
@@ -275,7 +275,7 @@ const GuideBody = ({ html, lang }: { html: string; lang: Lang }) => (
 );
 
 /** Intro first, then the dashboard tabs in their menu order, then the AI assistant setup. */
-const GUIDE_SECTIONS: [GuideSectionId, IconNode][] = [["start", Rocket], ...TAB_IDS.map((id): [GuideSectionId, IconNode] => [id, TAB_ICONS[id]]), ["mcp", Bot]];
+const GUIDE_SECTIONS: [GuideSectionId, IconNode][] = [["start", Rocket], ...TAB_IDS.filter((id): id is Exclude<TabId, "connections"> => id !== "connections").map((id): [GuideSectionId, IconNode] => [id, TAB_ICONS[id]]), ["mcp", Bot]];
 
 pages.get("/guide", staticHtml((lang) => {
     const t = langs[lang].pages.guide;

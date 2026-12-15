@@ -5,9 +5,9 @@ import type { FeedbackTypeName } from "../../db"
 
 export type Lang = "en" | "he" | "es" | "pt"
 
-export type TabId = "setup" | "contacts" | "groups" | "templates" | "scheduling" | "queue" | "analytics" | "usage" | "referral"
+export type TabId = "setup" | "connections" | "contacts" | "groups" | "templates" | "scheduling" | "queue" | "analytics" | "usage" | "referral"
 /** The sections of the guide page: one per dashboard tab (same id), between the intro and the MCP setup. */
-export type GuideSectionId = "start" | TabId | "mcp"
+export type GuideSectionId = "start" | Exclude<TabId, "connections"> | "mcp" // the Connections tab is explained by the "mcp" section
 export type RepeatId = "once" | "daily" | "weekly" | "monthly" | "yearly"
 export type PatternId = "day" | "first" | "second" | "third" | "fourth" | "last"
 export type Resource = "contacts" | "groups" | "templates" | "schedules" | "devices" | "daily_messages"

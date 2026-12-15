@@ -100,13 +100,20 @@ function Apps() {
     )
 }
 
-/** The timezone, devices and the AI assistants (which can pair a device). */
+/** The timezone and the devices. */
 export function Setup() {
-    const t = tr()
     return (
         <>
             <Timezone />
             <Devices />
+        </>
+    )
+}
+
+/** The AI assistants (which can pair a device) and the apps connected to the account; not on phones. */
+export function ConnectionsTab() {
+    return (
+        <>
             <Connections />
             <Apps />
         </>

@@ -636,7 +636,7 @@ export const he: Translation = {
                 },
             },
         },
-        tabs: { setup: "הגדרות", contacts: "אנשי קשר", groups: "קבוצות", templates: "תבניות", scheduling: "תזמון", queue: "תור", analytics: "ניתוח נתונים", usage: "שימוש", referral: "הזמנת חברים" },
+        tabs: { connections: "חיבורים", setup: "הגדרות", contacts: "אנשי קשר", groups: "קבוצות", templates: "תבניות", scheduling: "תזמון", queue: "תור", analytics: "ניתוח נתונים", usage: "שימוש", referral: "הזמנת חברים" },
         signOut: "התנתקות",
         lowCredits: "הקרדיטים אוזלים",
         status: {

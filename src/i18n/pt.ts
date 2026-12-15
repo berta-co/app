@@ -655,7 +655,7 @@ export const pt: Translation = {
                 },
             },
         },
-        tabs: { setup: "Configuração", contacts: "Contatos", groups: "Grupos", templates: "Modelos", scheduling: "Agendamentos", queue: "Fila", analytics: "Estatísticas", usage: "Uso", referral: "Indique um amigo" },
+        tabs: { connections: "Conexões", setup: "Configuração", contacts: "Contatos", groups: "Grupos", templates: "Modelos", scheduling: "Agendamentos", queue: "Fila", analytics: "Estatísticas", usage: "Uso", referral: "Indique um amigo" },
         signOut: "Sair",
         lowCredits: "Poucos créditos",
         status: {
