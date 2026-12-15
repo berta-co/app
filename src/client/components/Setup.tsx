@@ -17,9 +17,8 @@ function Timezone() {
     const [status, note] = useStatus()
     const zones = [...new Set(["UTC", current, ...(Intl.supportedValuesOf?.("timeZone") ?? [])])].sort()
     const value = chosen ?? current
-    const save = async (e: Event) => {
-        e.preventDefault()
-        const timezone = ((e.currentTarget as HTMLFormElement).elements[0] as HTMLSelectElement).value
+    const save = async (timezone: string) => {
+        setChosen(timezone)
         note(t.common.saving)
         try {
             await unwrap(await api.timezone.$put({ json: { timezone } }))
@@ -32,11 +31,10 @@ function Timezone() {
     return (
         <div class="group">
             <h2>{t.dash.settings.timezone}</h2>
-            <form class="inline" onSubmit={save}>
-                <select aria-label={t.dash.settings.timezone} onChange={(e) => setChosen((e.target as HTMLSelectElement).value)}>
+            <form class="inline" id="tz-form" onSubmit={(e) => e.preventDefault()}>
+                <select aria-label={t.dash.settings.timezone} onChange={(e) => void save((e.target as HTMLSelectElement).value)}>
                     {zones.map((z) => <option value={z} selected={z === value}>{z}</option>)}
                 </select>
-                <button type="submit">{t.common.save}</button>
                 <span class="status muted small" role="status">{status}</span>
             </form>
         </div>

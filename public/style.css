@@ -341,14 +341,15 @@ dialog::backdrop { background: rgb(0 0 0 / .4); }
   .sidebar nav .dot { position: absolute; top: .3rem; inset-inline-end: 20%; }
   .sidebar button.signout { width: auto; white-space: nowrap; }
   /* the full width: little padding around and inside the tab; nothing sticks out of it */
-  .content { padding: .5rem; gap: .5rem; }
+  .content { padding: .5rem 0; gap: .5rem; }
+  .content > :not(.tab) { margin-inline: .5rem; }
   .devices { width: 100%; }
   .device { grid-template-columns: minmax(0, 1fr) auto; padding-inline: .25rem; }
   .device > * { min-width: 0; }
   .device .phone { grid-column: 1 / -1; }
   .device.app { grid-template-columns: minmax(0, 1fr) auto; }
   .device.app .phone { grid-column: auto; overflow-wrap: anywhere; }
-  .tab { padding: .75rem; }
+  .tab { padding: 1.25rem; border-radius: 0; border-inline: 0; } /* edge to edge, inner padding kept */
   form.inline, #tz-form { flex-wrap: wrap; }
   #tz-form select { flex: 1 1 12rem; min-width: 0; }
 }
@@ -650,7 +651,7 @@ body.app .admin-home { max-width: none; display: flex; flex-direction: column; g
 @media (prefers-reduced-motion: reduce) { .live-toggle { animation: none; } }
 @media (max-width: 720px) {
   .content > .statusdock { position: static; margin-bottom: 0; padding-inline: .75rem; }
-  .content > .dash-menu { margin-block: -.4rem; margin-inline-end: -.25rem; }
+  .content > .dash-menu { margin-block: .5rem; margin-inline-end: .5rem; max-width: calc(100% - 1rem); }
 }
 @media (max-width: 30rem) {
   .dash-menu .lang-menu { flex: none; }
