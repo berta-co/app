@@ -288,9 +288,12 @@ form.inline.add { max-width: 28rem; }
 .contact input:focus, .contact select:focus { background: var(--surface); border-color: var(--line); outline: 2px solid var(--fg); outline-offset: -1px; }
 form.inline.add.wide { max-width: 52rem; }
 @media (max-width: 640px) {
-  .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  /* compact: first and last name side by side, the phone under them, the delete button at the end; no gender for now */
+  .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 0 .25rem; padding-block: .25rem; }
   .contact > * { min-width: 0; }
-  .contact > .actions { grid-column: 1 / -1; }
+  .contact > .phone { grid-column: 1 / 3; }
+  .contact > select, form.inline.add.wide > select { display: none; }
+  .contact > .actions { grid-column: 3; grid-row: 1 / 3; }
   /* the new contact: two fields to a row, the button across the last */
   form.inline.add.wide { display: grid; grid-template-columns: 1fr 1fr; }
   form.inline.add.wide > :is(input, select) { width: 100%; min-width: 0; }
