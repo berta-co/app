@@ -8,11 +8,13 @@ import { sql } from "kysely"
 import { db } from "../db"
 import { Layout } from "./layout"
 import { origin } from "./origin"
+import { rateLimited } from "./rate-limit"
+import { clientIp } from "./visitor"
 import { notifyUser } from "./push"
 import { getSession } from "./session"
 import { acceptTerms, rememberTerms } from "./terms"
 import { en } from "./i18n/en"
-import { OAUTH_ACCESS_TTL_S, OAUTH_CLIENT_NAME_MAX, OAUTH_CODE_TTL_MS, OAUTH_REDIRECT_URIS_MAX, OAUTH_REDIRECT_URI_MAX, OAUTH_REFRESH_TTL_MS } from "./limits"
+import { OAUTH_ACCESS_TTL_S, OAUTH_CLEANUP_INTERVAL_MS, OAUTH_CLIENT_NAME_MAX, OAUTH_CODE_TTL_MS, OAUTH_REDIRECT_URIS_MAX, OAUTH_REDIRECT_URI_MAX, OAUTH_REGISTER_PER_IP_HOUR, OAUTH_REGISTER_TOTAL_HOUR, OAUTH_REFRESH_TTL_MS } from "./limits"
 
 const sha256 = (v: string) => new Bun.CryptoHasher("sha256").update(v).digest("hex")
 const random = () => Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url")
@@ -82,7 +84,14 @@ const cleanName = (v: unknown): string => {
     return s || "MCP client"
 }
 
+let lastCleanup = 0
+
 oauth.post("/register", cors({ origin: "*" }), async (c) => {
+    // Anonymous and cheap to call: limited per address and in all.
+    if (rateLimited(`oauth-register:${clientIp(c) ?? "unknown"}`, OAUTH_REGISTER_PER_IP_HOUR, 3600_000) || rateLimited("oauth-register", OAUTH_REGISTER_TOTAL_HOUR, 3600_000)) {
+        c.header("retry-after", "3600")
+        return c.json({ error: "temporarily_unavailable", error_description: "too many registrations, try again later" }, 429)
+    }
     const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null
     const uris = body?.redirect_uris
     if (!Array.isArray(uris) || uris.length < 1 || uris.length > OAUTH_REDIRECT_URIS_MAX || !uris.every(validRedirectUri)) {
@@ -93,13 +102,16 @@ oauth.post("/register", cors({ origin: "*" }), async (c) => {
     const name = cleanName(body?.client_name)
     const client_id = random()
 
-    // Housekeeping: drop expired codes and clients that registered but never completed a flow.
-    await db.deleteFrom("oauth_codes").where("expires_at", "<", sql<Date>`now()`).execute()
-    await db
-        .deleteFrom("oauth_clients")
-        .where("created_at", "<", sql<Date>`now() - interval '1 day'`)
-        .where(({ not, exists, selectFrom }) => not(exists(selectFrom("oauth_tokens").select("token_id").whereRef("oauth_tokens.client_id", "=", "oauth_clients.client_id"))))
-        .execute()
+    // Housekeeping, at most once a minute: drop expired codes and clients that registered but never completed a flow.
+    if (Date.now() - lastCleanup >= OAUTH_CLEANUP_INTERVAL_MS) {
+        lastCleanup = Date.now()
+        await db.deleteFrom("oauth_codes").where("expires_at", "<", sql<Date>`now()`).execute()
+        await db
+            .deleteFrom("oauth_clients")
+            .where("created_at", "<", sql<Date>`now() - interval '1 day'`)
+            .where(({ not, exists, selectFrom }) => not(exists(selectFrom("oauth_tokens").select("token_id").whereRef("oauth_tokens.client_id", "=", "oauth_clients.client_id"))))
+            .execute()
+    }
 
     await db.insertInto("oauth_clients").values({ client_id, client_name: name, redirect_uris: sql`${pgTextArray(uris)}::text[]` as unknown as string[] }).execute()
     return c.json(

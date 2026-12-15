@@ -92,15 +92,15 @@ export async function candidatePeople(userId: number, people: Person[]): Promise
 //  /import-contacts without the permission -> its button opens a new tab at /login?contacts=1 -> Google (contacts scope, offline)
 //  -> /login?code (Google's one registered redirect URI) -> finishContactsImport keeps the encrypted refresh token and answers with
 //  a page that tells the other tabs (public/login.js) and closes itself -> the /import-contacts tab reloads and now reads the contacts.
-const STATE = "g_state";
-const CONTACTS_FLAG = "login_contacts";
+// Its own state cookie (never the login's), and the flow is named by the state itself: a cookie left behind by an abandoned
+// import must not take over the next normal login.
+const STATE = "g_cstate";
+const STATE_PREFIX = "contacts.";
 
 /** /login?contacts=1 for a logged-in user: send them to Google's consent screen for the contacts scope (offline: we keep a refresh token). */
 export const startContactsImport = (c: Context, redirectUri: string) => {
-    const state = crypto.randomUUID();
-    const opts = { httpOnly: true, sameSite: "Lax" as const, secure, path: "/", maxAge: LOGIN_COOKIE_TTL_S };
-    setCookie(c, STATE, state, opts);
-    setCookie(c, CONTACTS_FLAG, "1", opts);
+    const state = `${STATE_PREFIX}${crypto.randomUUID()}`;
+    setCookie(c, STATE, state, { httpOnly: true, sameSite: "Lax" as const, secure, path: "/", maxAge: LOGIN_COOKIE_TTL_S });
     const params = new URLSearchParams({
         client_id: config.google.clientId,
         redirect_uri: redirectUri,
@@ -114,7 +114,8 @@ export const startContactsImport = (c: Context, redirectUri: string) => {
     return c.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params}`);
 };
 
-export const isContactsImport = (c: Context) => getCookie(c, CONTACTS_FLAG) === "1";
+/** Is this /login callback the answer to an import (its state says so)? */
+export const isContactsImport = (c: Context) => c.req.query("state")?.startsWith(STATE_PREFIX) === true;
 
 const genderValue = (g: number | null) => (g === null ? "" : String(g));
 
@@ -146,7 +147,6 @@ export async function finishContactsImport(c: Context, redirectUri: string) {
     const { code, state, error } = c.req.query();
     const expected = getCookie(c, STATE);
     deleteCookie(c, STATE, { path: "/" });
-    deleteCookie(c, CONTACTS_FLAG, { path: "/" });
     if (!state || state !== expected) return page("failed");
     if (error || !code) return page("denied");
     const userId = getSession(c)?.user_id;

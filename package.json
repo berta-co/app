@@ -16,18 +16,18 @@
     "typescript": "^7"
   },
   "dependencies": {
-    "@hono/bun": "^1.0.1",
+    "@hono/bun": "^1.0.2",
     "@hono/zod-validator": "^0.9.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@whiskeysockets/baileys": "^7.2.2",
     "cookie-signature": "^1.2.2",
-    "hono": "^4.13.20",
+    "hono": "^4.13.27",
     "kysely": "^0.29.9",
     "lucide": "^1.80.0",
     "p-queue": "^10.0.0",
     "posthog-js": "^1.455.4",
     "rrule": "^2.8.1",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "scripts": {

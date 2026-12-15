@@ -224,3 +224,14 @@ test("the consent screen names the terms, and only allowing records their accept
     await decide("allow");
     expect(await accepted()).toEqual([{ version: TERMS_VERSION }]);
 });
+
+test("anonymous client registration is limited per address", async () => {
+    const register = () => app.request("/oauth/register", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "203.0.113.77" }, body: JSON.stringify({ redirect_uris: ["https://example.com/cb"] }) });
+    for (let i = 0; i < 60; i++) expect((await register()).status).toBe(201);
+    const blocked = await register();
+    expect(blocked.status).toBe(429);
+    expect(blocked.headers.get("retry-after")).toBe("3600");
+    // Another address is not affected.
+    const other = await app.request("/oauth/register", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "203.0.113.78" }, body: JSON.stringify({ redirect_uris: ["https://example.com/cb"] }) });
+    expect(other.status).toBe(201);
+});

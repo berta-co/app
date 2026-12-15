@@ -297,6 +297,10 @@ export const OAUTH_REDIRECT_URIS_MAX = 10
 export const OAUTH_REDIRECT_URI_MAX = 2000
 /** A registered client's display name is cut to this. */
 export const OAUTH_CLIENT_NAME_MAX = 60
+/** Dynamic client registrations (anonymous): per address and in all, per hour; the clean-up of old ones runs at most this often. */
+export const OAUTH_REGISTER_PER_IP_HOUR = 60
+export const OAUTH_REGISTER_TOTAL_HOUR = 1000
+export const OAUTH_CLEANUP_INTERVAL_MS = 60_000
 /** Clock difference accepted on a signed worker request, and how long its nonce is remembered. */
 export const SIGNATURE_WINDOW_S = 60
 export const SIGNATURE_NONCE_TTL_MS = 2 * 60_000

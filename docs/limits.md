@@ -217,6 +217,7 @@ One image per template, and one per one-time message.
 |---|---|---|
 | Web session | 400 days | `SESSION_MAX_AGE_S` |
 | Google login / import round trip | 10 min | `LOGIN_COOKIE_TTL_S` |
+| OAuth client registrations (anonymous) | 60 per address and 1000 in all per hour; old unused clients are cleaned at most once a minute | `OAUTH_REGISTER_PER_IP_HOUR`, `OAUTH_REGISTER_TOTAL_HOUR`, `OAUTH_CLEANUP_INTERVAL_MS` |
 | OAuth code / access token / refresh token | 5 min / 1 h / 30 days (rotating) | `OAUTH_CODE_TTL_MS`, `OAUTH_ACCESS_TTL_S`, `OAUTH_REFRESH_TTL_MS` |
 | Redirect URIs per client / length | 10 / 2000 | `OAUTH_REDIRECT_URIS_MAX`, `OAUTH_REDIRECT_URI_MAX` |
 | Client display name | cut at 60 | `OAUTH_CLIENT_NAME_MAX` |

@@ -35,7 +35,8 @@ test("/login?contacts=1 sends a logged-in user to Google for the contacts scope,
     expect(loc.searchParams.get("scope")).toBe(CONTACTS_SCOPE);
     expect(loc.searchParams.get("access_type")).toBe("offline");
     expect(loc.searchParams.get("redirect_uri")).toEndWith("/login");
-    expect(res.headers.get("set-cookie")).toContain("login_contacts=1");
+    expect(res.headers.get("set-cookie")).toContain("g_cstate=contacts.");
+    expect(new URL(res.headers.get("location")!).searchParams.get("state")).toStartWith("contacts.");
     // Logged out: the normal login (no contacts scope).
     const anon = new URL((await app.request("/login?contacts=1", { redirect: "manual" })).headers.get("location")!);
     expect(anon.searchParams.get("scope")).toBe("openid email");
@@ -56,22 +57,22 @@ test("the callback keeps the encrypted refresh token and the page tells the othe
     process.env.GOOGLE_CLIENT_SECRET ||= "secret";
     const u = await makeUser();
     google([]);
-    const cookie = `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1`;
-    expect(await (await app.request("/login?code=c&state=zzz", { headers: { cookie } })).text()).toContain('data-status="failed"');
-    const ok = await (await app.request("/login?code=c&state=s1", { headers: { cookie } })).text();
+    const cookie = `${cookieFor(u.user_id)}; g_cstate=contacts.s1`;
+    expect(await (await app.request("/login?code=c&state=contacts.zzz", { headers: { cookie } })).text()).toContain('data-status="failed"');
+    const ok = await (await app.request("/login?code=c&state=contacts.s1", { headers: { cookie } })).text();
     expect(ok).toContain("data-contacts-done");
     expect(ok).toContain('data-status="ok"');
     expect(await loadGoogleToken(u.user_id)).toBe("rt");
     const raw = await db.selectFrom("google_tokens").select("refresh_token").where("user_id", "=", u.user_id).executeTakeFirstOrThrow();
     expect(raw.refresh_token).not.toContain("rt");
-    expect(await (await app.request("/login?error=access_denied&state=s1", { headers: { cookie } })).text()).toContain('data-status="denied"');
+    expect(await (await app.request("/login?error=access_denied&state=contacts.s1", { headers: { cookie } })).text()).toContain('data-status="denied"');
 });
 
 test("an unticked contacts permission keeps nothing", async () => {
     process.env.GOOGLE_CLIENT_SECRET ||= "secret";
     const u = await makeUser();
     google([], { refresh_token: "rt", scope: "openid email" });
-    const html = await (await app.request("/login?code=c&state=s1", { headers: { cookie: `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1` } })).text();
+    const html = await (await app.request("/login?code=c&state=contacts.s1", { headers: { cookie: `${cookieFor(u.user_id)}; g_cstate=contacts.s1` } })).text();
     expect(html).toContain('data-status="denied"');
     expect(await loadGoogleToken(u.user_id)).toBeNull();
 });
@@ -98,7 +99,7 @@ test("with the permission /import-contacts reads the contacts and lists the new 
         { names: [{ givenName: "Bad" }], phoneNumbers: [{ value: "123" }] },
         { names: [{ givenName: "Nophone" }] },
     ]);
-    await app.request("/login?code=c&state=s1", { headers: { cookie: `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1` } });
+    await app.request("/login?code=c&state=contacts.s1", { headers: { cookie: `${cookieFor(u.user_id)}; g_cstate=contacts.s1` } });
     const html = await (await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } })).text();
     expect(html).toContain("data-pick");
     expect(html).toContain('data-room="50"');
@@ -111,7 +112,7 @@ test("when Google no longer accepts the token it is dropped and the allow button
     process.env.GOOGLE_CLIENT_SECRET ||= "secret";
     const u = await makeUser();
     google([], undefined, 400);
-    await app.request("/login?code=c&state=s1", { headers: { cookie: `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1` } });
+    await app.request("/login?code=c&state=contacts.s1", { headers: { cookie: `${cookieFor(u.user_id)}; g_cstate=contacts.s1` } });
     const html = await (await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } })).text();
     expect(html).toContain("data-allow");
     expect(await loadGoogleToken(u.user_id)).toBeNull();
@@ -121,7 +122,7 @@ test("the new contacts can exceed the limit: the page lists them all and gives t
     process.env.GOOGLE_CLIENT_SECRET ||= "secret";
     const u = await makeUser();
     google(Array.from({ length: 51 }, (_, i) => ({ names: [{ givenName: `P${i}` }], phoneNumbers: [{ canonicalForm: `+97254${String(2000000 + i)}` }] })));
-    await app.request("/login?code=c&state=s1", { headers: { cookie: `${cookieFor(u.user_id)}; login_contacts=1; g_state=s1` } });
+    await app.request("/login?code=c&state=contacts.s1", { headers: { cookie: `${cookieFor(u.user_id)}; g_cstate=contacts.s1` } });
     const html = await (await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } })).text();
     expect(html).toContain('data-room="50"');
     expect(html.match(/data-phone=/g)!.length).toBe(51);
@@ -141,4 +142,13 @@ test("a picked batch is added through /api/contacts, with the gender", async () 
 test("the scripts are served", async () => {
     expect(await (await app.request("/login.js")).text()).toContain("contacts-allowed");
     expect(await (await app.request("/import-contacts.js")).text()).toContain("/api/contacts");
+});
+
+test("a stale import cookie does not take over a normal login (the flow is named by the state)", async () => {
+    const start = await app.request("/login", { headers: { cookie: "g_cstate=contacts.old; login_contacts=1" }, redirect: "manual" });
+    const state = new URL(start.headers.get("location")!).searchParams.get("state")!;
+    expect(state.startsWith("contacts.")).toBe(false);
+    // The callback of that login is the login's: with a wrong state it goes home, it is not the import's result page.
+    const res = await app.request(`/login?code=c&state=${encodeURIComponent(state)}`, { headers: { cookie: "g_cstate=contacts.old; login_contacts=1" }, redirect: "manual" });
+    expect(await res.text()).not.toContain("data-contacts-done");
 });

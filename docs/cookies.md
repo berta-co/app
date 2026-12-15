@@ -15,7 +15,7 @@ either needed for something the visitor asked for, or remembers a preference. Th
 | `session` | cookie | after Google sign-in | up to 400 days | keeps the user logged in |
 | `ref` | cookie | only after following a friend's referral link (`/r/<token>`); removed at sign-in | 30 days | remembers the link the visitor chose to follow, so signing up later credits the friend; holds the referrer's signed id, nothing about the visitor |
 | `terms` | cookie | after accepting the terms | like the session | remembers the user's choice |
-| `g_state`, `login_popup`, `login_next`, `login_contacts` | cookies | during sign-in and the contacts import | 10 minutes | security and the flow itself |
+| `g_state`, `g_cstate` (the contacts import), `login_popup`, `login_next` | cookies | during sign-in and the contacts import | 10 minutes | security and the flow itself |
 | `meta_test` | cookie | the admin only, after sending test events in `/admin` | 1 hour | the admin's own tool |
 | `__cf_bm` | cookie, set by Cloudflare | any request | 30 minutes | bot protection |
 | live updates token, Firebase data | local storage, IndexedDB, service worker | only after the user turns live updates on | until turned off | the feature the user asked for |
