@@ -3,7 +3,7 @@ import { expect, test } from "bun:test"
 import app from "./app"
 import { TAB_IDS } from "./tabs"
 
-const SECTIONS = ["start", ...TAB_IDS, "mcp"]
+const SECTIONS = ["start", ...TAB_IDS.filter((id) => id !== "connections"), "mcp"] // the Connections tab has no guide section of its own: "mcp" covers it
 
 test("the guide follows the dashboard tab order, with the side table of contents and an icon on every section", async () => {
     for (const lang of ["en", "he", "es", "pt"]) {
