@@ -14,12 +14,10 @@ export interface OnboardingApi {
     state(): Promise<OnboardingState>
     /** The user's first device, created unpaired when they have none. */
     ensureDevice(): Promise<{ device_id: number }>
-    /** Call only on the questionnaire step: `{ skip: true }` records it as skipped. */
-    questions(): Promise<{ survey_id: number; questions: SurveyQuestion[] } | { skip: true }>
-    /** The answers as survey form fields (`q_<id>`, `q_<id>_other`). Throws an ApiError (404: no survey to answer, 400: invalid). */
-    answer(form: Record<string, string | string[]>): Promise<void>
-    /** The first question was answered; the answers are sent after the last one. */
-    firstQuestionAnswered(): Promise<void>
+    /** Call only on the questionnaire step: `{ skip: true }` records it as skipped. `answered`: the questions already answered (a reload resumes). */
+    questions(): Promise<{ survey_id: number; questions: SurveyQuestion[]; answered: string[] } | { skip: true }>
+    /** One question's answer as survey form fields (`q_<id>`, `q_<id>_other`), saved at once; `done` when every required question has one. Throws an ApiError (404: no survey to answer, 400: invalid). */
+    answer(question: string, form: Record<string, string | string[]>): Promise<{ done: boolean }>
     skipQuestionnaire(): Promise<void>
     /** Throws an ApiError with the pairing error code. */
     pairCode(deviceId: number, phone: string): Promise<{ code: string; expires_in: number }>
@@ -40,8 +38,10 @@ export const realOnboardingApi: OnboardingApi = {
     state: async () => (await unwrap(await dashApi.onboarding.$get())) as OnboardingState,
     ensureDevice: async () => unwrap(await dashApi.onboarding.device.$post()),
     questions: async () => unwrap(await dashApi.onboarding.questionnaire.$get()),
-    answer: async (form) => void (await unwrap(await dashApi.onboarding.questionnaire.$post({ json: form }))),
-    firstQuestionAnswered: async () => void (await unwrap(await dashApi.onboarding.questionnaire.progress.$post())),
+    answer: async (question, form) => {
+        const r = await unwrap(await dashApi.onboarding.questionnaire.answer.$post({ json: { ...form, question } }))
+        return { done: r.done }
+    },
     skipQuestionnaire: async () => void (await unwrap(await dashApi.onboarding.questionnaire.skip.$post())),
     // The route reads its body itself, so its RPC type has no `json`.
     pairCode: async (deviceId, phone) => unwrap(await dashApi.devices[":id"]["pair-code"].$post({ param: { id: String(deviceId) }, json: { phone } } as { param: { id: string } })),

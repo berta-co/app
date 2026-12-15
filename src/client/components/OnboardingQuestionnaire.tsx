@@ -1,4 +1,4 @@
-// The onboarding's questionnaire: the user's language survey, one question per screen (multiple choice, all required).
+// The onboarding's questions: the user's language survey, one question per screen, each saved when answered (the server reports it).
 // Ticking a computer on a phone, in the question about devices, shows that pairing is easier there. The user cannot
 // skip it; only when there is no survey to answer (or it went away) is the step skipped, and the server records that.
 import { useEffect, useState } from "hono/jsx/dom"
@@ -68,7 +68,11 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
             (r) => {
                 if (!live) return
                 if ("skip" in r) onAdvance()
-                else setQuestions(r.questions)
+                else {
+                    // A reload resumes at the first question not answered yet.
+                    setIndex(Math.max(0, r.questions.findIndex((x) => !r.answered.includes(x.id))))
+                    setQuestions(r.questions)
+                }
             },
             () => live && setError(t.failed),
         )
@@ -87,12 +91,15 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
         }
     }
 
-    const send = async (values: Answers) => {
+    // Saves this question's answer at once; the answer to the last required one ends the step.
+    const send = async (q: SurveyQuestion, values: Answers, last: boolean) => {
         setBusy(true)
         setError("")
         try {
-            await api.answer(values)
-            onAdvance()
+            const { done } = await api.answer(q.id, Object.fromEntries(Object.entries(values).filter(([k]) => k === field(q) || k === otherField(q))))
+            if (done || last) return void onAdvance()
+            setIndex(index + 1)
+            setBusy(false)
         } catch (err) {
             // The survey went away meanwhile (404): nothing to answer, so the step is skipped.
             if (err instanceof ApiError && err.status === 404) return void (await skip())
@@ -101,20 +108,16 @@ export function OnboardingQuestionnaire({ api, onAdvance }: OnboardingProps) {
         }
     }
 
-    // Continue keeps this question's answer and shows the next one; the last one sends them all.
+    // Continue saves this question's answer and shows the next one.
     const submit = (e: Event) => {
         e.preventDefault()
-        if (!questions) return
+        if (!questions || busy) return
         const q = questions[index]!
         const values = { ...answers, ...readForm(e.currentTarget as HTMLFormElement, [q]) }
         // A checkbox group cannot be `required` in HTML: at least one choice in each required question is checked here (the server checks too).
         if (q.required && q.type === "multi" && !values[field(q)]?.length) return void setError(t.invalid)
         setAnswers(values)
-        setError("")
-        if (index === questions.length - 1) return void send(values)
-        // Only for the funnel (job/meta.ts): the user never waits for it.
-        if (index === 0) api.firstQuestionAnswered().catch(() => {})
-        setIndex(index + 1)
+        void send(q, values, index === questions.length - 1)
     }
 
     // Keeps each tick as it happens, so that the tip below follows the choices.

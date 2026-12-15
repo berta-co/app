@@ -165,11 +165,11 @@ test("an answered questionnaire, a test and a skipped test are each sent with th
         await db.insertInto("devices").values({ user_id: u.user_id, name: "P", phone_number: "972501234567", paired: true }).execute()
         await app.request("/dash/onboarding", { headers })
         await app.request("/en/dash", { headers })
-        expect((await app.request("/dash/onboarding/questionnaire", { method: "POST", headers, body: JSON.stringify({ q_q: "a" }) })).status).toBe(200)
+        expect((await app.request("/dash/onboarding/questionnaire/answer", { method: "POST", headers, body: JSON.stringify({ question: "q", q_q: "a" }) })).status).toBe(200)
         expect((await app.request("/dash/onboarding/test", { method: "POST", headers, body: "{}" })).status).toBe(200)
         await app.request("/en/dash", { headers })
         await new Promise((r) => setTimeout(r, 10))
-        expect(onboardingCalls().map((c) => c.properties.step ?? c.event)).toEqual(["pair", "questionnaire", "test", "onboarding_done"])
+        expect(onboardingCalls().map((c) => c.properties.step ?? c.event)).toEqual(["onboarding_answer", "pair", "questionnaire", "test", "onboarding_done"])
 
         const v = await makeUser()
         const vh = { ...headers, cookie: cookieFor(v.user_id) }

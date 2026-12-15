@@ -1,5 +1,6 @@
 import { afterAll, expect, setDefaultTimeout, test } from "bun:test"
 import { db } from "../db"
+import { resetDiscord, setDiscord } from "./discord"
 import app from "./app"
 import { OnboardingStep } from "./onboarding"
 import { setPushSpy } from "./push"
@@ -29,7 +30,8 @@ async function makeSurvey(open = true) {
 }
 const send = (method: "GET" | "POST", user_id: number, body?: unknown) =>
     app.request("/dash/onboarding/questionnaire", { method, headers: { "content-type": "application/json", origin: "http://localhost", cookie: cookieFor(user_id), "accept-language": "en" }, body: body === undefined ? undefined : JSON.stringify(body) })
-const responses = async (user_id: number) => await db.selectFrom("survey_responses").selectAll().where("user_id", "=", user_id).execute()
+const saved = async (user_id: number) => await db.selectFrom("onboarding_answers").selectAll().where("user_id", "=", user_id).orderBy("at").execute()
+const answer = (user_id: number, body: unknown) => app.request("/dash/onboarding/questionnaire/answer", { method: "POST", headers: { "content-type": "application/json", origin: "http://localhost", cookie: cookieFor(user_id), "accept-language": "en" }, body: JSON.stringify(body) })
 
 const call = (method: "GET" | "POST", path: string, user_id: number) =>
     app.request(`/dash/onboarding${path}`, { method, headers: { "content-type": "application/json", origin: "http://localhost", cookie: cookieFor(user_id) }, body: method === "POST" ? "{}" : undefined })
@@ -143,7 +145,7 @@ test("questionnaire GET returns the language survey's questions", async () => {
     expect(body.questions).toEqual(questions)
 })
 
-test("questionnaire GET skips when unconfigured, closed or answered", async () => {
+test("questionnaire GET skips when unconfigured or closed, and lists the questions already answered", async () => {
     const u = await makeUser()
     await db.deleteFrom("surveys").where("onboarding", "=", true).where("lang", "=", "en").execute()
     expect(await (await send("GET", u.user_id)).json()).toEqual({ skip: true })
@@ -156,60 +158,65 @@ test("questionnaire GET skips when unconfigured, closed or answered", async () =
 
     await makeSurvey()
     const a = await makeUser()
-    expect((await send("POST", a.user_id, { q_want: ["a"], q_audience: ["x"] })).status).toBe(200)
-    expect(await (await send("GET", a.user_id)).json()).toEqual({ skip: true })
-    expect(await rows(a.user_id, OnboardingStep.QuestionnaireSkipped)).toBe(0)
-    expect(await rows(a.user_id, OnboardingStep.Questionnaire)).toBe(1)
+    expect((await answer(a.user_id, { question: "want", q_want: ["a"] })).status).toBe(200)
+    expect(await (await send("GET", a.user_id)).json()).toMatchObject({ answered: ["want"] })
 })
 
-test("questionnaire POST: invalid answers are 400 and write nothing", async () => {
+test("each answer is saved on its own: the step ends with the last required question, the first one marks the funnel", async () => {
     await makeSurvey()
     const u = await makeUser()
-    const res = await send("POST", u.user_id, { q_want: ["zzz"], q_audience: ["x"] })
-    expect(res.status).toBe(400)
-    expect(await responses(u.user_id)).toHaveLength(0)
+    const first = await answer(u.user_id, { question: "want", q_want: ["a", "other"], q_want_other: "pets" })
+    expect(await first.json()).toEqual({ done: false })
+    expect(await rows(u.user_id, OnboardingStep.FirstQuestion)).toBe(1)
     expect(await rows(u.user_id, OnboardingStep.Questionnaire)).toBe(0)
-})
-
-test("questionnaire POST saves once, with no credits, and records the step", async () => {
-    await makeSurvey()
-    const u = await makeUser()
-    const res = await send("POST", u.user_id, { q_want: ["a", "other"], q_want_other: "pets", q_audience: ["y"] })
-    expect(res.status).toBe(200)
-    expect(await res.json()).toMatchObject({ step: expect.any(String) })
-    const again = await send("POST", u.user_id, { q_want: ["a"], q_audience: ["x"] })
-    expect([200, 409]).toContain(again.status)
-    const saved = await responses(u.user_id)
-    expect(saved).toHaveLength(1)
-    expect(saved[0]!.credits).toBe(0)
-    expect(saved[0]!.answers).toEqual({ want: { options: ["a", "other"], other: "pets" }, audience: { options: ["y"] } })
+    expect(await (await call("GET", "", u.user_id)).json()).toMatchObject({ step: "questionnaire" })
+    const last = await answer(u.user_id, { question: "audience", q_audience: ["y"] })
+    expect(await last.json()).toMatchObject({ done: true })
+    expect(await rows(u.user_id, OnboardingStep.Questionnaire)).toBe(1)
+    expect((await saved(u.user_id)).map((r) => [r.question, r.answer])).toEqual([["want", { options: ["a", "other"], other: "pets" }], ["audience", { options: ["y"] }]])
+    // Answering again replaces the answer.
+    await answer(u.user_id, { question: "audience", q_audience: ["x"] })
+    expect((await saved(u.user_id)).find((r) => r.question === "audience")!.answer).toEqual({ options: ["x"] })
     expect(await rows(u.user_id, OnboardingStep.Questionnaire)).toBe(1)
     expect(pushes.some(([id, st]) => id === u.user_id && JSON.stringify(st).includes("onboarding"))).toBe(true)
 })
 
-test("questionnaire POST: an empty required multiple-choice question is 400 and writes nothing", async () => {
+test("each first answer posts its own Discord message (user id, question, answer; never the email), a changed answer none", async () => {
     await makeSurvey()
     const u = await makeUser()
-    for (const body of [{ q_want: [], q_audience: ["x"] }, { q_want: ["a"] }, { q_want: ["a"], q_audience: [] }, { q_want: ["a", "a"], q_audience: ["x"] }]) {
-        expect((await send("POST", u.user_id, body)).status).toBe(400)
+    const posts: string[] = []
+    resetDiscord()
+    setDiscord((async (_url: unknown, init?: RequestInit) => (posts.push(JSON.parse(String(init?.body)).content), new Response("{}"))) as unknown as typeof fetch)
+    process.env.DISCORD_WEBHOOK_URL = "https://discord.test/hook"
+    try {
+        await answer(u.user_id, { question: "want", q_want: ["a"] })
+        await answer(u.user_id, { question: "audience", q_audience: ["y"] })
+        await answer(u.user_id, { question: "audience", q_audience: ["x"] })
+        await Bun.sleep(20)
+    } finally {
+        setDiscord(null)
+        delete process.env.DISCORD_WEBHOOK_URL
     }
-    expect(await responses(u.user_id)).toHaveLength(0)
-    expect(await rows(u.user_id, OnboardingStep.Questionnaire)).toBe(0)
+    expect(posts).toEqual([`🧭 User #${u.user_id} answered **Q**: A`, `🧭 User #${u.user_id} answered **F**: Y`])
 })
 
-test("the shipped onboarding surveys are three required questions: want and audience (multiple choice) and device (single choice)", async () => {
+test("an invalid answer is 400 and writes nothing", async () => {
+    await makeSurvey()
+    const u = await makeUser()
+    for (const body of [{ question: "want", q_want: ["zzz"] }, { question: "want", q_want: [] }, { question: "want", q_want: ["a", "a"] }, { question: "nope", q_x: ["a"] }, { q_want: ["a"] }]) {
+        expect((await answer(u.user_id, body)).status).toBe(400)
+    }
+    expect(await saved(u.user_id)).toHaveLength(0)
+    expect(await rows(u.user_id, OnboardingStep.FirstQuestion)).toBe(0)
+})
+
+test("the shipped onboarding surveys are four required questions: want and audience (multiple choice), device and whatsapp (single choice)", async () => {
     for (const lang of ["en", "he", "es", "pt"]) {
         const s = (await Bun.file(new URL(`../surveys/onboarding-${lang}.json`, import.meta.url)).json()) as { questions: { id: string; type: string; required: boolean; options: { id: string; other?: boolean }[] }[] }
-        expect(s.questions.map((q) => [q.id, q.type, q.required])).toEqual([["want", "multi", true], ["audience", "multi", true], ["device", "single", true]])
+        expect(s.questions.map((q) => [q.id, q.type, q.required])).toEqual([["want", "multi", true], ["audience", "multi", true], ["device", "single", true], ["whatsapp", "single", true]])
         expect(s.questions.slice(0, 2).every((q) => q.options.some((o) => o.other))).toBe(true)
         expect(s.questions[2]!.options.map((o) => o.id)).toEqual(["phone", "computer"])
+        expect(s.questions[3]!.options.map((o) => o.id)).toEqual(["regular", "business", "both"])
     }
 })
 
-test("questionnaire/progress records the first question once and leaves the step at the questionnaire", async () => {
-    const u = await makeUser()
-    for (let i = 0; i < 2; i++) expect((await call("POST", "/questionnaire/progress", u.user_id)).status).toBe(200)
-    const rows = await db.selectFrom("onboarding_steps").select("step").where("user_id", "=", u.user_id).execute()
-    expect(rows.map((r) => r.step)).toEqual([OnboardingStep.FirstQuestion])
-    expect(await (await call("GET", "", u.user_id)).json()).toMatchObject({ step: "questionnaire" })
-})

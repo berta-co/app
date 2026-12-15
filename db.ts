@@ -138,6 +138,15 @@ export interface OnboardingStepsTable {
     at: Generated<Date>;
 }
 
+export interface OnboardingAnswersTable {
+    user_id: number;
+    /** The question id in the onboarding survey. */
+    question: string;
+    survey_id: number;
+    answer: Jsonb<SurveyAnswer>;
+    at: Generated<Date>;
+}
+
 export interface DevicesTable {
     device_id: Generated<number>;
     user_id: number;
@@ -498,6 +507,7 @@ export interface Database {
     waitlist: WaitlistTable;
     notifications: NotificationsTable;
     onboarding_steps: OnboardingStepsTable;
+    onboarding_answers: OnboardingAnswersTable;
     emails: EmailsTable;
     referrals: ReferralsTable;
     google_tokens: GoogleTokensTable;

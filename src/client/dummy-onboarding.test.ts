@@ -20,8 +20,9 @@ test("the in-memory API walks pair, questionnaire and test, and fails the first 
     await Bun.sleep(40)
     expect((await api.pairingStatus(device_id)).status).toBe("paired")
     const q = await api.questions()
-    expect("questions" in q && q.questions.map((x) => [x.id, x.type])).toEqual([["want", "multi"], ["audience", "multi"], ["device", "multi"]])
-    await api.answer({ q_want: ["birthdays", "other"], q_want_other: "pets", q_audience: ["family"] })
+    expect("questions" in q && q.questions.map((x) => [x.id, x.type])).toEqual([["want", "multi"], ["audience", "multi"], ["device", "single"], ["whatsapp", "single"]])
+    expect(await api.answer("want", { q_want: ["birthdays"] })).toEqual({ done: false })
+    expect(await api.answer("whatsapp", { q_whatsapp: "both" })).toEqual({ done: true })
     expect(await api.sendTest()).toEqual({ error: "send_failed" })
     expect(await api.sendTest()).toEqual({ ok: true })
     await api.skipTest()
@@ -39,10 +40,10 @@ test("a forced pairing default overrides the device's", () => {
     setPairingDefault(null)
 })
 
-test("every language's sample questions are the three multiple-choice ones", async () => {
+test("every language's sample questions are the four onboarding ones", async () => {
     for (const lang of ["en", "he", "es", "pt"] as const) {
         const q = await dummyOnboardingApi({ lang }).questions()
-        expect("questions" in q && q.questions.map((x) => x.type)).toEqual(["multi", "multi", "multi"])
+        expect("questions" in q && q.questions.map((x) => x.type)).toEqual(["multi", "multi", "single", "single"])
     }
 })
 

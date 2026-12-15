@@ -1,11 +1,11 @@
-// Discord alerts for the owner (new feedback, signups, answered surveys, app errors) through an incoming webhook (DISCORD_WEBHOOK_URL in .env).
+// Discord alerts for the owner (new feedback, signups, answered surveys and onboarding questions, app errors) through an incoming webhook (DISCORD_WEBHOOK_URL in .env).
 // Fire-and-forget: nothing here throws, blocks or fails a request. Without the URL, or under `bun test` (NODE_ENV=test) unless a
 // fetch was injected with setDiscord, nothing is sent.
 import { DISCORD_DEDUPE_MS, DISCORD_ERRORS_PER_HOUR, DISCORD_MAX_CHARS } from "./limits"
 
-export type DiscordKind = "signup" | "feedback" | "survey" | "error"
+export type DiscordKind = "signup" | "feedback" | "survey" | "onboarding" | "error"
 
-const PREFIX: Record<DiscordKind, string> = { signup: "🆕", feedback: "💬", survey: "📝", error: "🚨" }
+const PREFIX: Record<DiscordKind, string> = { signup: "🆕", feedback: "💬", survey: "📝", onboarding: "🧭", error: "🚨" }
 const HOUR_MS = 60 * 60_000
 
 let injected: typeof fetch | null = null

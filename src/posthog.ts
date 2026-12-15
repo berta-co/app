@@ -12,7 +12,7 @@ import { SITE_ORIGIN } from "./origin"
 import { getSession } from "./session"
 import { visitorOf } from "./visitor"
 
-export type AnalyticsEvent = "$pageview" | "signin_click" | "signup" | "onboarding_step" | "onboarding_done"
+export type AnalyticsEvent = "$pageview" | "signin_click" | "signup" | "onboarding_step" | "onboarding_done" | "onboarding_answer"
 
 const UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"]
 const MOBILE = /Mobi|Android|iPhone|iPad/

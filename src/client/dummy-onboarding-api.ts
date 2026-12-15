@@ -29,9 +29,9 @@ export function dummyOnboardingApi({ lang, fail = false, pairMs = DUMMY_PAIR_MS 
     return {
         state: async () => ({ step: "questionnaire", device_id: null, phone: null }),
         ensureDevice: async () => ({ device_id: 1 }),
-        questions: async () => ({ survey_id: 1, questions: SURVEYS[lang].questions }),
-        answer: async () => {},
-        firstQuestionAnswered: async () => {},
+        questions: async () => ({ survey_id: 1, questions: SURVEYS[lang].questions, answered: [] }),
+        // Done with the last question; nothing is saved.
+        answer: async (question) => ({ done: question === SURVEYS[lang].questions.at(-1)?.id }),
         skipQuestionnaire: async () => {},
         async pairCode() {
             shownAt = Date.now()

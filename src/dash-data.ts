@@ -21,7 +21,7 @@ import { WorkerError, sendTest } from "./worker-client"
 import { CONTACT_NAME_MAX, CREDIT_PACKS_LISTED, ONBOARDING_SKIP_AFTER_FAILURE_MS } from "./limits"
 import { currentStepDetail, OnboardingStep, onboardingSurvey, recordStep } from "./onboarding"
 import { track } from "./posthog"
-import { submitSurvey, unavailable } from "./surveys"
+import { answeredQuestions, saveAnswer } from "./onboarding-answers"
 
 type Env = { Variables: { user_id: number } }
 
@@ -232,41 +232,31 @@ export const dashData = new Hono<Env>()
         void notifyUser(user_id, ["devices", "onboarding"])
         return c.json({ device_id })
     })
-    // The onboarding questionnaire: the user's language survey, or { skip: true } (recorded as skipped) when there is none to answer.
+    // The onboarding questions: those of the user's language survey, plus the ids already answered, or { skip: true } (recorded as skipped) when there are none.
     .get("/onboarding/questionnaire", async (c) => {
         const user_id = c.get("user_id")
         const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))
         const survey = await onboardingSurvey(lang)
-        const why = survey && survey.lang === lang ? await unavailable(survey, user_id) : undefined
-        if (survey && survey.lang === lang && !why) return c.json({ survey_id: survey.survey_id, questions: survey.questions })
-        // Already answered counts as done; the other reasons (none configured, closed, full) skip.
-        if (why === "answered") {
-            if (await recordStep(user_id, OnboardingStep.Questionnaire)) reportOnboarding(c, { step: "questionnaire" })
-        } else if (await recordStep(user_id, OnboardingStep.QuestionnaireSkipped)) reportOnboarding(c, { step: "questionnaire_skipped" })
+        if (survey && survey.open && survey.lang === lang) return c.json({ survey_id: survey.survey_id, questions: survey.questions, answered: await answeredQuestions(user_id) })
+        if (await recordStep(user_id, OnboardingStep.QuestionnaireSkipped)) reportOnboarding(c, { step: "questionnaire_skipped" })
         void notifyUser(user_id, "onboarding")
         return c.json({ skip: true as const })
     })
-    .post("/onboarding/questionnaire", async (c) => {
+    // One answer, saved the moment it is given: { question, q_<id>, q_<id>_other }. `done` once every required question has one.
+    .post("/onboarding/questionnaire/answer", async (c) => {
         const user_id = c.get("user_id")
-        const survey = await onboardingSurvey(pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language")))
-        if (!survey) return c.json(notFound, 404)
-        const id = survey.survey_id
+        const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))
+        const survey = await onboardingSurvey(lang)
+        if (!survey || !survey.open) return c.json(notFound, 404)
         const form = await c.req.json().catch(() => undefined)
-        if (typeof form !== "object" || form === null || Array.isArray(form)) return c.json({ error: "invalid" }, 400)
-        const result = await submitSurvey(user_id, id, form as Record<string, unknown>)
-        if (result === "invalid") return c.json({ error: "invalid" }, 400)
-        // Answered already counts as done; a closed or full survey cannot be answered, so the step is skipped.
-        const answered = result === "done" || result === "answered"
-        const written = await recordStep(user_id, answered ? OnboardingStep.Questionnaire : OnboardingStep.QuestionnaireSkipped)
+        if (typeof form !== "object" || form === null || Array.isArray(form) || typeof (form as { question?: unknown }).question !== "string") return c.json({ error: "invalid" }, 400)
+        const saved = await saveAnswer(user_id, survey, (form as { question: string }).question, form as Record<string, unknown>)
+        if (saved.result === "invalid") return c.json({ error: "invalid" }, 400)
+        // The question and its chosen options (their ids), never what the user typed.
+        if (saved.first) track(c, "onboarding_answer", { question: (form as { question: string }).question, answer: (saved.answer.options ?? []).join(","), lang })
         void notifyUser(user_id, "onboarding")
-        return c.json({ step: await stepAfter(c, user_id, answered ? "questionnaire" : "questionnaire_skipped", written) })
-    })
-    // The first question was answered (the answers themselves arrive together, after the last): a step of its own in the funnel.
-    .post("/onboarding/questionnaire/progress", async (c) => {
-        const user_id = c.get("user_id")
-        await recordStep(user_id, OnboardingStep.FirstQuestion)
-        void notifyUser(user_id, "onboarding")
-        return c.json({ ok: true as const })
+        if (!saved.complete) return c.json({ done: false as const })
+        return c.json({ done: true as const, step: await stepAfter(c, user_id, "questionnaire", saved.newlyComplete) })
     })
     .post("/onboarding/questionnaire/skip", async (c) => {
         const user_id = c.get("user_id")

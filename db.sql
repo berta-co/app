@@ -346,6 +346,17 @@ CREATE TABLE onboarding_steps (
     PRIMARY KEY (user_id, step)
 );
 
+-- onboarding_answers: one row per onboarding question a user answered (src/onboarding-answers.ts), saved the moment it is answered,
+-- not as a survey. `question` is the question id of the onboarding survey (surveys.onboarding) it was read from, `answer` a SurveyAnswer, `survey_id` the survey it was read from (no FK: surveys can be cleaned up).
+CREATE TABLE onboarding_answers (
+    user_id   int         NOT NULL REFERENCES users ON DELETE CASCADE,
+    question  text        NOT NULL,
+    survey_id int         NOT NULL,
+    answer    jsonb       NOT NULL,
+    at        timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (user_id, question)
+);
+
 -- emails: promotional emails (job/reminders.ts), at most one per user and `type` (app-level enum ReminderEmail).
 -- A row is claimed before sending; sent_at stays NULL when the send failed, and it is retried up to REMINDER_TRIES.
 CREATE TABLE emails (
