@@ -14,8 +14,10 @@
     const box = (li) => li.querySelector("input");
     const chosen = () => items.filter((li) => box(li).checked);
 
+    const label = submit.textContent;
     const update = () => {
         const n = chosen().length;
+        submit.textContent = n ? `${label} (${n})` : label;
         const over = Math.max(0, n - room);
         status.textContent = over ? fill(root.dataset.over, { room, over }) : fill(root.dataset.count, { n, room });
         submit.disabled = n === 0 || over > 0;
