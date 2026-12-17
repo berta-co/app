@@ -7,7 +7,8 @@ import en from "../../surveys/onboarding-en.json"
 import es from "../../surveys/onboarding-es.json"
 import he from "../../surveys/onboarding-he.json"
 import pt from "../../surveys/onboarding-pt.json"
-import type { OnboardingApi } from "./onboarding-api"
+import { askedQuestions } from "../asked-questions"
+import { prefersCodePairing, type OnboardingApi } from "./onboarding-api"
 
 const SURVEYS = { en, es, he, pt } as unknown as Record<Lang, { questions: SurveyQuestion[] }>
 /** The code and QR text shown (neither pairs anything). */
@@ -26,12 +27,13 @@ export type DummyOptions = {
 export function dummyOnboardingApi({ lang, fail = false, pairMs = DUMMY_PAIR_MS }: DummyOptions): OnboardingApi {
     let shownAt: number | null = null
     let failNext = fail
+    const asked = () => askedQuestions(SURVEYS[lang].questions, !prefersCodePairing())
     return {
         state: async () => ({ step: "questionnaire", device_id: null, phone: null }),
         ensureDevice: async () => ({ device_id: 1 }),
-        questions: async () => ({ survey_id: 1, questions: SURVEYS[lang].questions, answered: [] }),
+        questions: async () => ({ survey_id: 1, questions: asked(), answered: [] }),
         // Done with the last question; nothing is saved.
-        answer: async (question) => ({ done: question === SURVEYS[lang].questions.at(-1)?.id }),
+        answer: async (question) => ({ done: question === asked().at(-1)?.id }),
         skipQuestionnaire: async () => {},
         async pairCode() {
             shownAt = Date.now()

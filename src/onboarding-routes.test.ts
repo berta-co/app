@@ -232,3 +232,18 @@ test("pair step: Skip works once, then the reason is asked, then pairing returns
     expect(await (await call("GET", "", u.user_id)).json()).toMatchObject({ step: "pair", pair_skipped: true })
     expect((await call("POST", "/pair/skip", u.user_id)).status).toBe(409)
 })
+
+test("on a computer the device question is neither asked nor needed; on a phone it is", async () => {
+    await db.insertInto("surveys").values({ title: "t", lang: "en", credits: 0, open: true, onboarding: true, questions: [...questions, { id: "device", type: "single" as const, text: "D", required: true, options: [{ id: "phone", text: "P" }, { id: "computer", text: "C" }] }] }).returning("survey_id").executeTakeFirstOrThrow().then((r) => surveyIds.push(r.survey_id))
+    const ids = async (user_id: number, query: string) => ((await (await call("GET", `/questionnaire${query}`, user_id)).json()) as { questions: { id: string }[] }).questions.map((q) => q.id)
+    const computer = await makeUser()
+    const phone = await makeUser()
+    expect(await ids(phone.user_id, "")).toEqual(["want", "audience", "device"])
+    expect(await ids(computer.user_id, "?computer=1")).toEqual(["want", "audience"])
+
+    await answer(computer.user_id, { question: "want", q_want: ["a"], computer: true })
+    expect(await (await answer(computer.user_id, { question: "audience", q_audience: ["x"], computer: true })).json()).toEqual({ done: true, step: "pair" })
+
+    await answer(phone.user_id, { question: "want", q_want: ["a"] })
+    expect(await (await answer(phone.user_id, { question: "audience", q_audience: ["x"] })).json()).toEqual({ done: false })
+})

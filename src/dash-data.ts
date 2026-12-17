@@ -17,6 +17,7 @@ import { getRunway } from "./runway"
 import { notifyUser } from "./push"
 import type { Lang } from "./i18n"
 import type { OnboardingStepName } from "./onboarding"
+import { askedQuestions } from "./asked-questions"
 import { WorkerError, sendTest } from "./worker-client"
 import { CONTACT_NAME_MAX, CREDIT_PACKS_LISTED, ONBOARDING_SKIP_AFTER_FAILURE_MS } from "./limits"
 import { currentStepDetail, OnboardingStep, onboardingSurvey, recordStep } from "./onboarding"
@@ -238,12 +239,12 @@ export const dashData = new Hono<Env>()
         const user_id = c.get("user_id")
         const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))
         const survey = await onboardingSurvey(lang)
-        if (survey && survey.open && survey.lang === lang) return c.json({ survey_id: survey.survey_id, questions: survey.questions, answered: await answeredQuestions(user_id) })
+        if (survey && survey.open && survey.lang === lang) return c.json({ survey_id: survey.survey_id, questions: askedQuestions(survey.questions, c.req.query("computer") === "1"), answered: await answeredQuestions(user_id) })
         if (await recordStep(user_id, OnboardingStep.QuestionnaireSkipped)) reportOnboarding(c, { step: "questionnaire_skipped" })
         void notifyUser(user_id, "onboarding")
         return c.json({ skip: true as const })
     })
-    // One answer, saved the moment it is given: { question, q_<id>, q_<id>_other }. `done` once every required question has one.
+    // One answer, saved the moment it is given: { question, computer?, q_<id>, q_<id>_other }. `done` once every required question has one.
     .post("/onboarding/questionnaire/answer", async (c) => {
         const user_id = c.get("user_id")
         const lang = pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language"))
@@ -251,7 +252,8 @@ export const dashData = new Hono<Env>()
         if (!survey || !survey.open) return c.json(notFound, 404)
         const form = await c.req.json().catch(() => undefined)
         if (typeof form !== "object" || form === null || Array.isArray(form) || typeof (form as { question?: unknown }).question !== "string") return c.json({ error: "invalid" }, 400)
-        const saved = await saveAnswer(user_id, survey, (form as { question: string }).question, form as Record<string, unknown>)
+        const asked = askedQuestions(survey.questions, (form as { computer?: unknown }).computer === true)
+        const saved = await saveAnswer(user_id, { ...survey, questions: asked }, (form as { question: string }).question, form as Record<string, unknown>)
         if (saved.result === "invalid") return c.json({ error: "invalid" }, 400)
         // The question and its chosen options (their ids), never what the user typed.
         if (saved.first) track(c, "onboarding_answer", { question: (form as { question: string }).question, answer: (saved.answer.options ?? []).join(","), lang })

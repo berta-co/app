@@ -41,9 +41,10 @@ export const errorCode = (e: unknown): string => (e instanceof ApiError ? e.code
 export const realOnboardingApi: OnboardingApi = {
     state: async () => (await unwrap(await dashApi.onboarding.$get())) as OnboardingState,
     ensureDevice: async () => unwrap(await dashApi.onboarding.device.$post()),
-    questions: async () => unwrap(await dashApi.onboarding.questionnaire.$get()),
+    // The route reads the query itself, so its RPC type has no `query`.
+    questions: async () => unwrap(await dashApi.onboarding.questionnaire.$get({ query: prefersCodePairing() ? {} : { computer: "1" } } as object)),
     answer: async (question, form) => {
-        const r = await unwrap(await dashApi.onboarding.questionnaire.answer.$post({ json: { ...form, question } }))
+        const r = await unwrap(await dashApi.onboarding.questionnaire.answer.$post({ json: { ...form, question, computer: !prefersCodePairing() } }))
         return { done: r.done }
     },
     skipQuestionnaire: async () => void (await unwrap(await dashApi.onboarding.questionnaire.skip.$post())),

@@ -11,6 +11,7 @@ test("the in-memory API touches no server", async () => {
 })
 
 test("the in-memory API walks pair, questionnaire and test, and fails the first test once with fail", async () => {
+    setPairingDefault("code")
     const api = dummyOnboardingApi({ lang: "en", fail: true, pairMs: 20 })
     expect(DUMMY_PAIR_MS).toBeGreaterThan(0)
     const { device_id } = await api.ensureDevice()
@@ -30,6 +31,7 @@ test("the in-memory API walks pair, questionnaire and test, and fails the first 
     api.openQrSocket(device_id, (m) => seen.push(m.type))
     await Bun.sleep(60)
     expect(seen).toEqual(["qr", "paired"])
+    setPairingDefault(null)
 })
 
 test("a forced pairing default overrides the device's", () => {
@@ -40,11 +42,18 @@ test("a forced pairing default overrides the device's", () => {
     setPairingDefault(null)
 })
 
-test("every language's sample questions are the three onboarding ones", async () => {
+test("every language's sample questions: three on a phone, no device question on a computer", async () => {
     for (const lang of ["en", "he", "es", "pt"] as const) {
-        const q = await dummyOnboardingApi({ lang }).questions()
-        expect("questions" in q && q.questions.map((x) => x.type)).toEqual(["multi", "multi", "single"])
+        const types = async () => {
+            const q = await dummyOnboardingApi({ lang }).questions()
+            return "questions" in q && q.questions.map((x) => x.type)
+        }
+        setPairingDefault("code")
+        expect(await types()).toEqual(["multi", "multi", "single"])
+        setPairingDefault("qr")
+        expect(await types()).toEqual(["multi", "multi"])
     }
+    setPairingDefault(null)
 })
 
 test("the questionnaire has no visible Skip, and the host starts from the first step", async () => {
