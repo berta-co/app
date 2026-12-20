@@ -5,9 +5,9 @@
     const rows = JSON.parse(svg.dataset.funnel)
     // [Source (src/funnel.ts), name, color]
     const SOURCES = [[1, "Emails", "#e87ba4"], [2, "Ads", "#2a78d6"], [3, "Search", "#008300"], [4, "Referrals", "#eda100"], [5, "Social", "#1baf7a"], [6, "Direct", "#eb6834"]]
-    const STAGES = [["Visited", "#bcd6ee"], ["Clicked sign in", "#b4e0d8"], ["Signed up", "#c5e29a"], ["Paired a phone", "#8fbf66"], ["Created a schedule", "#f6d183"], ["First message sent", "#f3ad77"], ["Bought", "#ee8682"]]
+    const STAGES = [["Visited", "#bcd6ee"], ["Clicked sign in", "#b4e0d8"], ["Signed up", "#c5e29a"], ["Paired a phone", "#8fbf66"], ["Created a template", "#f0e08a"], ["Created a schedule", "#f6d183"], ["First message sent", "#f3ad77"], ["Bought", "#ee8682"]]
     // [step the emails leave from, which emails], in the order of each row's `mail`
-    const MAIL = [[2, "welcome, invite, questions, pair"], [3, "test, contacts, schedule, logged out"], [4, "connect an app"], [5, "referral, survey, credits"]]
+    const MAIL = [[2, "welcome, invite, questions, pair"], [3, "test, contacts, schedule, logged out"], [5, "connect an app"], [6, "referral, survey, credits"]]
     const num = (n) => n.toLocaleString("en")
     const sum = (list, of) => list.reduce((t, r) => t + of(r), 0)
     let src = null
@@ -32,7 +32,7 @@
             at += w
         })
         STAGES.forEach(([name, color], i) => {
-            const y = top + i * h, a = W[i] / 2, b = (i < 6 ? W[i + 1] : W[i] * 0.96) / 2
+            const y = top + i * h, a = W[i] / 2, b = (i < 7 ? W[i + 1] : W[i] * 0.96) / 2
             out += `<path fill="${color}" d="M${cx - a} ${y} H${cx + a} Q${cx + (a + b) / 2 - (a - b) * 0.14} ${y + h / 2} ${cx + b} ${y + h} H${cx - b} Q${cx - (a + b) / 2 + (a - b) * 0.14} ${y + h / 2} ${cx - a} ${y}Z"/>`
             out += `<text class="step" x="${cx}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="16">${name}: ${i < 2 && !counting ? "not counted yet" : num(v[i])}</text>`
         })

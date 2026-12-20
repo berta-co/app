@@ -48,7 +48,7 @@ const Outcome = ({ c }: { c: Context }) => (
 /** The system in one line. */
 const SystemStats = ({ s }: { s: Awaited<ReturnType<typeof getSystemStats>> }) => (
     <dl class="admin-stats">
-        {([["Users", s.users], ["Paired devices", s.paired_devices], [`Messages sent, ${ANALYTICS_DAYS} days`, s.sent], [`Messages failed, ${ANALYTICS_DAYS} days`, s.failed]] as const).map(([label, value]) => (
+        {([["Users", s.users], ["Paired devices", s.paired_devices], ["Users with a template", s.with_template], [`Messages sent, ${ANALYTICS_DAYS} days`, s.sent], [`Messages failed, ${ANALYTICS_DAYS} days`, s.failed]] as const).map(([label, value]) => (
             <div>
                 <dt>{label}</dt>
                 <dd>{value}</dd>
@@ -60,7 +60,7 @@ const SystemStats = ({ s }: { s: Awaited<ReturnType<typeof getSystemStats>> }) =
 /** The funnel (src/admin-stats.ts), drawn by public/admin-funnel.js. */
 const Funnel = ({ f }: { f: Awaited<ReturnType<typeof getFunnel>> }) => (
     <div class="admin-funnel">
-        <svg id="funnel" viewBox="-100 -96 930 612" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Sources flowing into a funnel from visit to purchase, with email paths leading back to the start" data-funnel={JSON.stringify(f.rows)} data-counting={f.visitsSince ? "yes" : "no"} />
+        <svg id="funnel" viewBox="-100 -96 930 668" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Sources flowing into a funnel from visit to purchase, with email paths leading back to the start" data-funnel={JSON.stringify(f.rows)} data-counting={f.visitsSince ? "yes" : "no"} />
         <script src={asset("/admin-funnel.js")} defer></script>
     </div>
 )

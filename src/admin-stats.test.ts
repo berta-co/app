@@ -31,7 +31,7 @@ test("users, paired devices and the messages of the last 30 days", async () => {
 })
 
 const rowOf = (rows: FunnelRow[], source: number | null): FunnelRow =>
-    rows.find((r) => r.source === source) ?? { source, steps: [0, 0, 0, 0, 0, 0, 0], mail: [[0, 0], [0, 0], [0, 0], [0, 0]] }
+    rows.find((r) => r.source === source) ?? { source, steps: [0, 0, 0, 0, 0, 0, 0, 0], mail: [[0, 0], [0, 0], [0, 0], [0, 0]] }
 const minus = (a: number[], b: number[]) => a.map((n, i) => n - b[i]!)
 
 test("the funnel counts visitors, accounts and emails by source", async () => {
@@ -47,6 +47,7 @@ test("the funnel counts visitors, accounts and emails by source", async () => {
     const paired = await makeUser()
     await db.insertInto("devices").values({ user_id: paired.user_id, name: "P", paired_at: NOW }).execute()
     const bought = await makeUser()
+    await db.insertInto("templates").values({ user_id: bought.user_id, name: "T", body: "b", lang: "en", created_at: NOW }).execute()
     const payment_id = `pay_funnel_${crypto.randomUUID()}`
     await db.insertInto("payments").values({ payment_id, user_id: bought.user_id, product_id: "p" }).execute()
     for (const user_id of [scheduled.user_id, paired.user_id, bought.user_id]) await db.updateTable("users").set({ source: Source.Search }).where("user_id", "=", user_id).execute()
@@ -60,7 +61,7 @@ test("the funnel counts visitors, accounts and emails by source", async () => {
 
     const funnel = await getFunnel(NOW)
     const after = rowOf(funnel.rows, Source.Search)
-    expect(minus(after.steps, before.steps)).toEqual([2, 1, 3, 2, 1, 0, 1])
+    expect(minus(after.steps, before.steps)).toEqual([2, 1, 3, 2, 2, 1, 0, 1])
     expect(after.mail.map((m, i) => minus(m, before.mail[i]!))).toEqual([[1, 1], [1, 0], [1, 1], [0, 0]])
     expect(funnel.visitsSince! <= utcDay(40, NOW)).toBe(true)
 })
