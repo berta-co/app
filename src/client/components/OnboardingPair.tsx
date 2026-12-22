@@ -51,6 +51,7 @@ export function OnboardingPair({ api, state, onAdvance }: OnboardingProps) {
         <section class="onb-step">
             <h1>{t.title}</h1>
             <p class="muted">{t.lead}</p>
+            <p class="muted small">{t.trust}</p>
             {state.pair_skipped && <p class="onb-tip" role="note">{t.required}</p>}
             {deviceError ? (
                 <>
@@ -89,15 +90,18 @@ export function CodePairing({ api, deviceId, phone: known, onPaired }: { api: On
         e.preventDefault()
         setError("")
         setPhase("asking")
+        api.reportPair("asked", "code")
         try {
             const r = await api.pairCode(deviceId, phone)
             asked.current = true
             setCode(r.code)
             setCopied(false)
             setPhase("code")
+            api.reportPair("shown", "code")
         } catch (err) {
             const c = errorCode(err)
             if (c === "already_paired") return onPaired()
+            api.reportPair("failed", "code", c)
             setError(pairError(c))
             setPhase("phone")
         }
@@ -118,6 +122,7 @@ export function CodePairing({ api, deviceId, phone: known, onPaired }: { api: On
                     live = false
                     onPaired()
                 } else if (s.status === "failed" || s.status === "none") {
+                    api.reportPair("failed", "code", s.status === "none" ? "expired" : (s.error ?? "internal"))
                     setError(s.status === "none" ? t.expired : pairError(s.error))
                     setPhase("phone")
                 }
@@ -190,12 +195,17 @@ function QrPairing({ api, deviceId, onPaired }: { api: OnboardingApi; deviceId: 
         setSvg("")
         setError("")
         setStatus(p.connecting)
+        api.reportPair("asked", "qr")
+        let shown = false
         const close = api.openQrSocket(deviceId, async (msg) => {
             if (msg.type === "qr") {
                 const markup = await qrSvg(msg.qr)
                 if (!live) return
                 setSvg(markup)
                 setStatus(p.waiting)
+                // The code refreshes every few seconds: reported once.
+                if (!shown) api.reportPair("shown", "qr")
+                shown = true
             } else if (msg.type === "paired") {
                 setSvg("")
                 setStatus(p.paired)
@@ -203,6 +213,7 @@ function QrPairing({ api, deviceId, onPaired }: { api: OnboardingApi; deviceId: 
             } else {
                 setSvg("")
                 setStatus("")
+                api.reportPair("failed", "qr", msg.code)
                 setError(pairError(msg.code))
             }
         })

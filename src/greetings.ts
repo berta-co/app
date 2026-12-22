@@ -3,10 +3,11 @@
 // template and the schedule are made only at the end, by the same functions as everywhere else.
 import { sql } from "kysely"
 import { db } from "../db"
-import { addGroupSchedule, addSchedules, getTimezone, listContacts, listGroups, NotFoundError, ValidationError } from "./api"
+import { addGroupSchedule, addSchedules, getTimezone, listContacts, listGroups, NotFoundError, templateBody, ValidationError } from "./api"
 import { GREETING_DESIGNS, GREETING_OCCASIONS, GREETING_WANTS, greetingImage, greetingWhen, localTime, suggestOccasion, type GreetingDesign, type GreetingOccasion } from "./greeting-options"
 import type { Lang } from "./i18n"
 import { langs } from "./i18n/langs"
+import { hasFooter } from "./footer"
 import { BASE, BATCH_MAX, SCHEDULE_TITLE_MAX } from "./limits"
 import { OnboardingStep, recordStep } from "./onboarding"
 import { notifyUser } from "./push"
@@ -60,8 +61,10 @@ export const leaveForGoogle = (userId: number) =>
 
 /** What the step shows: the choices so far, the suggestion and the groups and contacts to pick from. */
 export async function getGreeting(userId: number) {
-    const [choices, suggested, contacts, groups, device] = await Promise.all([greetingChoices(userId), suggestedOccasion(userId), listContacts(userId), listGroups(userId), greetingDevice(userId)])
+    const [choices, suggested, contacts, groups, device, footer] = await Promise.all([greetingChoices(userId), suggestedOccasion(userId), listContacts(userId), listGroups(userId), greetingDevice(userId), hasFooter(userId)])
     return {
+        /** Whether the message goes out with "berta.co" at its end. */
+        footer,
         ...choices,
         suggested,
         contacts: contacts.map((c) => ({ contact_id: c.contact_id, name: c.name, first_name: c.first_name, phone: c.phone })),
@@ -100,10 +103,10 @@ export async function chooseDesign(userId: number, design: unknown): Promise<Gre
 }
 
 /** The user's template of this design, made with its picture if they have none with its text. A group's has no name to fill in. */
-async function designTemplate(userId: number, design: GreetingDesign, lang: Lang, group: boolean): Promise<{ template_id: number; created: boolean }> {
+async function designTemplate(userId: number, design: GreetingDesign, lang: Lang, group: boolean, edited?: string): Promise<{ template_id: number; created: boolean }> {
     const text = langs[lang].dash.onboarding.greeting.templates[design]!
     const name = text.name
-    const body = group ? text.groupBody : text.body
+    const body = edited ?? (group ? text.groupBody : text.body)
     const existing = await db.selectFrom("templates").select("template_id").where("user_id", "=", userId).where("body", "=", body).executeTakeFirst()
     if (existing) return { template_id: existing.template_id, created: false }
     const { template_id } = await withRoom(userId, "templates", 1, async (trx) => {
@@ -120,9 +123,12 @@ export type Scheduled =
     | { result: "scheduled"; dtstart: string; occasion: GreetingOccasion; design: GreetingDesign; count: number; recipient: "group" | "person"; newRecipient: boolean }
 
 /** Makes the chosen template and its yearly schedule for each of `group_ids` or `contact_ids` (a birthday: one), once. Throws what `addSchedules` and `addGroupSchedule` throw. */
-export async function scheduleGreeting(userId: number, input: { group_ids?: unknown; contact_ids?: unknown; time?: unknown; month?: unknown; day?: unknown }, lang: Lang): Promise<Scheduled> {
+export async function scheduleGreeting(userId: number, input: { group_ids?: unknown; contact_ids?: unknown; time?: unknown; month?: unknown; day?: unknown; body?: unknown }, lang: Lang): Promise<Scheduled> {
     const { occasion, design } = await greetingChoices(userId)
     if (!occasion || !design) return { result: "not_chosen" }
+    // The user's own wording, if they changed it; the picture stays the design's.
+    const edited = input.body === undefined ? undefined : templateBody.safeParse(input.body)
+    if (edited && !edited.success) return { result: "invalid" }
     const { timezone } = await getTimezone(userId)
     const when = greetingWhen(occasion, { time: String(input.time), month: Number(input.month) || undefined, day: Number(input.day) || undefined }, localTime(timezone))
     const group = input.group_ids !== undefined
@@ -141,7 +147,7 @@ export async function scheduleGreeting(userId: number, input: { group_ids?: unkn
     let template: { template_id: number; created: boolean } | undefined
     let count = to.length
     try {
-        template = await designTemplate(userId, design, lang, group)
+        template = await designTemplate(userId, design, lang, group, edited?.data)
         const template_id = template.template_id
         const title = (name: string) => `${langs[lang].dash.onboarding.greeting.templates[design]!.name}: ${name}`.slice(0, SCHEDULE_TITLE_MAX)
         // A failure drops a template made just now, and its schedules with it.

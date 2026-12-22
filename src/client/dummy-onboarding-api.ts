@@ -56,7 +56,7 @@ export function dummyOnboardingApi({ lang, fail = false, pairMs = DUMMY_PAIR_MS 
         },
         wantsGreeting: () => want.some((w) => GREETING_WANTS.includes(w)),
         // Opened straight on this step (?step=greeting): as if both were asked for.
-        greeting: async () => ({ ...choices, suggested: suggestOccasion(want.length ? want : ["holidays", "birthdays"], now()), contacts: [...contacts], groups: [...groups], imported: [...imported], credits: FREE_CREDITS, groupRoom: BASE.groups - groups.length }),
+        greeting: async () => ({ ...choices, suggested: suggestOccasion(want.length ? want : ["holidays", "birthdays"], now()), contacts: [...contacts], groups: [...groups], imported: [...imported], credits: FREE_CREDITS, groupRoom: BASE.groups - groups.length, footer: true }),
         fetchGroups: async () => ({ groups: GROUPS.map((name) => ({ name, group_id: groups.find((g) => g.name === name)?.group_id ?? null, token: name })) }),
         addGroups: async (names) => ({ group_ids: names.map((name) => groups.find((g) => g.name === name)?.group_id ?? groups.push({ group_id: groups.length + 1, name })) }),
         chooseOccasion: async (occasion) => void Object.assign(choices, { occasion, design: null }),
@@ -67,6 +67,8 @@ export function dummyOnboardingApi({ lang, fail = false, pairMs = DUMMY_PAIR_MS 
         addContact: async ({ first_name, last_name, phone }) => add(`${first_name} ${last_name}`.trim(), first_name, phone.replace(/\D/g, "")),
         scheduleGreeting: async (input) => ({ dtstart: greetingWhen(choices.occasion ?? "christmas", input, now())!.dtstart, count: (input.group_ids ?? input.contact_ids)?.length ?? 1 }),
         skipQuestionnaire: async () => {},
+        reportPair: () => {},
+        skipGreeting: async () => {},
         async pairCode() {
             shownAt = Date.now()
             return { code: DUMMY_CODE, expires_in: 160 }

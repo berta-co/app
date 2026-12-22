@@ -574,6 +574,7 @@ export const he: Translation = {
             pair: {
                 title: "חברו את הוואטסאפ שלכם",
                 lead: "berta.co שולחת את ההודעות שלכם מהמספר שלכם בוואטסאפ, כמו וואטסאפ ווב.",
+                trust: "Berta לא שומרת את הצ'אטים שלך ב-WhatsApp, ושולחת רק את מה שהגדרת. אפשר לנתק בכל רגע, כאן או ב-WhatsApp תחת \"מכשירים מקושרים\".",
                 phoneLabel: "מספר הוואטסאפ שלכם, עם קידומת המדינה",
                 phonePlaceholder: "+972 54 123 4567",
                 getCode: "קבלת קוד קישור",
@@ -635,6 +636,8 @@ export const he: Translation = {
             },
             greeting: {
                 title: "הברכה הראשונה שלכם",
+                message: "ההודעה",
+                skip: "דילוג ללוח הבקרה",
                 occasionTitle: "מה תרצו לשלוח?",
                 suggested: "מומלץ עבורכם",
                 templateTitle: "בוחרים ברכה",

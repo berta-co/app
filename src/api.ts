@@ -393,6 +393,8 @@ const templateFields = {
     /** The language the text is written in. */
     lang: z.enum(LANGS),
 };
+/** A template's text, for who makes one outside this file (src/greetings.ts). */
+export const templateBody = templateFields.body
 const templateId = z.coerce.number().int().positive();
 export const addTemplateInput = z.object(templateFields);
 // lang left out = unchanged.

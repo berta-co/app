@@ -384,6 +384,7 @@ export interface Translation {
             dummyDoneBody: string
             dummyRestart: string
             pair: {
+                trust: string
                 title: string
                 lead: string
                 phoneLabel: string
@@ -429,6 +430,8 @@ export interface Translation {
             }
             /** After pairing, for who wants birthday or holiday greetings: one scheduled (src/greetings.ts). */
             greeting: {
+                message: string
+                skip: string
                 title: string
                 occasionTitle: string
                 suggested: string

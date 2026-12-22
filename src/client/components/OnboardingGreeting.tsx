@@ -1,12 +1,13 @@
 // The onboarding's greeting step, for who wants birthday or holiday greetings: occasion, target (a group, suggested, or a person),
 // a template written for that occasion and target, time. The server keeps the occasion and the template as they are picked (the
-// Google import leaves the page while the target is picked); nothing here can be skipped.
+// Google import leaves the page while the target is picked); the whole step can be left for the dashboard.
 import { useEffect, useState } from "hono/jsx/dom"
 import { GREETING_DESIGNS, GREETING_OCCASIONS, GREETING_TIME, type GreetingDesign, type GreetingOccasion } from "../../greeting-options"
-import { CONTACT_NAME_MAX } from "../../limits"
+import { CONTACT_NAME_MAX, MESSAGE_MAX } from "../../limits"
 import { env } from "../env"
 import { tr } from "../i18n"
 import { errorCode, type FetchedGroup, type GreetingData, type OnboardingProps } from "../onboarding-api"
+import { PlaceholderEditor } from "./PlaceholderEditor"
 import { WaBubble } from "./WaBubble"
 
 type View = "occasion" | "target" | "groups" | "people" | "design" | "when"
@@ -34,6 +35,9 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
     const [error, setError] = useState("")
     const [sent, setSent] = useState("")
     const [count, setCount] = useState(1)
+    /** The user's wording, for the design and target it was written for. */
+    const [edit, setEdit] = useState<{ for: string; text: string } | null>(null)
+    const [skipping, setSkipping] = useState(false)
 
     const fail = (e: unknown) => {
         const code = errorCode(e)
@@ -54,11 +58,24 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
         setBusy(false)
     }
     useEffect(() => void (done || load()), [])
+    // `skipping`: the server may say "done" before the call returns, which must not show the success screen.
+    const skip = () =>
+        act(async () => {
+            setSkipping(true)
+            try {
+                await api.skipGreeting()
+            } catch (e) {
+                setSkipping(false)
+                throw e
+            }
+            onAdvance()
+        })
+    const skipButton = <button type="button" class="onb-link" disabled={busy} onClick={skip}>{t.skip}</button>
     const loadGroups = () => act(async () => setFound((await api.fetchGroups()).groups))
     // The groups screen lists them all as soon as it opens.
     useEffect(() => void (back === "groups" && !found && loadGroups()), [back])
 
-    if (sent || done) {
+    if ((sent || done) && !skipping) {
         const [date, at] = sent.split("T")
         return (
             <section class="onb-step">
@@ -69,7 +86,7 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
             </section>
         )
     }
-    if (!data) return <section class="onb-step">{error && <p class="onb-error" role="alert">{error}</p>}</section>
+    if (!data) return <section class="onb-step">{error && <p class="onb-error" role="alert">{error}</p>}{skipButton}</section>
 
     const { occasion, design } = data
     // Imported contacts all get a holiday greeting; a birthday is one person's. With some imported, people is the target.
@@ -78,7 +95,7 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
     const people = bulk ? data.contacts.filter((c) => data.imported.includes(c.contact_id)) : data.contacts.filter((c) => c.contact_id === contact)
     const picked = toGroup ? groupIds.length > 0 : people.length > 0
     /** The template's text as it goes out: a group's has no name. */
-    const text = (d: GreetingDesign) => (!toGroup && people[0] ? fill(t.templates[d]!.body, people[0].first_name) : t.templates[d]!.groupBody)
+    const text = (d: GreetingDesign, body = toGroup ? t.templates[d]!.groupBody : t.templates[d]!.body) => (!toGroup && people[0] ? fill(body, people[0].first_name) : !toGroup ? t.templates[d]!.groupBody : body)
     // A reload (or the Google import coming back) asks for the target again: only the server's choices survive it.
     const view: View = back ?? (!occasion ? "occasion" : bulk ? "people" : "target")
     const go = (to: View | null) => {
@@ -109,14 +126,16 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
                     </button>
                 ))}
                 {errorText}
+                {skipButton}
             </section>
         )
     }
 
+    // A birthday is as often for a person as for a group: both are suggested.
     const bigChoice = (group: boolean, label: string, to: View) => (
-        <button type="button" class={group === toGroup ? "onb-choice onb-suggested" : "onb-choice"} onClick={() => (setToGroup(group), go(to))}>
+        <button type="button" class={group || occasion === "birthday" ? "onb-choice onb-suggested" : "onb-choice"} onClick={() => (setToGroup(group), go(to))}>
             <span>{label}</span>
-            {group && <span class="onb-badge">{t.suggested}</span>}
+            {(group || occasion === "birthday") && <span class="onb-badge">{t.suggested}</span>}
         </button>
     )
 
@@ -127,6 +146,7 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
                 {bigChoice(true, t.toGroup, "groups")}
                 {bigChoice(false, t.toPerson, "people")}
                 {backButton("occasion")}
+                {skipButton}
             </section>
         )
     }
@@ -167,6 +187,7 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
                 {!found && error && <button type="button" class="onb-secondary" disabled={busy} onClick={loadGroups}>{tr().dash.onboarding.pair.retry}</button>}
                 {found && found.length > 0 && <button type="button" class="onb-primary" disabled={busy || !ticked.length} aria-busy={busy ? "true" : undefined} onClick={next}>{t.next}</button>}
                 {backButton("target")}
+                {skipButton}
             </section>
         )
     }
@@ -226,6 +247,7 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
                 {errorText}
                 {data.contacts.length > 0 && <button type="button" class="onb-primary" disabled={busy || !people.length} onClick={() => (setToGroup(false), go("design"))}>{t.next}</button>}
                 {backButton("target")}
+                {skipButton}
             </section>
         )
     }
@@ -242,21 +264,25 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
                 <h1>{t.templateTitle}</h1>
                 {GREETING_DESIGNS[occasion!].map((d) => (
                     <button type="button" key={d} class="onb-design" aria-label={t.templates[d]!.name} aria-pressed={d === design ? "true" : "false"} disabled={busy} onClick={() => choose(d)}>
-                        <WaBubble body={text(d)} image_url={env().assets.greetings[d]} time={GREETING_TIME[occasion!]} />
+                        <WaBubble body={text(d)} image_url={env().assets.greetings[d]} time={GREETING_TIME[occasion!]} footer={data.footer} />
                     </button>
                 ))}
                 {errorText}
                 {backButton(toGroup ? "groups" : "people")}
+                {skipButton}
             </section>
         )
     }
 
     const birthday = occasion === "birthday"
     const at = time || GREETING_TIME[occasion!]
+    const original = toGroup ? t.templates[design!]!.groupBody : t.templates[design!]!.body
+    const editKey = `${design}:${toGroup}`
+    const message = edit?.for === editKey ? edit.text : original
     const submit = (e: Event) => {
         e.preventDefault()
         void act(async () => {
-            const r = await api.scheduleGreeting({ ...(toGroup ? { group_ids: groupIds } : { contact_ids: people.map((c) => c.contact_id) }), time: at, ...(birthday ? { month, day } : {}) })
+            const r = await api.scheduleGreeting({ ...(toGroup ? { group_ids: groupIds } : { contact_ids: people.map((c) => c.contact_id) }), time: at, ...(birthday ? { month, day } : {}), ...(message === original ? {} : { body: message }) })
             setCount(r.count)
             setSent(r.dtstart)
         })
@@ -265,7 +291,7 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
     return (
         <section class="onb-step">
             <h1>{t.whenTitle}</h1>
-            <WaBubble body={text(design!)} image_url={env().assets.greetings[design!]} time={at} />
+            <WaBubble body={text(design!, message)} image_url={env().assets.greetings[design!]} time={at} footer={data.footer} />
             <form class="onb-form" onSubmit={submit}>
                 {birthday && (
                     <fieldset class="onb-date">
@@ -286,12 +312,17 @@ export function OnboardingGreeting({ api, onAdvance, done }: OnboardingProps & {
                         </label>
                     </fieldset>
                 )}
+                <div class="onb-field">
+                    <span aria-hidden="true">{t.message}</span>
+                    <PlaceholderEditor label={t.message} value={message} rows={4} maxlength={MESSAGE_MAX} onChange={(text) => setEdit({ for: editKey, text })} />
+                </div>
                 <label class="onb-field">{t.time}<input type="time" required value={at} onInput={(e: Event) => setTime(value(e))} /></label>
                 <p class="muted small">{t.yearly}</p>
                 {errorText}
-                <button type="submit" class="onb-primary" disabled={busy || !picked} aria-busy={busy ? "true" : undefined}>{t.schedule}</button>
+                <button type="submit" class="onb-primary" disabled={busy || !picked || !message.trim()} aria-busy={busy ? "true" : undefined}>{t.schedule}</button>
             </form>
             {backButton("design")}
+            {skipButton}
         </section>
     )
 }

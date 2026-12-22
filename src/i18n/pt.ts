@@ -593,6 +593,7 @@ export const pt: Translation = {
             pair: {
                 title: "Conecte seu WhatsApp",
                 lead: "O berta.co envia suas mensagens do seu próprio número de WhatsApp, como o WhatsApp Web.",
+                trust: "A Berta não guarda as suas conversas do WhatsApp e só envia o que você configurar. Você pode desconectar quando quiser, aqui ou no WhatsApp, em Dispositivos conectados.",
                 phoneLabel: "Seu número de WhatsApp, com o código do país",
                 phonePlaceholder: "+55 11 91234 5678",
                 getCode: "Receber um código de conexão",
@@ -654,6 +655,8 @@ export const pt: Translation = {
             },
             greeting: {
                 title: "Sua primeira mensagem",
+                message: "Mensagem",
+                skip: "Pular para o painel",
                 occasionTitle: "O que você quer enviar?",
                 suggested: "Sugerido para você",
                 templateTitle: "Escolha uma mensagem",

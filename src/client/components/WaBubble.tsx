@@ -3,12 +3,12 @@
 // Text is rendered as text nodes only, so user text is never parsed as HTML.
 const PLACEHOLDER = /(\{\{(?:name|first_name|last_name)\}\})/g
 
-/** `highlight` colours {{placeholders}} (templates); `ticks` adds the read ticks (templates). */
-export function WaBubble({ body, image_url = null, time, ticks = false, highlight = false }: { body: string; image_url?: string | null; time: string; ticks?: boolean; highlight?: boolean }) {
+/** `highlight` colours {{placeholders}} (templates); `ticks` adds the read ticks (templates); `footer` shows the "berta.co" that is added when sending (src/footer.ts). */
+export function WaBubble({ body, image_url = null, time, ticks = false, highlight = false, footer = false }: { body: string; image_url?: string | null; time: string; ticks?: boolean; highlight?: boolean; footer?: boolean }) {
     return (
         <div class="wa-bubble" dir="auto">
             {image_url && <img class="wa-img" src={image_url} alt="" loading="lazy" />}
-            <div class="wa-text">{highlight ? body.split(PLACEHOLDER).map((part, i) => (i % 2 ? <span class="ph">{part}</span> : part)) : body}</div>
+            <div class="wa-text">{highlight ? body.split(PLACEHOLDER).map((part, i) => (i % 2 ? <span class="ph">{part}</span> : part)) : body}{footer && <span class="wa-footer">{"\n\nberta.co"}</span>}</div>
             <span class="wa-meta">
                 <span>{time}</span>
                 {ticks && (

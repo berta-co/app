@@ -1,3 +1,4 @@
+import { notifyDiscord } from "./discord"
 // JSON data for the dashboard's web-only stores (apps, credits, credit packs, limits) and, below, the device and app writes.
 // Cookie auth only (mounted under /dash, behind the session check in src/dash.tsx); none of this is in the API or MCP.
 import { Hono, type Context } from "hono"
@@ -21,7 +22,7 @@ import { chooseDesign, chooseOccasion, getGreeting, scheduleGreeting, suggestedO
 import { askedQuestions } from "./asked-questions"
 import { WorkerError, sendTest } from "./worker-client"
 import { CONTACT_NAME_MAX, CREDIT_PACKS_LISTED, ONBOARDING_SKIP_AFTER_FAILURE_MS, BATCH_MAX } from "./limits"
-import { currentStepDetail, OnboardingStep, onboardingSurvey, recordStep } from "./onboarding"
+import { currentStepDetail, OnboardingStep, PAIR_ERRORS, PAIR_EVENTS, onboardingSurvey, recordStep } from "./onboarding"
 import { track } from "./posthog"
 import { answeredQuestions, savePairSkipReason, saveAnswer } from "./onboarding-answers"
 
@@ -71,6 +72,8 @@ function pairingFailure(e: unknown): { error: string; status: 400 | 404 | 409 | 
     return { error: "unavailable", status: 502 }
 }
 
+const pairEvent = z.object({ event: z.enum(["asked", "shown", "failed"]), mode: z.enum(["code", "qr"]), error: z.enum(PAIR_ERRORS).optional() })
+
 /** When each user's last onboarding test message failed (ms): only then may the step be skipped. In memory: a restart just hides the skip until the next failure. */
 const testFailures = new Map<number, number>()
 
@@ -96,7 +99,7 @@ function reportGreeting(c: Context, step: string, extra: Record<string, string> 
     track(c, "onboarding_step", { step, ...extra, lang: pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language")) })
 }
 
-type OnboardingReport = "questionnaire" | "questionnaire_skipped" | "pair_skipped" | "pair_skip_reason" | "test" | "test_skipped"
+type OnboardingReport = "questionnaire" | "questionnaire_skipped" | "pair_skipped" | "pair_skip_reason" | "test" | "test_skipped" | "greeting_skipped"
 
 /** Tells PostHog about onboarding progress made by this request (no account data: the step and the language only). Steps are sent only when newly recorded. */
 export function reportOnboarding(c: Context, news: { newlyPaired?: boolean; newlyDone?: boolean; step?: OnboardingReport }): void {
@@ -282,6 +285,18 @@ export const dashData = new Hono<Env>()
         void notifyUser(user_id, "onboarding")
         return c.json({ step: await stepAfter(c, user_id, "pair_skipped") })
     })
+    // What happens on the pair step: { event, mode, error? }. PostHog hears each one, the steps keep who got how far.
+    .post("/onboarding/pair/event", async (c) => {
+        const user_id = c.get("user_id")
+        const body = pairEvent.safeParse(await c.req.json().catch(() => null))
+        if (!body.success) return c.json(invalid, 400)
+        if ((await currentStepDetail(user_id)).step !== "pair") return c.json({ error: "not_pairing" }, 409)
+        const { event, mode, error } = body.data
+        await recordStep(user_id, PAIR_EVENTS[event])
+        track(c, "onboarding_step", { step: `pair_${event}`, mode, ...(error ? { error } : {}), lang: pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language")) })
+        if (error) notifyDiscord("onboarding", `User #${user_id} pairing failed (${mode}): **${error}**`, `onboarding:${user_id}:pair:${error}`)
+        return c.json({ ok: true as const })
+    })
     // Why pairing was skipped: { reason, other? }, one of `PAIR_SKIP_REASONS`.
     .post("/onboarding/pair/reason", async (c) => {
         const user_id = c.get("user_id")
@@ -297,6 +312,13 @@ export const dashData = new Hono<Env>()
     .use("/onboarding/greeting/*", async (c, next) => {
         if ((await currentStepDetail(c.get("user_id"))).step !== "greeting") return c.json({ error: "not_greeting" }, 409)
         await next()
+    })
+    // Out of the greeting step, to the dashboard.
+    .post("/onboarding/greeting/skip", async (c) => {
+        const user_id = c.get("user_id")
+        const written = await recordStep(user_id, OnboardingStep.GreetingSkipped)
+        void notifyUser(user_id, "onboarding")
+        return c.json({ step: await stepAfter(c, user_id, "greeting_skipped", written) })
     })
     .post("/onboarding/greeting/occasion", async (c) => {
         const user_id = c.get("user_id")

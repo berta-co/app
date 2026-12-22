@@ -29,12 +29,22 @@ export const OnboardingStep = {
     GreetingGroup: 16,
     GreetingGoogle: 17,
     GreetingGroups: 18,
+    /** The user left the greeting step for the dashboard; it ends the onboarding, without the test message. */
+    GreetingSkipped: 19,
+    /** The pair step, for the funnel only: a code or QR was asked for, shown, and a failure. */
+    PairAsked: 20,
+    PairShown: 21,
+    PairFailed: 22,
 } as const;
 
 /** `skipreason`: the user skipped pairing and is asked why; then they are back at `pair`, which can no longer be skipped. */
 export type OnboardingStepName = "pair" | "skipreason" | "questionnaire" | "greeting" | "test" | "done";
 
 export const PAIR_SKIP_QUESTION = "pair_skip";
+
+/** What the pair step reports, and the failures it may name (the keys of `dash.onboarding.pair.errors`, plus an expired code). */
+export const PAIR_EVENTS = { asked: OnboardingStep.PairAsked, shown: OnboardingStep.PairShown, failed: OnboardingStep.PairFailed } as const
+export const PAIR_ERRORS = ["invalid", "rate", "busy", "full", "limit", "already_paired", "terms", "pairing_failed", "unavailable", "not_found", "duplicate", "timeout", "logged_out", "internal", "no_start", "expired"] as const
 
 /** The onboarding questionnaire of a language: the newest survey flagged `onboarding` (made with `bun scripts/survey.ts surveys/onboarding-<lang>.json`); none = the step is skipped. */
 export const onboardingSurvey = (lang: Lang) =>
@@ -74,7 +84,8 @@ export async function currentStepDetail(
     if (!paired) return { step: pairSkipped && !done.has(OnboardingStep.PairSkipReason) ? "skipreason" : "pair", newlyPaired: false, newlyDone: false, pairSkipped };
     const newlyPaired = await recordStep(userId, OnboardingStep.Paired);
     // Who wants greetings schedules one instead of the test message; nobody who finished is asked again.
-    const greeted = done.has(OnboardingStep.GreetingScheduled);
+    // Skipping the greeting goes straight to the dashboard, so it counts as past the test too.
+    const greeted = done.has(OnboardingStep.GreetingScheduled) || done.has(OnboardingStep.GreetingSkipped);
     if (!greeted && !done.has(OnboardingStep.Done) && (await needsGreeting(userId))) return { step: "greeting", newlyPaired, newlyDone: false, pairSkipped };
     if (!greeted && !done.has(OnboardingStep.TestSent) && !done.has(OnboardingStep.TestSkipped))
         return { step: "test", newlyPaired, newlyDone: false, pairSkipped };

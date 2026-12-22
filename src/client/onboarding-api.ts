@@ -12,7 +12,7 @@ export type QrMessage = { type: "qr"; qr: string } | { type: "paired" } | { type
 export type PairingStatus = { status: "paired" | "waiting" | "failed" | "none"; error?: string }
 
 /** What the greeting step shows: the choices so far, the suggested occasion and the groups and contacts to pick from. */
-export type GreetingData = { occasion: GreetingOccasion | null; design: GreetingDesign | null; suggested: GreetingOccasion; contacts: { contact_id: number; name: string; first_name: string; phone: string }[]; groups: { group_id: number; name: string }[]; /** The contacts the Google import brought: all get the greeting. */ imported: number[]; credits: number; /** How many more groups the account has room for. */ groupRoom: number }
+export type GreetingData = { occasion: GreetingOccasion | null; design: GreetingDesign | null; suggested: GreetingOccasion; contacts: { contact_id: number; name: string; first_name: string; phone: string }[]; groups: { group_id: number; name: string }[]; /** The contacts the Google import brought: all get the greeting. */ imported: number[]; credits: number; /** How many more groups the account has room for. */ groupRoom: number; /** "berta.co" is added to what goes out. */ footer: boolean }
 
 /** A group the number may write to, as fetched from WhatsApp: `group_id` once added, `token` to add it. */
 export type FetchedGroup = { name: string; group_id: number | null; token: string }
@@ -33,9 +33,13 @@ export interface OnboardingApi {
     openQrSocket(deviceId: number, on: (msg: QrMessage) => void): () => void
     /** Skips pairing (once): the next step asks why. */
     skipPair(): Promise<void>
+    /** Reports the pair step for the funnel; never fails (and the server ignores it outside that step). */
+    reportPair(event: "asked" | "shown" | "failed", mode: PairMode, error?: string): void
     /** Why pairing was skipped (`PAIR_SKIP_REASONS`, free text with `other`); pairing comes back after it. */
     answerSkipReason(reason: string, other?: string): Promise<void>
     greeting(): Promise<GreetingData>
+    /** Leaves the greeting step for the dashboard. */
+    skipGreeting(): Promise<void>
     chooseOccasion(occasion: GreetingOccasion): Promise<void>
     chooseDesign(design: GreetingDesign): Promise<void>
     /** Goes to the Google contacts import, which leads back to the dashboard (the preview adds made-up contacts instead). */
@@ -46,7 +50,7 @@ export interface OnboardingApi {
     fetchGroups(): Promise<{ groups: FetchedGroup[] }>
     addGroups(tokens: string[]): Promise<{ group_ids: number[] }>
     /** `month` and `day`: a birthday's. Returns the first send, in the user's local time. */
-    scheduleGreeting(input: { group_ids?: number[]; contact_ids?: number[]; time: string; month?: number; day?: number }): Promise<{ dtstart: string; count: number }>
+    scheduleGreeting(input: { group_ids?: number[]; contact_ids?: number[]; time: string; month?: number; day?: number; body?: string }): Promise<{ dtstart: string; count: number }>
     sendTest(): Promise<{ ok: true } | { error: string }>
     skipTest(): Promise<void>
 }
@@ -87,6 +91,8 @@ export const realOnboardingApi: OnboardingApi = {
         }
     },
     skipPair: async () => void (await unwrap(await dashApi.onboarding.pair.skip.$post())),
+    reportPair: (event, mode, error) => void dashApi.onboarding.pair.event.$post({ json: { event, mode, error } } as object).catch(() => {}),
+    skipGreeting: async () => void (await unwrap(await dashApi.onboarding.greeting.skip.$post())),
     answerSkipReason: async (reason, other) => void (await unwrap(await dashApi.onboarding.pair.reason.$post({ json: { reason, other } }))),
     greeting: async () => (await unwrap(await dashApi.onboarding.greeting.$get())) as GreetingData,
     // These routes read their body themselves, so their RPC types have no `json`.

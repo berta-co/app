@@ -256,3 +256,60 @@ test("contacts imported from Google are all scheduled, each with their name; a b
     expect(rows.map((r) => r.contact_id)).not.toContain(old)
     expect(new Set(rows.map((r) => r.template_id)).size).toBe(1)
 })
+
+const readyToSchedule = async () => {
+    const u = await ready()
+    await choose(u, "christmas", "christmas_tree")
+    return { u, contact_id: await addContact(u) }
+}
+
+test("the message can be edited before scheduling; the picture stays", async () => {
+    const { u, contact_id } = await readyToSchedule()
+    const res = await call(u, "/greeting/schedule", { contact_ids: [contact_id], time: "00:00", body: "  Ho ho, {{first_name}}!  " })
+    expect(res.status).toBe(200)
+    const t = await db.selectFrom("templates").innerJoin("media", "media.template_id", "templates.template_id").select(["templates.body", "media.hash"]).where("templates.user_id", "=", u).executeTakeFirstOrThrow()
+    expect(t).toEqual({ body: "Ho ho, {{first_name}}!", hash: greetingImage("christmas_tree").hash })
+})
+
+test("an empty message or an unknown placeholder is refused and nothing is left behind", async () => {
+    const { u, contact_id } = await readyToSchedule()
+    for (const body of ["   ", "Hi {{nickname}}", "x".repeat(5000), 7])
+        expect((await call(u, "/greeting/schedule", { contact_ids: [contact_id], time: "00:00", body })).status).toBe(400)
+    expect(await db.selectFrom("templates").select("template_id").where("user_id", "=", u).execute()).toHaveLength(0)
+    expect(await currentStep(u)).toBe("greeting")
+})
+
+test("the greeting step can be skipped to the dashboard, once and only from that step", async () => {
+    const u = await ready()
+    events.length = 0
+    const res = await call(u, "/greeting/skip", {})
+    expect(await res.json()).toEqual({ step: "done" })
+    expect(await currentStep(u)).toBe("done")
+    expect(events.filter((e) => e.event === "onboarding_step").map((e) => e.properties.step)).toEqual(["greeting_skipped"])
+    expect(events.some((e) => e.event === "onboarding_done")).toBe(true)
+    expect((await call(u, "/greeting/skip", {})).status).toBe(409)
+})
+
+test("the preview knows whether the footer is added: until a purchase", async () => {
+    const u = await ready()
+    expect(await (await call(u, "/greeting")).json()).toMatchObject({ footer: true })
+})
+
+test("the pair step reports the code asked, shown and failed, with the reason", async () => {
+    const { user_id } = await makeUser()
+    await recordStep(user_id, OnboardingStep.Questionnaire)
+    events.length = 0
+    for (const body of [{ event: "asked", mode: "code" }, { event: "shown", mode: "code" }, { event: "failed", mode: "qr", error: "timeout" }])
+        expect((await call(user_id, "/pair/event", body)).status).toBe(200)
+    expect(events.map((e) => [e.properties.step, e.properties.mode, e.properties.error])).toEqual([["pair_asked", "code", undefined], ["pair_shown", "code", undefined], ["pair_failed", "qr", "timeout"]])
+    const steps = (await db.selectFrom("onboarding_steps").select("step").where("user_id", "=", user_id).execute()).map((r) => r.step)
+    expect(steps).toEqual(expect.arrayContaining([OnboardingStep.PairAsked, OnboardingStep.PairShown, OnboardingStep.PairFailed]))
+})
+
+test("pair events: only known values, and only on the pair step", async () => {
+    const { user_id } = await makeUser()
+    await recordStep(user_id, OnboardingStep.Questionnaire)
+    expect((await call(user_id, "/pair/event", { event: "failed", mode: "code", error: "<@everyone>" })).status).toBe(400)
+    expect((await call(user_id, "/pair/event", { event: "nope", mode: "code" })).status).toBe(400)
+    expect((await call(await ready(), "/pair/event", { event: "asked", mode: "code" })).status).toBe(409)
+})

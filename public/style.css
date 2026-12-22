@@ -452,13 +452,13 @@ select { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: v
 .cheat code.ph-full_name { color: #8e44ad; }
 .ph-editor { position: relative; display: grid; }
 .ph-editor > * { grid-area: 1 / 1; }
-.ph-mirror, .tpl-form .ph-editor textarea {
+.ph-mirror, .tpl-form .ph-editor textarea, .onb-step .ph-editor textarea {
   font: inherit; line-height: 1.4; padding: .5rem .75rem; border: 1px solid transparent; border-radius: 8px;
   white-space: pre-wrap; overflow-wrap: break-word; min-height: calc(var(--rows) * 1.4em + 1rem + 2px); box-sizing: border-box;
 }
 .ph-mirror { color: var(--fg); pointer-events: none; }
-.tpl-form .ph-editor textarea { color: transparent; caret-color: var(--fg); background: transparent; border-color: var(--line); resize: none; overflow: hidden; }
-.tpl-form .ph-editor textarea::placeholder { color: var(--muted); }
+.tpl-form .ph-editor textarea, .onb-step .ph-editor textarea { color: transparent; caret-color: var(--fg); background: transparent; border-color: var(--line); resize: none; overflow: hidden; }
+.tpl-form .ph-editor textarea::placeholder, .onb-step .ph-editor textarea::placeholder { color: var(--muted); }
 .ph-mirror .ph { border-radius: 3px; background: rgb(2 126 181 / .12); color: #027eb5; }
 .ph-mirror .ph-full_name { background: rgb(142 68 173 / .12); color: #8e44ad; }
 .ph-mirror .ph-bad { background: rgb(198 40 40 / .1); color: #c62828; text-decoration: underline wavy; }
@@ -482,6 +482,9 @@ select { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: v
 .wa-bubble::after { content: ""; position: absolute; top: 0; right: -8px; border: 4px solid transparent; border-top-color: var(--out); border-left-color: var(--out); }
 .wa-text { white-space: pre-wrap; overflow-wrap: anywhere; display: inline; }
 .wa-text .ph { color: #027eb5; }
+.wa-footer { color: #8696a0; }
+/* The field label is bold; the message typed in it is not. */
+.onb-field .ph-editor { font-weight: 400; }
 .wa-meta { float: right; margin: 6px 0 -5px 12px; display: inline-flex; align-items: center; gap: 3px; font-size: 11px; line-height: 15px; color: #667781; }
 .wa-ticks { display: inline-flex; }
 
