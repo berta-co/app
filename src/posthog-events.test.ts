@@ -126,7 +126,7 @@ test("the privacy policy names PostHog", async () => {
     const html = await (await request("/en/privacy")).text()
     expect(html).toContain("PostHog (in the EU)")
     expect(html).toContain("the page language, the type of device, whether you are signed in")
-    expect(html).toContain("how far a new account gets in the first-use setup (which step, and the language)")
+    expect(html).toContain("how far a new account gets in the first-use setup (which step, which of the offered options were picked there, and the language)")
 })
 
 const post = (user_id: number, path: string) =>

@@ -16,6 +16,10 @@
                     "text": "Parabéns de aniversário"
                 },
                 {
+                    "id": "holidays",
+                    "text": "Mensagens de boas festas"
+                },
+                {
                     "id": "reminders",
                     "text": "Lembretes"
                 },

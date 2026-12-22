@@ -3,13 +3,13 @@
 // (src/seo.ts `isPublicPage` does not list it).
 import { Hono } from "hono"
 import { raw } from "hono/html"
-import { asset } from "./assets"
+import { asset, greetingAssets } from "./assets"
 import { bootJson } from "./boot"
 import { langs } from "./i18n/langs"
 import { Layout } from "./layout"
 import type { LangEnv } from "./pages"
 
-const STEPS = ["questionnaire", "pair", "skipreason", "test"]
+const STEPS = ["questionnaire", "pair", "skipreason", "greeting", "test"]
 
 export const dummyOnboardingPage = new Hono<LangEnv>()
 dummyOnboardingPage.get("/", (c) => {
@@ -18,7 +18,7 @@ dummyOnboardingPage.get("/", (c) => {
     const q = (k: string) => c.req.query(k)
     const step = STEPS.includes(q("step") ?? "") ? q("step") : "questionnaire"
     const pairing = q("mobile") === "1" ? "code" : q("desktop") === "1" ? "qr" : null
-    const boot = { dummy: true, step, pairing, fail: q("fail") === "1", env: { lang, wsUrl: "", assets: { logo: asset("/logo.svg"), qrcode: asset("/qrcode.mjs"), firebaseSdk: asset("/firebase-messaging.js"), claude: asset("/icon/claude.svg") } } }
+    const boot = { dummy: true, step, pairing, fail: q("fail") === "1", env: { lang, wsUrl: "", assets: { logo: asset("/logo.svg"), qrcode: asset("/qrcode.mjs"), firebaseSdk: asset("/firebase-messaging.js"), claude: asset("/icon/claude.svg"), greetings: greetingAssets() } } }
     c.header("X-Robots-Tag", "noindex")
     c.header("Cache-Control", "no-store")
     return c.html(

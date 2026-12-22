@@ -294,13 +294,15 @@ export async function listGroups(userId: number) {
  * Asks WhatsApp for all the groups of a paired device's number. Costs GROUPS_FETCH_CREDITS, charged only for a fetch that
  * worked (a negative credit pack). Stores nothing new, but the names of groups already imported are brought up to date. A group
  * where only admins may write, and the number is not one, has no token: it cannot be added.
+ * `free` (the onboarding's greeting step only, never from input) charges nothing and needs no credits.
  */
-export async function getGroups(userId: number, input: unknown) {
+export async function getGroups(userId: number, input: unknown, { free = false } = {}) {
+    const cost = free ? 0 : GROUPS_FETCH_CREDITS;
     const { device_id } = getGroupsInput.parse(input);
     const device = await db.selectFrom("devices").select("paired").where("user_id", "=", userId).where("device_id", "=", device_id).executeTakeFirst();
     if (!device) throw new NotFoundError();
     if (!device.paired) throw new DeviceNotPairedError();
-    if ((await getBalance(userId)) < GROUPS_FETCH_CREDITS) throw new LimitError("credits", 0);
+    if (cost && (await getBalance(userId)) < cost) throw new LimitError("credits", 0);
     let fetched: WaGroup[];
     try {
         fetched = await fetchWaGroups(device_id);
@@ -315,8 +317,8 @@ export async function getGroups(userId: number, input: unknown) {
     const { balance, renamed, imported } = await db.transaction().execute(async (trx) => {
         // Under the lock, so that two fetches cannot spend the same last credit.
         await lockLimits(userId, trx);
-        if ((await getBalance(userId, trx)) < GROUPS_FETCH_CREDITS) throw new LimitError("credits", 0);
-        await trx.insertInto("credit_packs").values({ user_id: userId, credits: -GROUPS_FETCH_CREDITS, source: CreditSource.groups }).execute();
+        if (cost && (await getBalance(userId, trx)) < cost) throw new LimitError("credits", 0);
+        if (cost) await trx.insertInto("credit_packs").values({ user_id: userId, credits: -cost, source: CreditSource.groups }).execute();
         const stored = await trx.selectFrom("groups").select(["group_id", "wa_id", "name"]).where("user_id", "=", userId).where("device_id", "=", device_id).execute();
         let renamed = false;
         for (const s of stored) {
@@ -328,7 +330,7 @@ export async function getGroups(userId: number, input: unknown) {
         return { balance: await getBalance(userId, trx), renamed, imported: new Map(stored.map((s) => [s.wa_id, s.group_id])) };
     });
     // As after a message that used the last credit.
-    if (balance <= 0) await pauseAll(userId);
+    if (cost && balance <= 0) await pauseAll(userId);
     void notifyUser(userId, renamed ? ["credits", "credit_packs", "groups", "schedules"] : ["credits", "credit_packs"]);
     return {
         groups: groups.map((g) => ({
@@ -338,7 +340,7 @@ export async function getGroups(userId: number, input: unknown) {
             group_id: imported.get(g.wa_id) ?? null,
             token: g.can_send ? signGroup(userId, { device_id, wa_id: g.wa_id, name: g.name }) : null,
         })),
-        credits: { charged: GROUPS_FETCH_CREDITS, balance },
+        credits: { charged: cost, balance },
     };
 }
 

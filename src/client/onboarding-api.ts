@@ -3,12 +3,19 @@
 import type { SurveyQuestion } from "../../db"
 import { ApiError, dashApi, unwrap } from "./api"
 import { env } from "./env"
+import type { GreetingDesign, GreetingOccasion } from "../greeting-options"
 
 /** The step to show (sign-in is behind the user already; "done" never reaches the component: the dashboard shows instead). */
-export type OnboardingState = { step: "pair" | "skipreason" | "questionnaire" | "test"; device_id: number | null; phone: string | null; /** Pairing was skipped once: no Skip button, and a note on why pairing is a must. */ pair_skipped?: boolean }
+export type OnboardingState = { step: "pair" | "skipreason" | "questionnaire" | "greeting" | "test"; device_id: number | null; phone: string | null; /** Pairing was skipped once: no Skip button, and a note on why pairing is a must. */ pair_skipped?: boolean }
 
 export type QrMessage = { type: "qr"; qr: string } | { type: "paired" } | { type: "error"; code: string }
 export type PairingStatus = { status: "paired" | "waiting" | "failed" | "none"; error?: string }
+
+/** What the greeting step shows: the choices so far, the suggested occasion and the groups and contacts to pick from. */
+export type GreetingData = { occasion: GreetingOccasion | null; design: GreetingDesign | null; suggested: GreetingOccasion; contacts: { contact_id: number; name: string; first_name: string; phone: string }[]; groups: { group_id: number; name: string }[]; /** The contacts the Google import brought: all get the greeting. */ imported: number[]; credits: number; /** How many more groups the account has room for. */ groupRoom: number }
+
+/** A group the number may write to, as fetched from WhatsApp: `group_id` once added, `token` to add it. */
+export type FetchedGroup = { name: string; group_id: number | null; token: string }
 
 export interface OnboardingApi {
     state(): Promise<OnboardingState>
@@ -28,6 +35,18 @@ export interface OnboardingApi {
     skipPair(): Promise<void>
     /** Why pairing was skipped (`PAIR_SKIP_REASONS`, free text with `other`); pairing comes back after it. */
     answerSkipReason(reason: string, other?: string): Promise<void>
+    greeting(): Promise<GreetingData>
+    chooseOccasion(occasion: GreetingOccasion): Promise<void>
+    chooseDesign(design: GreetingDesign): Promise<void>
+    /** Goes to the Google contacts import, which leads back to the dashboard (the preview adds made-up contacts instead). */
+    importGoogle(): Promise<void>
+    /** Throws an ApiError: `duplicate`, `limit` or `invalid`. */
+    addContact(contact: { first_name: string; last_name: string; phone: string }): Promise<{ contact_id: number }>
+    /** Asks WhatsApp for the groups (free here). Throws an ApiError: `too_soon`, `whatsapp_unavailable`. */
+    fetchGroups(): Promise<{ groups: FetchedGroup[] }>
+    addGroups(tokens: string[]): Promise<{ group_ids: number[] }>
+    /** `month` and `day`: a birthday's. Returns the first send, in the user's local time. */
+    scheduleGreeting(input: { group_ids?: number[]; contact_ids?: number[]; time: string; month?: number; day?: number }): Promise<{ dtstart: string; count: number }>
     sendTest(): Promise<{ ok: true } | { error: string }>
     skipTest(): Promise<void>
 }
@@ -69,6 +88,19 @@ export const realOnboardingApi: OnboardingApi = {
     },
     skipPair: async () => void (await unwrap(await dashApi.onboarding.pair.skip.$post())),
     answerSkipReason: async (reason, other) => void (await unwrap(await dashApi.onboarding.pair.reason.$post({ json: { reason, other } }))),
+    greeting: async () => (await unwrap(await dashApi.onboarding.greeting.$get())) as GreetingData,
+    // These routes read their body themselves, so their RPC types have no `json`.
+    chooseOccasion: async (occasion) => void (await unwrap(await dashApi.onboarding.greeting.occasion.$post({ json: { occasion } } as object))),
+    chooseDesign: async (design) => void (await unwrap(await dashApi.onboarding.greeting.design.$post({ json: { design } } as object))),
+    async importGoogle() {
+        // Only a report: the import goes on without it.
+        await dashApi.onboarding.greeting.google.$post().catch(() => {})
+        location.assign("/import-contacts")
+    },
+    addContact: async (contact) => unwrap(await dashApi.onboarding.greeting.contact.$post({ json: contact } as object)),
+    fetchGroups: async () => unwrap(await dashApi.onboarding.greeting.groups.$post()),
+    addGroups: async (tokens) => unwrap(await dashApi.onboarding.greeting.group.$post({ json: { tokens } } as object)),
+    scheduleGreeting: async (input) => unwrap(await dashApi.onboarding.greeting.schedule.$post({ json: input } as object)),
     async sendTest() {
         try {
             await unwrap(await dashApi.onboarding.test.$post())

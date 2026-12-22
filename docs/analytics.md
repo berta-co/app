@@ -58,7 +58,7 @@ enrichment such as location and bot detection.
 ## What we would measure
 
 Events: pageviews (automatic), `signin_click`, `signup`, and the onboarding: `onboarding_step` (property `step`: `pair`,
-`questionnaire`, `questionnaire_skipped`, `test`, `test_skipped`, plus `lang`) and `onboarding_done` (`lang`). Each is sent
+`questionnaire`, `questionnaire_skipped`, `test`, `test_skipped`, plus `lang`; the greeting step sends one per interaction, each time: `greeting_occasion` (`occasion`, `suggested`), `greeting_template` (`design`), `greeting_google`, `greeting_groups`, `greeting_contact` (`method`: `manual`, `existing` or `group`) and `greeting_scheduled` (`occasion`, `design`, `recipient`: `group` or `person`)) and `onboarding_done` (`lang`). Each is sent
 once, by the request that first recorded the step (`pair` and `onboarding_done` are noticed at the user's next dashboard load or onboarding request after it happened, not at the moment of pairing) (`src/dash-data.ts`), with nothing about the account. Cookieless PostHog
 identifies a visitor by a daily hash, so a funnel insight over these events only works within one day; the exact funnel
 is in the database (`onboarding_steps`) and in /admin. Everything else later stays in the database.

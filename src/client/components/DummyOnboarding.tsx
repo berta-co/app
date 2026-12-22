@@ -7,7 +7,7 @@ import type { Lang } from "../../i18n"
 import { Onboarding } from "./Onboarding"
 
 type Step = OnboardingState["step"]
-const NEXT: Record<Step, Step | "end"> = { questionnaire: "pair", pair: "test", skipreason: "pair", test: "end" }
+const NEXT: Record<Step, Step | "end"> = { questionnaire: "pair", pair: "test", skipreason: "pair", greeting: "end", test: "end" }
 
 export function DummyOnboarding({ lang, start, fail }: { lang: Lang; start: Step; fail: boolean }) {
     const t = tr().dash.onboarding
@@ -20,7 +20,8 @@ export function DummyOnboarding({ lang, start, fail }: { lang: Lang; start: Step
     const api = useMemo(() => ({ ...dummyOnboardingApi({ lang, fail }), skipPair: async () => void (clicked.current = true) }), [run])
     const advance = () => {
         if (step === "pair" && clicked.current) return void ((clicked.current = false), setSkipped(true), setStep("skipreason"))
-        setStep(NEXT[step as Step])
+        // As the server: whoever asked for greetings schedules one instead of the test message.
+        setStep(step === "pair" && api.wantsGreeting() ? "greeting" : NEXT[step as Step])
     }
     return (
         <>

@@ -3,6 +3,7 @@
 // under a per-object advisory lock, held until its row change is committed.
 import { sql, type Kysely, type Transaction } from "kysely"
 import { config } from "../config"
+import { GREETING_DESIGNS, greetingImage } from "./greeting-options"
 import { db, type Database } from "../db"
 import { mediaKey, space as realSpace, type MediaRef, type Space } from "./media"
 import { hasResult } from "./runs"
@@ -10,7 +11,8 @@ import { hasResult } from "./runs"
 /** Held until the transaction ends. Take it before touching `media` rows of this object (one lock order, no deadlocks). */
 export const lockMedia = (trx: Transaction<Database>, m: MediaRef) => sql`select pg_advisory_xact_lock(3, hashtext(${mediaKey(m)}))`.execute(trx)
 
-const isWelcome = (m: MediaRef) => mediaKey(m) === mediaKey(config.media.welcome)
+/** The pictures that are ours, not a user's: the welcome template's and the greeting designs'. Kept with no row pointing at them. */
+export const isShared = (m: MediaRef) => [config.media.welcome, ...Object.values(GREETING_DESIGNS).flat().map(greetingImage)].some((s) => mediaKey(s) === mediaKey(m))
 
 /** The keys among `keys` that a run still to be sent has as its image: once a run has its result, it needs it no more. */
 export async function pendingImages(executor: Kysely<Database> | Transaction<Database>, keys: string[]): Promise<string[]> {
@@ -26,9 +28,9 @@ export async function pendingImages(executor: Kysely<Database> | Transaction<Dat
 
 const queued = async (trx: Transaction<Database>, m: MediaRef) => (await pendingImages(trx, [mediaKey(m)])).length > 0
 
-/** Deletes the object if no row points at it (never the welcome image). Returns whether it was deleted. */
+/** Deletes the object if no row points at it (never a shared picture). Returns whether it was deleted. */
 export async function deleteIfUnused(m: MediaRef, space: Space = realSpace): Promise<boolean> {
-    if (isWelcome(m)) return false
+    if (isShared(m)) return false
     return db.transaction().execute(async (trx) => {
         await lockMedia(trx, m)
         if (await trx.selectFrom("media").select("hash").where("hash", "=", m.hash).where("type", "=", m.type).limit(1).executeTakeFirst()) return false
@@ -59,7 +61,7 @@ export async function removeTemplateMedia(userId: number, template_id: number): 
             .where((eb) => eb.not(eb.and([eb("user_id", "=", userId), eb("template_id", "=", template_id)])))
             .limit(1)
             .executeTakeFirst()
-        if (!other && !isWelcome(m) && !(await queued(trx, m))) await realSpace.delete(mediaKey(m))
+        if (!other && !isShared(m) && !(await queued(trx, m))) await realSpace.delete(mediaKey(m))
         await trx.deleteFrom("media").where("user_id", "=", userId).where("template_id", "=", template_id).execute()
         return true
     })

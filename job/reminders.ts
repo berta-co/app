@@ -2,6 +2,7 @@
 // language: pair a device, add contacts, create a schedule, connect an app; the onboarding questionnaire and test message; and, after the first message was sent, refer friends. They are promotional, so each carries an
 // opt-out link (src/unsubscribe.ts) and an opted-out user gets none. DigitalOcean runs this hourly (app.yml); `bun job/reminders.ts`
 // runs it at once. At most one setup step applies to a user at a time; the referral one comes on top.
+import { GREETING_WANTS } from "../src/greeting-options"
 import { sql, type RawBuilder } from "kysely"
 import { db } from "../db"
 import { bounceHold } from "../src/bounces"
@@ -78,6 +79,8 @@ async function due(step: Step, now: Date): Promise<Due[]> {
     const testDone = step_(OnboardingStep.TestSent, OnboardingStep.TestSkipped)
     // Users still in onboarding get the onboarding emails only.
     const finished = step_(OnboardingStep.Done)
+    // Who wants greetings gets the greeting step instead of the test message (src/greetings.ts).
+    const greeter = sql`exists (select 1 from onboarding_answers a where a.user_id = u.user_id and a.question = 'want' and jsonb_exists_any(a.answer -> 'options', array[${sql.join(GREETING_WANTS)}]))`
     const apps = sql`exists (select 1 from oauth_tokens t where t.user_id = u.user_id)`
     const rules: Record<Step, { since: RawBuilder<unknown>; missing: RawBuilder<unknown> }> = {
         // The questionnaire comes first, then the pairing. Never paired: a device that was logged out has its own email (src/device-alerts.ts).
@@ -87,7 +90,7 @@ async function due(step: Step, now: Date): Promise<Due[]> {
         schedule: { since: sql`(select min(c.created_at) from contacts c where c.user_id = u.user_id)`, missing: sql`${finished} and ${paired} and not ${schedules}` },
         app: { since: sql`least((select min(s.created_at) from schedules s where s.user_id = u.user_id), (select min(g.created_at) from group_schedules g where g.user_id = u.user_id))`, missing: sql`${finished} and ${paired} and not ${apps}` },
         questionnaire: { since: sql`u.activated_at`, missing: sql`not ${finished} and not ${questionnaireDone}` },
-        test: { since: sql`(select min(d.paired_at) from devices d where d.user_id = u.user_id)`, missing: sql`not ${finished} and ${paired} and not ${testDone}` },
+        test: { since: sql`(select min(d.paired_at) from devices d where d.user_id = u.user_id)`, missing: sql`not ${finished} and ${paired} and not ${testDone} and not ${greeter}` },
         // The first message that went out: a user who can refer friends (src/referrals.ts) hears of it, whatever else they did.
         referral: { since: sql`(select min(s.created_at) from sent s where s.user_id = u.user_id and s.status = 'sent')`, missing: sql`true` },
     }

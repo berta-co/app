@@ -143,3 +143,10 @@ test("gate: a release on an earlier step does not drop the test success screen",
     expect(run(["pair", "release", "questionnaire", "release", "test", "done"])).toEqual(["pair", "pair", "questionnaire", "questionnaire", "test", "test"])
     expect(run(["pair", "release", "questionnaire", "release", "test", "done", "release", "done"])).toEqual(["pair", "pair", "questionnaire", "questionnaire", "test", "test", null, null])
 })
+
+test("holdStep: the greeting step's success screen stays until Continue too", () => {
+    expect(holdStep("greeting", "done", false)).toBe("greeting")
+    expect(holdStep("greeting", "done", true)).toBeNull()
+    const gate = gateNext({ rendered: "greeting", released: false }, "done", "release")
+    expect(gateShows(gate, "done")).toBeNull()
+})

@@ -16,6 +16,10 @@
                     "text": "Felicitaciones de cumpleaños"
                 },
                 {
+                    "id": "holidays",
+                    "text": "Felicitaciones de fiestas"
+                },
+                {
                     "id": "reminders",
                     "text": "Recordatorios"
                 },

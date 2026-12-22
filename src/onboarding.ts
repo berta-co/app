@@ -1,4 +1,5 @@
 import { db } from "../db"
+import { needsGreeting } from "./greetings"
 import type { Lang } from "./i18n"
 import { PAIR_SKIP_REASONS } from "./limits"
 
@@ -19,10 +20,17 @@ export const OnboardingStep = {
     /** The user skipped the pair step once (a button that is then gone), and the answer to why they did. */
     PairSkipped: 10,
     PairSkipReason: 11,
+    /** The greeting step (src/greetings.ts), each recorded the first time: the funnel (job/meta.ts). `GreetingScheduled` also ends it. */
+    GreetingOccasion: 12,
+    GreetingTemplate: 13,
+    GreetingContact: 14,
+    GreetingScheduled: 15,
+    /** The greeting went to a WhatsApp group (the funnel only). */
+    GreetingGroup: 16,
 } as const;
 
 /** `skipreason`: the user skipped pairing and is asked why; then they are back at `pair`, which can no longer be skipped. */
-export type OnboardingStepName = "pair" | "skipreason" | "questionnaire" | "test" | "done";
+export type OnboardingStepName = "pair" | "skipreason" | "questionnaire" | "greeting" | "test" | "done";
 
 export const PAIR_SKIP_QUESTION = "pair_skip";
 
@@ -63,7 +71,10 @@ export async function currentStepDetail(
     // Skipped pairing: asked why, then back to pairing (it is a must: the onboarding is done only with a paired device).
     if (!paired) return { step: pairSkipped && !done.has(OnboardingStep.PairSkipReason) ? "skipreason" : "pair", newlyPaired: false, newlyDone: false, pairSkipped };
     const newlyPaired = await recordStep(userId, OnboardingStep.Paired);
-    if (!done.has(OnboardingStep.TestSent) && !done.has(OnboardingStep.TestSkipped))
+    // Who wants greetings schedules one instead of the test message; nobody who finished is asked again.
+    const greeted = done.has(OnboardingStep.GreetingScheduled);
+    if (!greeted && !done.has(OnboardingStep.Done) && (await needsGreeting(userId))) return { step: "greeting", newlyPaired, newlyDone: false, pairSkipped };
+    if (!greeted && !done.has(OnboardingStep.TestSent) && !done.has(OnboardingStep.TestSkipped))
         return { step: "test", newlyPaired, newlyDone: false, pairSkipped };
     const newlyDone = await recordStep(userId, OnboardingStep.Done);
     return { step: "done", newlyPaired, newlyDone, pairSkipped };

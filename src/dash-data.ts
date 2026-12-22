@@ -4,7 +4,7 @@ import { Hono, type Context } from "hono"
 import { getCookie } from "hono/cookie"
 import { z } from "zod"
 import { creditSourceName, db } from "../db"
-import { addDevice, addDeviceInput as deviceName, detectTimezone, getPairingStatus, NotFoundError, pairDevice, PairingError, phoneSchema, setTimezoneInput, ValidationError, WhatsAppUnavailableError } from "./api"
+import { addContact, addDevice, addDeviceInput as deviceName, DuplicatePhoneError, detectTimezone, getPairingStatus, NotFoundError, pairDevice, PairingError, phoneSchema, setTimezoneInput, ValidationError, WhatsAppUnavailableError, addGroup, getGroups, TooSoonError, DeviceNotPairedError } from "./api"
 import { noteChanged } from "./changes"
 import { hasFooter, withFooter } from "./footer"
 import { LANG_COOKIE, langs, pickLang } from "./i18n/langs"
@@ -17,9 +17,10 @@ import { getRunway } from "./runway"
 import { notifyUser } from "./push"
 import type { Lang } from "./i18n"
 import type { OnboardingStepName } from "./onboarding"
+import { chooseDesign, chooseOccasion, getGreeting, scheduleGreeting, suggestedOccasion, greetingDevice, leaveForGoogle } from "./greetings"
 import { askedQuestions } from "./asked-questions"
 import { WorkerError, sendTest } from "./worker-client"
-import { CONTACT_NAME_MAX, CREDIT_PACKS_LISTED, ONBOARDING_SKIP_AFTER_FAILURE_MS } from "./limits"
+import { CONTACT_NAME_MAX, CREDIT_PACKS_LISTED, ONBOARDING_SKIP_AFTER_FAILURE_MS, BATCH_MAX } from "./limits"
 import { currentStepDetail, OnboardingStep, onboardingSurvey, recordStep } from "./onboarding"
 import { track } from "./posthog"
 import { answeredQuestions, savePairSkipReason, saveAnswer } from "./onboarding-answers"
@@ -88,6 +89,11 @@ export async function getOnboardingDetail(userId: number): Promise<{ view: Onboa
         db.selectFrom("devices").select(["device_id", "phone_number"]).where("user_id", "=", userId).orderBy("paired", "desc").orderBy("device_id").limit(1).executeTakeFirst(),
     ])
     return { view: { step, device_id: device?.device_id ?? null, phone: device?.phone_number ?? null, pair_skipped: pairSkipped }, newlyPaired, newlyDone }
+}
+
+/** The greeting step's interactions for PostHog: what was chosen (ids), never a contact or a text. */
+function reportGreeting(c: Context, step: string, extra: Record<string, string> = {}): void {
+    track(c, "onboarding_step", { step, ...extra, lang: pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language")) })
 }
 
 type OnboardingReport = "questionnaire" | "questionnaire_skipped" | "pair_skipped" | "pair_skip_reason" | "test" | "test_skipped"
@@ -285,6 +291,97 @@ export const dashData = new Hono<Env>()
         if (!saved) return c.json({ error: "invalid" }, 400)
         void notifyUser(user_id, "onboarding")
         return c.json({ step: await stepAfter(c, user_id, "pair_skip_reason", saved.newly) })
+    })
+    // The greeting step (src/greetings.ts). Its writes are refused on any other step.
+    .get("/onboarding/greeting", async (c) => c.json(await getGreeting(c.get("user_id"))))
+    .use("/onboarding/greeting/*", async (c, next) => {
+        if ((await currentStepDetail(c.get("user_id"))).step !== "greeting") return c.json({ error: "not_greeting" }, 409)
+        await next()
+    })
+    .post("/onboarding/greeting/occasion", async (c) => {
+        const user_id = c.get("user_id")
+        const body = (await c.req.json().catch(() => null)) as { occasion?: unknown } | null
+        const occasion = await chooseOccasion(user_id, body?.occasion)
+        if (!occasion) return c.json(invalid, 400)
+        reportGreeting(c, "greeting_occasion", { occasion, suggested: await suggestedOccasion(user_id) })
+        return c.json({ ok: true as const })
+    })
+    .post("/onboarding/greeting/design", async (c) => {
+        const body = (await c.req.json().catch(() => null)) as { design?: unknown } | null
+        const design = await chooseDesign(c.get("user_id"), body?.design)
+        if (!design) return c.json(invalid, 400)
+        reportGreeting(c, "greeting_template", { design })
+        return c.json({ ok: true as const })
+    })
+    // The user leaves for the Google import: what is added from now on is what it brought.
+    .post("/onboarding/greeting/google", async (c) => {
+        await leaveForGoogle(c.get("user_id"))
+        reportGreeting(c, "greeting_google")
+        return c.json({ ok: true as const })
+    })
+    // Free here, unlike the Groups tab's. Only the groups the number may write to.
+    .post("/onboarding/greeting/groups", async (c) => {
+        const user_id = c.get("user_id")
+        try {
+            const { device_id } = await greetingDevice(user_id)
+            const { groups } = await getGroups(user_id, { device_id }, { free: true })
+            reportGreeting(c, "greeting_groups")
+            return c.json({ groups: groups.flatMap((g) => (g.token ? [{ name: g.name, group_id: g.group_id, token: g.token }] : [])) })
+        } catch (e) {
+            if (e instanceof TooSoonError) return c.json({ error: "too_soon" }, 429)
+            if (e instanceof WhatsAppUnavailableError || e instanceof DeviceNotPairedError) return c.json({ error: "whatsapp_unavailable" }, 502)
+            throw e
+        }
+    })
+    // Imports the picked groups: { tokens } of the fetch.
+    .post("/onboarding/greeting/group", async (c) => {
+        const user_id = c.get("user_id")
+        const body = z.object({ tokens: z.array(z.string()).min(1).max(BATCH_MAX) }).safeParse(await c.req.json().catch(() => null))
+        if (!body.success) return c.json(invalid, 400)
+        try {
+            const group_ids: number[] = []
+            for (const token of body.data.tokens) group_ids.push((await addGroup(user_id, { token })).group_id)
+            await recordStep(user_id, OnboardingStep.GreetingContact)
+            reportGreeting(c, "greeting_contact", { method: "group" })
+            return c.json({ group_ids })
+        } catch (e) {
+            if (e instanceof LimitError) return c.json({ error: "limit" }, 429)
+            if (e instanceof ValidationError || e instanceof z.ZodError) return c.json(invalid, 400)
+            if (e instanceof NotFoundError) return c.json(notFound, 404)
+            throw e
+        }
+    })
+    .post("/onboarding/greeting/contact", async (c) => {
+        const user_id = c.get("user_id")
+        try {
+            const contact = await addContact(user_id, await c.req.json().catch(() => null))
+            await recordStep(user_id, OnboardingStep.GreetingContact)
+            reportGreeting(c, "greeting_contact", { method: "manual" })
+            return c.json({ contact_id: contact.contact_id })
+        } catch (e) {
+            if (e instanceof DuplicatePhoneError) return c.json({ error: "duplicate" }, 409)
+            if (e instanceof LimitError) return c.json({ error: "limit" }, 429)
+            if (e instanceof z.ZodError) return c.json(invalid, 400)
+            throw e
+        }
+    })
+    .post("/onboarding/greeting/schedule", async (c) => {
+        const user_id = c.get("user_id")
+        const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null
+        try {
+            const r = await scheduleGreeting(user_id, body ?? {}, pickLang(getCookie(c, LANG_COOKIE), c.req.header("accept-language")))
+            if (r.result === "invalid") return c.json(invalid, 400)
+            if (r.result !== "scheduled") return c.json({ error: r.result }, 409)
+            if (r.newRecipient) reportGreeting(c, "greeting_contact", { method: "existing" })
+            reportGreeting(c, "greeting_scheduled", { occasion: r.occasion, design: r.design, recipient: r.recipient })
+            void notifyUser(user_id, "onboarding")
+            return c.json({ step: await stepAfter(c, user_id), dtstart: r.dtstart, count: r.count })
+        } catch (e) {
+            if (e instanceof NotFoundError) return c.json(notFound, 404)
+            if (e instanceof LimitError) return c.json({ error: "limit" }, 429)
+            if (e instanceof ValidationError) return c.json(invalid, 400)
+            throw e
+        }
     })
     .post("/onboarding/test", async (c) => {
         const user_id = c.get("user_id")

@@ -427,6 +427,52 @@ export interface Translation {
                 invalid: string
                 failed: string
             }
+            /** After pairing, for who wants birthday or holiday greetings: one scheduled (src/greetings.ts). */
+            greeting: {
+                title: string
+                occasionTitle: string
+                suggested: string
+                templateTitle: string
+                contactTitle: string
+                addContact: string
+                google: string
+                pickContact: string
+                firstName: string
+                lastName: string
+                phone: string
+                add: string
+                whenTitle: string
+                birthday: string
+                month: string
+                day: string
+                time: string
+                yearly: string
+                schedule: string
+                scheduled: string
+                continue: string
+                next: string
+                back: string
+                /** Who it goes to: a group (suggested) or contacts. */
+                toGroup: string
+                toPerson: string
+                pickGroup: string
+                pickSeveral: string
+                loadingGroups: string
+                /** The account's room for groups is used up. */
+                groupLimit(count: number): string
+                noGroups: string
+                goesOut(date: string, time: string): string
+                /** Who the Google import brought: all get it. */
+                allImported(count: number): string
+                scheduledCount(count: number, group: boolean): string
+                /** The credits don't cover them all. */
+                fewCredits(balance: number): string
+                /** One per `GREETING_OCCASIONS`. */
+                occasions: Record<string, string>
+                errors: Record<string, string>
+                /** One per design of `GREETING_DESIGNS`: the template the user gets, `groupBody` (no placeholder) for a group. */
+                templates: Record<string, { name: string; body: string; groupBody: string }>
+            }
             test: {
                 title: string
                 lead(phone: string | null): string

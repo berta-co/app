@@ -23,7 +23,7 @@ either needed for something the visitor asked for, or remembers a preference. Th
 
 Analytics (`src/posthog.ts`) and Facebook ads (`src/meta.ts`) run on the server and store
 nothing in the browser. PostHog also gets, from dashboard requests, how far a new account gets in the first-use
-setup (`onboarding_step`, `onboarding_done`: the step name and the language, no account data; privacy policy
+setup (`onboarding_step`, `onboarding_done`: the step name, the offered options picked there and the language, no account data; privacy policy
 names it). Session recording of the dashboard (`session-recording.md`) is a script
 in the browser that stores nothing (`persistence: "memory"`) and is not loaded for visitors from
 the EEA, the UK and Switzerland.

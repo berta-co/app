@@ -60,7 +60,7 @@ test("every file the pages load is cached forever", async () => {
         for (const m of html.matchAll(/(?:src|href)="(\/[^"]*\.(?:css|js|mjs|svg|png|avif)(?:\?[^"]*)?)"/g)) seen.add(m[1]!)
         // The dashboard's own files reach the client through the embedded state.
         const boot = /<script id="boot" type="application\/json">([\s\S]*?)<\/script>/.exec(html)
-        if (boot) for (const url of Object.values((JSON.parse(boot[1]!) as { env: { assets: Record<string, string> } }).env.assets)) seen.add(url)
+        if (boot) for (const url of Object.values((JSON.parse(boot[1]!) as { env: { assets: Record<string, string | Record<string, string>> } }).env.assets).flatMap((v) => (typeof v === "string" ? [v] : Object.values(v)))) seen.add(url)
     }
     expect(seen.size).toBeGreaterThan(20)
     for (const url of seen) {

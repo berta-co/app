@@ -16,6 +16,10 @@
                     "text": "Birthday wishes"
                 },
                 {
+                    "id": "holidays",
+                    "text": "Holiday greetings"
+                },
+                {
                     "id": "reminders",
                     "text": "Reminders"
                 },

@@ -822,6 +822,24 @@ button.icon-only { flex: none; width: var(--button-height, 2.25rem); height: var
 .onb-question legend { font-size: 1.125rem; }
 .onb-question .survey-choice { box-sizing: border-box; inline-size: 100%; }
 .onb-form { margin: 0; display: grid; gap: 1rem; }
+/* The greeting step: occasions, the two templates as they will look, contacts and the time. */
+.onb-step .onb-choice { display: flex; justify-content: flex-start; align-items: center; gap: .75rem; padding: .5rem .75rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-align: start; font-weight: 600; }
+.onb-step .onb-choice:hover, .onb-step .onb-design:hover { background: var(--hover); }
+.onb-choice img { border-radius: 8px; }
+.onb-step .onb-suggested { border: 2px solid #25d366; }
+.onb-badge { margin-inline-start: auto; padding: .15rem .5rem; border-radius: 999px; background: #d9fdd3; color: #0d0d0d; font-size: .8125rem; }
+.onb-step .onb-design { display: flex; justify-content: center; padding: .75rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-align: start; }
+.onb-step .onb-design[aria-pressed="true"] { border: 2px solid #25d366; }
+.onb-design .wa-bubble, .onb-step > .wa-bubble { max-inline-size: 18rem; }
+.onb-step > .wa-bubble { align-self: center; }
+.onb-design .wa-img, .onb-step > .wa-bubble .wa-img { inline-size: 100%; block-size: auto; aspect-ratio: 1; }
+.onb-contacts { max-block-size: 16rem; overflow-y: auto; margin: 0; padding: 0; border: 0; }
+.onb-all { padding-inline-start: 1.25rem; }
+.onb-contacts .survey-choice { box-sizing: border-box; inline-size: 100%; flex-wrap: wrap; }
+.onb-date { display: grid; grid-template-columns: 2fr 1fr; gap: .5rem; margin: 0; padding: 0; border: 0; }
+.onb-field select { min-block-size: 3rem; font-size: 1.125rem; }
+.onb-secondary { border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.onb-secondary:hover { background: var(--hover); }
 .onb-position { margin: 0; }
 .onb-tip { margin: 0;padding: .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 600; }
 @media (min-width: 40rem) { .onboarding { align-items: center; padding-block: 2rem; } .onb-card { padding: 2rem; } }
