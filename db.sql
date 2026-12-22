@@ -120,6 +120,7 @@ CREATE TABLE contacts (
     phone       text NOT NULL,                        -- E.164
     gender      smallint,                         -- app-level enum (no DB check); NULL = unspecified
     created_at  timestamptz NOT NULL DEFAULT now(),
+    from_google boolean NOT NULL DEFAULT false,       -- imported from Google: hidden from AI assistants (src/assistant.ts)
     UNIQUE (user_id, contact_id),
     UNIQUE (user_id, phone)
 );

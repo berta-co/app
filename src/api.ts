@@ -27,6 +27,7 @@ import { pauseAll } from "./pause";
 import { termsAccepted } from "./terms";
 import { WorkerError, fetchPairingStatus, fetchWaGroups, requestPairingCode } from "./worker-client";
 import type { WaGroup } from "../worker/groups";
+import { contactVisible, isAssistant, phoneVisible, runVisible } from "./assistant";
 import { hasUnknownPlaceholder, maxRenderedLength, renderTemplate } from "./template";
 import { footerApplies, withFooter } from "./footer";
 
@@ -166,7 +167,7 @@ const contactColumns = ["contact_id", "first_name", "last_name", "name", "phone"
 const isUniqueViolation = (err: unknown) => (err as { code?: string; errno?: string })?.code === "23505" || (err as { errno?: string })?.errno === "23505";
 
 export async function listContacts(userId: number) {
-    return db.selectFrom("contacts").select(contactColumns).where("user_id", "=", userId).orderBy("first_name").orderBy("last_name").orderBy("contact_id").execute();
+    return db.selectFrom("contacts").select(contactColumns).where(contactVisible()).where("user_id", "=", userId).orderBy("first_name").orderBy("last_name").orderBy("contact_id").execute();
 }
 
 export const addContact = pinging(["contacts"], async function addContact(userId: number, input: unknown) {
@@ -183,7 +184,8 @@ export const addContact = pinging(["contacts"], async function addContact(userId
     return row;
 });
 
-export const addContactsInput = z.object({ contacts: z.array(z.unknown()).min(1).max(BATCH_MAX) });
+/** `google`: the rows come from the Google import (the web app says so). */
+export const addContactsInput = z.object({ contacts: z.array(z.unknown()).min(1).max(BATCH_MAX), google: z.boolean().default(false) });
 
 /**
  * Batch add (1 to 100 rows). Each row is validated on its own: bad rows go to `invalid`, rows whose phone repeats earlier in the
@@ -191,7 +193,7 @@ export const addContactsInput = z.object({ contacts: z.array(z.unknown()).min(1)
  * really be created: if they don't fit, nothing is inserted (LimitError says how many fit).
  */
 export const addContacts = pinging(["contacts"], async function addContacts(userId: number, input: unknown) {
-    const { contacts } = addContactsInput.parse(input);
+    const { contacts, google } = addContactsInput.parse(input);
     const invalid: { index: number; error: string }[] = [];
     const duplicates: { index: number; phone: string }[] = [];
     const seen = new Set<string>();
@@ -216,7 +218,7 @@ export const addContacts = pinging(["contacts"], async function addContacts(user
         created = await withRoom(userId, "contacts", fresh.length, (trx) =>
             trx
                 .insertInto("contacts")
-                .values(fresh.map((v) => ({ user_id: userId, ...v.values })))
+                .values(fresh.map((v) => ({ user_id: userId, ...v.values, from_google: google })))
                 .onConflict((oc) => oc.columns(["user_id", "phone"]).doNothing())
                 .returning(contactColumns)
                 .execute(),
@@ -231,6 +233,7 @@ export const editContact = pinging(["contacts", "schedules"], async function edi
         const row = await db
             .updateTable("contacts")
             .set(values)
+            .where(contactVisible())
             .where("user_id", "=", userId)
             .where("contact_id", "=", contact_id)
             .returning(contactColumns)
@@ -246,7 +249,7 @@ export const editContact = pinging(["contacts", "schedules"], async function edi
 // Cascades to the contact's schedules and runs, one-time ones too (as "delete existing schedule": their results stay).
 export const deleteContact = pinging(["contacts", "schedules"], async function deleteContact(userId: number, input: unknown): Promise<{ deleted: true }> {
     const { contact_id } = deleteContactInput.parse(input);
-    const res = await db.deleteFrom("contacts").where("user_id", "=", userId).where("contact_id", "=", contact_id).executeTakeFirst();
+    const res = await db.deleteFrom("contacts").where(contactVisible()).where("user_id", "=", userId).where("contact_id", "=", contact_id).executeTakeFirst();
     if (Number(res.numDeletedRows) === 0) throw new NotFoundError();
     return { deleted: true };
 });
@@ -629,7 +632,7 @@ export async function sendMessage(userId: number, input: unknown) {
     try {
         queued = await db.transaction().execute(async (trx) => {
             const device = await trx.selectFrom("devices").select("paired").where("user_id", "=", userId).where("device_id", "=", device_id).executeTakeFirst()
-            const contact = await trx.selectFrom("contacts").select("contact_id").where("user_id", "=", userId).where("contact_id", "=", contact_id).executeTakeFirst()
+            const contact = await trx.selectFrom("contacts").select("contact_id").where(contactVisible()).where("user_id", "=", userId).where("contact_id", "=", contact_id).executeTakeFirst()
             if (!device || !contact) throw new NotFoundError()
             if (!device.paired) throw new DeviceNotPairedError()
             await assertNotOptedOut(userId, device_id, contact_id, trx)
@@ -764,6 +767,7 @@ const scheduleRows = (userId: number) =>
         .select(nextRun(new Date()).as("next_run"))
         .select(footerApplies(userId).as("footer"))
         .select(scheduleOptedOut.as("opted_out"))
+        .where(contactVisible())
         .where("schedules.user_id", "=", userId);
 
 type ScheduleRow = Awaited<ReturnType<ReturnType<typeof scheduleRows>["execute"]>>[number];
@@ -815,6 +819,16 @@ async function assertDevicePaired(userId: number, deviceId: number) {
     if (device && !device.paired) throw new DeviceNotPairedError();
 }
 
+/** An assistant cannot act on a hidden contact, or on a schedule to one. The caller's own queries 404 what is not the user's. */
+async function assertContactVisible(userId: number, contactId: number) {
+    if (isAssistant() && (await db.selectFrom("contacts").select("contact_id").where("user_id", "=", userId).where("contact_id", "=", contactId).where("from_google", "=", true).executeTakeFirst())) throw new NotFoundError();
+}
+async function assertScheduleVisible(userId: number, scheduleId: number) {
+    if (!isAssistant()) return;
+    const row = await db.selectFrom("schedules").select("contact_id").where("user_id", "=", userId).where("schedule_id", "=", scheduleId).executeTakeFirst();
+    if (row) await assertContactVisible(userId, row.contact_id);
+}
+
 /** The recipient asked this user, or this device's number, to stop. Rows that are not the user's pass: the caller 404s them. */
 async function assertNotOptedOut(userId: number, deviceId: number, contactId: number, executor: typeof db = db) {
     const row = await executor
@@ -830,6 +844,7 @@ async function assertNotOptedOut(userId: number, deviceId: number, contactId: nu
 
 export const addSchedule = pinging(["schedules"], async function addSchedule(userId: number, input: unknown) {
     const values = addScheduleInput.parse(input);
+    await assertContactVisible(userId, values.contact_id);
     await assertDevicePaired(userId, values.device_id);
     await assertNotOptedOut(userId, values.device_id, values.contact_id);
     await assertHasFutureOccurrence(userId, values.dtstart, values.rrule);
@@ -867,7 +882,7 @@ export const addSchedules = pinging(["schedules"], async function addSchedules(u
         else parsed.push({ index, values: r.data });
     });
     const owned = async (table: "contacts" | "templates", column: "contact_id" | "template_id", ids: number[]) =>
-        new Set((await (db.selectFrom(table) as any).select(column).where("user_id", "=", userId).where(column, "in", ids).execute()).map((r: any) => r[column] as number));
+        new Set((await (db.selectFrom(table) as any).select(column).where(table === "contacts" ? contactVisible() : sql<boolean>`true`).where("user_id", "=", userId).where(column, "in", ids).execute()).map((r: any) => r[column] as number));
     const ids = (k: "device_id" | "contact_id" | "template_id") => [...new Set(parsed.map((p) => p.values[k]))];
     const pairedDevices = async (wanted: number[]) =>
         new Map((await db.selectFrom("devices").select(["device_id", "paired"]).where("user_id", "=", userId).where("device_id", "in", wanted).execute()).map((d) => [d.device_id, d.paired]));
@@ -926,6 +941,8 @@ export const addSchedules = pinging(["schedules"], async function addSchedules(u
 // again; one without stays completed.
 export const editSchedule = pinging(["schedules"], async function editSchedule(userId: number, input: unknown) {
     const { schedule_id, ...values } = editScheduleInput.parse(input);
+    await assertScheduleVisible(userId, schedule_id);
+    await assertContactVisible(userId, values.contact_id);
     const stored = (executor: typeof db) => executor.selectFrom("schedules").select(["dtstart", "rrule", "completed"]).where("user_id", "=", userId).where("schedule_id", "=", schedule_id);
     const changed = (s: { dtstart: Date | string; rrule: string }) => wallClock(s.dtstart) !== values.dtstart || s.rrule !== values.rrule;
     const current = await stored(db).executeTakeFirst();
@@ -965,6 +982,7 @@ export const editSchedule = pinging(["schedules"], async function editSchedule(u
  */
 export const setScheduleActive = pinging(["schedules"], async function setScheduleActive(userId: number, input: unknown) {
     const { schedule_id, active } = setScheduleActiveInput.parse(input);
+    await assertScheduleVisible(userId, schedule_id);
     const run = await db.transaction().execute(async (trx) => {
         const locked = await trx.selectFrom("schedules").select(["device_id", "contact_id", "active"]).where("user_id", "=", userId).where("schedule_id", "=", schedule_id).forUpdate().executeTakeFirst();
         if (!locked) throw new NotFoundError();
@@ -986,6 +1004,7 @@ export const setScheduleActive = pinging(["schedules"], async function setSchedu
 // Cascades to the schedule's runs. Their results (`sent`) stay: the credits they used are not given back.
 export const deleteSchedule = pinging(["schedules"], async function deleteSchedule(userId: number, input: unknown): Promise<{ deleted: true }> {
     const { schedule_id } = deleteScheduleInput.parse(input);
+    await assertScheduleVisible(userId, schedule_id);
     const res = await db.deleteFrom("schedules").where("user_id", "=", userId).where("schedule_id", "=", schedule_id).executeTakeFirst();
     if (Number(res.numDeletedRows) === 0) throw new NotFoundError();
     return { deleted: true };
@@ -1165,6 +1184,7 @@ const results = (userId: number) =>
     db
         .selectFrom("sent")
         .innerJoin("run_at", (j) => j.onRef("run_at.user_id", "=", "sent.user_id").onRef("run_at.run_at_id", "=", "sent.run_at_id"))
+        .where(runVisible())
         .where("sent.user_id", "=", userId);
 
 export async function getUsageHistory(userId: number, input: unknown) {
@@ -1218,6 +1238,7 @@ export async function getAnalytics(userId: number) {
     // One row per number: the first time it asked.
     const removed = db
         .selectFrom("removals")
+        .where(phoneVisible(userId))
         .select((eb) => ["phone", eb.fn.min("created_at").as("created_at")])
         .where("user_id", "=", userId)
         .groupBy("phone")

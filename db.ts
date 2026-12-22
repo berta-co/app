@@ -176,6 +176,8 @@ export interface ContactsTable {
     phone: string; // E.164
     gender: number | null; // app-level enum
     created_at: Generated<Date>;
+    /** Imported from Google: never shown to an AI assistant (src/assistant.ts). */
+    from_google: Generated<boolean>;
 }
 
 /** A WhatsApp group the user imported from a device that is in it. */

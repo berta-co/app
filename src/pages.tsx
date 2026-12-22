@@ -422,6 +422,8 @@ pages.get("/privacy", staticHtml((lang) => (
                 Berta's use and transfer of information received from Google APIs adheres to the{" "}
                 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited
                 Use requirements. Google contacts are used only to import them into your account, and are not used for advertising or shared with others.
+                Contacts imported from Google are never shown to AI assistants you connect, and we do not use Google data to train AI or
+                machine learning models.
             </p>
             <h2>How we protect it</h2>
             <p>These protect your data, including sensitive data such as what we receive from Google:</p>

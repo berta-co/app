@@ -85,6 +85,7 @@ import {
     voteFeedback,
     voteFeedbackInput,
 } from "./api"
+import { asAssistant } from "./assistant"
 import { RecipientOptedOutError } from "./removals"
 import { getUserIdFromOAuth } from "./auth"
 import { reportError } from "./discord"
@@ -115,7 +116,7 @@ const failure = (err: unknown) => ({
 
 const guard = async (fn: () => Promise<unknown>) => {
     try {
-        return result(await fn())
+        return result(await asAssistant(fn))
     } catch (err) {
         if (!userFacing(err)) {
             console.error("mcp tool error:", err instanceof Error ? err.message : "unknown")
@@ -144,7 +145,7 @@ const buildServer = (userId: number, baseUrl: string) => {
         },
         (args) => guard(() => setTimezone(userId, args)),
     )
-    server.registerTool("list_contacts", { annotations: READ, description: "List the user's contacts (gender: 1 = male, 2 = female, null = unspecified)." }, () => guard(() => listContacts(userId)))
+    server.registerTool("list_contacts", { annotations: READ, description: "List the user's contacts (gender: 1 = male, 2 = female, null = unspecified). Contacts imported from Google are not listed or usable here (nor are their schedules and messages): they are managed on berta.co." }, () => guard(() => listContacts(userId)))
     server.registerTool(
         "add_contact",
         { annotations: ADD, description: "Add a contact (first_name required, last_name optional). Phone is international, e.g. +972558858766. Gender: 1 = male, 2 = female, omit for unspecified.", inputSchema: addContactInput.shape },

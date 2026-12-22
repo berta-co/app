@@ -56,7 +56,7 @@
         let created = 0;
         try {
             for (let i = 0; i < picked.length; i += BATCH) {
-                const res = await fetch("/api/contacts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ contacts: picked.slice(i, i + BATCH) }) });
+                const res = await fetch("/api/contacts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ google: true, contacts: picked.slice(i, i + BATCH) }) });
                 if (!res.ok) throw new Error(String(res.status));
                 created += (await res.json()).created.length;
             }
