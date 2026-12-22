@@ -58,10 +58,10 @@ test("publishing uploads every picture under blog/ and stores the post", async (
     const { content, files } = await readFolder(dir)
     expect(await liveContent(slug)).toEqual(content)
     expect([...space.objects.keys()].sort()).toEqual([...files.keys()].map((k) => `blog/${k}`).sort())
-    const image = content.text.he.blocks[1]!
+    const image = content.text.he!.blocks[1]!
     expect(image).toMatchObject({ type: "image", width: 30, height: 20, alt: "A chart" })
     // Each language has its own recording, with the captions as marks.
-    expect(content.walkthroughs.schedule!.he.slides[0]!.image).not.toBe(content.walkthroughs.schedule!.en.slides[0]!.image)
+    expect(content.walkthroughs.schedule!.he!.slides[0]!.image).not.toBe(content.walkthroughs.schedule!.en.slides[0]!.image)
     expect(JSON.stringify(content.walkthroughs.schedule!.en.slides[0]!.caption)).toContain('{"b":"Scheduling"}')
 })
 
@@ -98,6 +98,24 @@ test("a pulled post publishes as the same post", async () => {
     await pullPost(slug, pulled, space)
     expect((await readFolder(pulled)).content).toEqual(stored as never)
     await expect(pullPost(slug, pulled, space)).rejects.toThrow("already holds a post")
+})
+
+test("a post can leave out a language it names, and is pulled the same way", async () => {
+    const space = memorySpace()
+    const { root, dir, slug } = await folder({ "post.json": { date: "2026-01-02", image: "social.png", walkthroughs: ["schedule"], skip: ["he"] }, "he.json": null })
+    await publishFolder(dir, space)
+    const stored = (await liveContent(slug)) as { text: object; walkthroughs: { schedule: object } }
+    expect(Object.keys(stored.text).sort()).toEqual(["en", "es", "pt"])
+    expect(Object.keys(stored.walkthroughs.schedule).sort()).toEqual(["en", "es", "pt"])
+    const pulled = `${root}/pulled/${slug}`
+    await pullPost(slug, pulled, space)
+    expect((await readFolder(pulled)).content).toEqual(stored as never)
+})
+
+test("a language is left out only by naming it, never English, and never half", async () => {
+    expect(await refusal({ "he.json": null })).toContain("he.json: missing")
+    expect(await refusal({ "post.json": { date: "2026-01-02", image: "social.png", skip: ["en"] } })).toContain("skip")
+    expect(await refusal({ "post.json": { date: "2026-01-02", image: "social.png", walkthroughs: ["schedule"], skip: ["he"] } })).toContain("he.json: skipped")
 })
 
 const git = (dir: string, ...args: string[]) => Bun.$`git -C ${dir} -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false ${args}`.quiet()

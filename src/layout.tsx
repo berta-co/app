@@ -18,6 +18,7 @@ export const Layout = ({
     description,
     article,
     feed = false,
+    languages,
     styles = [],
     children,
 }: {
@@ -33,6 +34,8 @@ export const Layout = ({
     article?: { image: string };
     /** A blog page: it announces the language's RSS feed to feed readers. */
     feed?: boolean;
+    /** The languages the page exists in, when not all of them. */
+    languages?: Lang[];
     /** More stylesheets (public files), for pages that need them. */
     styles?: string[];
     children?: Child;
@@ -58,7 +61,7 @@ export const Layout = ({
             <meta property="og:description" content={text} />
             <meta property="og:url" content={url} />
             {description && <link rel="canonical" href={url} />}
-            {description && !englishOnly && alternates(path).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+            {description && !englishOnly && alternates(path, languages).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
             {feed && <link rel="alternate" type="application/rss+xml" title={t.pageTitle(t.pages.blog.title)} href={`${prefix}${FEED_PATH}`} />}
             <meta property="og:image" content={image} />
             <meta property="og:image:width" content="1200" />

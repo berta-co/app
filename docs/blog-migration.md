@@ -56,7 +56,8 @@ A post is a folder in the repository:
         es.json
         social.png        1200×630
 
-Every language is required, as today. The folders are edited and committed in git, which is where a post is changed;
+Every language is required, unless `post.json` names it in `skip` (never English): the post is then not on that
+language's blog, feed or sitemap, and its address there leads to the English one. The folders are edited and committed in git, which is where a post is changed;
 the database holds what the site serves (changed 2026-11-28: the folders were first git-ignored). So:
 
 - `publish` refuses a folder, or a walkthrough recording it uses, with anything uncommitted: whatever is on the site is

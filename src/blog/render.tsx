@@ -49,9 +49,9 @@ export const Blocks = ({ blocks, walkthroughs, lang, mediaBase }: { blocks: Bloc
                 )
             // parseRevision made sure the walkthrough and the step exist.
             case "shot":
-                return <Shot slide={walkthroughs[b.walkthrough]![lang].slides.find((s) => s.id === b.step)!} base={mediaBase} lang={lang} />
+                return <Shot slide={walkthroughs[b.walkthrough]![lang]!.slides.find((s) => s.id === b.step)!} base={mediaBase} lang={lang} />
             case "slideshow":
-                return <Slideshow data={walkthroughs[b.walkthrough]![lang]} base={mediaBase} lang={lang} />
+                return <Slideshow data={walkthroughs[b.walkthrough]![lang]!} base={mediaBase} lang={lang} />
             case "animation":
                 return <Animation name={b.name} lang={lang} />
             case "image":

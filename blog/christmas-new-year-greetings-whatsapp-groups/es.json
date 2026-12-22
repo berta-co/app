@@ -1,0 +1,321 @@
+{
+    "title": "Felicita primero en grupos de WhatsApp: Navidad y Año Nuevo",
+    "description": "Programa gratis tus felicitaciones de Navidad y Año Nuevo a tus grupos de WhatsApp y llega primero. Todas las opciones, con sus límites.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "Para ser la primera persona de un grupo de WhatsApp en desear feliz Navidad o feliz Año Nuevo, ",
+                {
+                    "b": "programa el mensaje ahora"
+                },
+                " para el minuto que quieras, por ejemplo las 00:00. Se puede hacer gratis. WhatsApp lo permite chat por chat; ",
+                {
+                    "href": "/es",
+                    "text": "berta.co"
+                },
+                " es la mejor opción si quieres felicitar a varios grupos a la vez y que se repita el año que viene."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Comparación rápida"
+        },
+        {
+            "type": "table",
+            "head": [
+                "Opción",
+                "Programa a grupos",
+                "Gratis",
+                "Conviene saber"
+            ],
+            "rows": [
+                [
+                    "berta.co",
+                    "Sí, varios a la vez",
+                    [
+                        {
+                            "var": "free_credits"
+                        },
+                        " mensajes"
+                    ],
+                    "Lo envían nuestros servidores, se repite cada año"
+                ],
+                [
+                    "Mensajes programados de WhatsApp",
+                    "Sí, dentro de cada grupo",
+                    "Sí",
+                    "Hasta 14 días antes"
+                ],
+                [
+                    "SKEDit",
+                    "Sí",
+                    "Hasta 5 mensajes en espera",
+                    "Solo Android, con el teléfono encendido"
+                ],
+                [
+                    "Blueticks",
+                    "Sí",
+                    "Hasta 3 mensajes en espera",
+                    "WhatsApp Web debe estar abierto"
+                ],
+                [
+                    "Esperar hasta medianoche",
+                    "Sí",
+                    "Sí",
+                    "Tienes que estar despierto"
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "berta.co es nuestro, así que lee la comparación con eso en mente. Lo que decimos de otras herramientas sale de las páginas de sus creadores, enlazadas abajo, a diciembre de 2026."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "1. berta.co: todos tus grupos de una vez"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/es",
+                    "text": "berta.co"
+                },
+                " es una aplicación web que envía mensajes programados desde tu propio número de WhatsApp. Para las fiestas:"
+            ]
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Varios grupos a la vez:"
+                    },
+                    " marca los grupos, elige la felicitación y la hora, y cada grupo recibe su mensaje."
+                ],
+                [
+                    {
+                        "b": "Felicitación con imagen:"
+                    },
+                    " tienes felicitaciones de Navidad y Año Nuevo listas para grupos, o escribe la tuya."
+                ],
+                [
+                    {
+                        "b": "Otra vez el año que viene:"
+                    },
+                    " se repite cada año y el próximo diciembre también llegas primero."
+                ],
+                [
+                    {
+                        "b": "Sin dejar nada abierto:"
+                    },
+                    " lo envían nuestros servidores, así que tu ordenador puede estar apagado y tú en la fiesta."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Cómo programar una felicitación a tus grupos"
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                [
+                    {
+                        "href": "/es/dash",
+                        "text": "Regístrate con Google"
+                    },
+                    " y, cuando te preguntemos para qué usarás berta.co, elige «Felicitaciones de fiestas»."
+                ],
+                "Vincula tu WhatsApp: escanea el código QR en un ordenador o usa el código de vinculación en el teléfono.",
+                "Elige Navidad o Año Nuevo y después «Un grupo de WhatsApp». En este paso tus grupos se listan sin coste; marca los que quieras.",
+                "Elige la felicitación y la hora, y pulsa «Programar felicitación»."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Precio:"
+                },
+                " un mensaje a un grupo cuesta un crédito. Una cuenta nueva recibe ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos gratis y puede añadir ",
+                {
+                    "var": "base_groups"
+                },
+                " grupos, suficiente para las fiestas. Hasta tu primera compra, los mensajes terminan con «berta.co». ¿Ya tienes cuenta? Importa tus grupos en la pestaña Grupos (cada importación cuesta un crédito) y programa en la pestaña Programación. Consulta los ",
+                {
+                    "href": "/es/pricing",
+                    "text": "precios"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/es/dash",
+            "text": "Programa tus felicitaciones"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "2. Los mensajes programados de WhatsApp"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "WhatsApp ya programa mensajes, ",
+                {
+                    "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages",
+                    "text": "en chats individuales y de grupo"
+                },
+                ", desde 10 minutos hasta 14 días antes. Abre el grupo, escribe la felicitación, mantén pulsado el botón de enviar y elige la hora. Es gratis y funciona aunque tu teléfono esté apagado. Las felicitaciones de Navidad y Año Nuevo escritas a finales de diciembre caben en esos 14 días. Los límites: hay que repetirlo en cada grupo, el anuncio no menciona repeticiones anuales, y se anunció como un despliegue de varias semanas, así que quizá aún no lo tengas. Más en ",
+                {
+                    "href": "/es/blog/whatsapp-scheduled-messages-limits",
+                    "text": "lo que los mensajes programados de WhatsApp no hacen"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "3. SKEDit: desde un teléfono Android"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "SKEDit ",
+                {
+                    "href": "https://skedit.io/facts/",
+                    "text": "programa mensajes a contactos, grupos y listas de difusión"
+                },
+                ". Es una aplicación para Android, y el teléfono tiene que estar encendido y conectado a medianoche. El ",
+                {
+                    "href": "https://skedit.io/plans/",
+                    "text": "plan gratuito admite hasta 5 mensajes en espera"
+                },
+                ", con un destinatario cada uno."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "4. Blueticks: desde WhatsApp Web"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Blueticks es una extensión de Chrome con un ",
+                {
+                    "href": "https://blueticks.co/guides/scheduler",
+                    "text": "programador de mensajes"
+                },
+                ". En el plan gratuito ",
+                {
+                    "href": "https://blueticks.co/guides/academy/free-or-pro",
+                    "text": "pueden esperar hasta 3 mensajes a la vez"
+                },
+                " y solo se envían mientras WhatsApp Web está abierto en Chrome, así que deja el ordenador encendido y sin suspender."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "5. A mano"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Escribe antes la felicitación en tus notas y pégala en cada grupo a medianoche. No cuesta nada ni necesita herramientas, pero con la red lenta de medianoche y varios grupos por delante, quien la haya programado te ganará."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Cómo llegar de verdad primero"
+        },
+        {
+            "type": "list",
+            "items": [
+                "Programa para las 00:00 del 25 de diciembre o del 1 de enero en tu zona horaria. Si el grupo vive en otro país, usa su medianoche.",
+                "Programa con días de antelación, no la misma noche.",
+                "Comprueba que puedes escribir en el grupo: donde solo envían los administradores, tienes que serlo.",
+                "Envíala una vez por grupo. Una felicitación se agradece; cinco copias, no."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Felicitaciones para copiar"
+        },
+        {
+            "type": "list",
+            "items": [
+                "🎄 ¡Feliz Navidad a todos! Qué alegría teneros. Que paséis un día lleno de cariño.",
+                "🎅 ¡Jo, jo, jo! Feliz Navidad al mejor grupo de mi teléfono.",
+                "🎉 ¡Feliz Año Nuevo! Por un año de buenas noticias y más tiempo juntos.",
+                "🥂 ¡Son las doce y soy el primero! Feliz Año Nuevo a todos."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Preguntas frecuentes"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "¿Se puede programar un mensaje a un grupo de WhatsApp?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Sí. Los mensajes programados de WhatsApp funcionan en grupos, hasta 14 días antes, y herramientas como berta.co, SKEDit y Blueticks también envían a grupos."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "¿Puedo programar una felicitación a varios grupos a la vez?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Con berta.co marcas varios grupos y cada uno recibe su mensaje. Con la función de WhatsApp la programas dentro de cada grupo."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "¿Es gratis?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "La función de WhatsApp es gratuita. berta.co, SKEDit y Blueticks tienen un uso gratuito con los límites de arriba."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "berta.co no es un producto oficial de WhatsApp ni usa la API oficial. WhatsApp puede restringir los números que considere abusivos, así que envía solo a grupos que te conocen. Más opciones para otros mensajes: ",
+                {
+                    "href": "/es/blog/best-ways-to-schedule-whatsapp-messages",
+                    "text": "6 formas de programar mensajes de WhatsApp"
+                },
+                "."
+            ]
+        }
+    ]
+}

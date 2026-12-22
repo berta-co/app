@@ -37,10 +37,7 @@
         }
       },
       "required": [
-        "en",
-        "he",
-        "es",
-        "pt"
+        "en"
       ]
     },
     "walkthroughs": {
@@ -66,10 +63,7 @@
           }
         },
         "required": [
-          "en",
-          "he",
-          "es",
-          "pt"
+          "en"
         ]
       }
     }

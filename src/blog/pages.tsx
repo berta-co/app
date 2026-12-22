@@ -14,6 +14,7 @@ import type { LangEnv } from "../pages"
 import { FEED_PATH, pageUrl } from "../seo"
 import { rssXml } from "./feed"
 import { BLOG_MEDIA_BASE, Blocks } from "./render"
+import { languagesOf } from "./schema"
 import type { PostSource, PublishedPost } from "./store"
 
 /** The article's data for search engines. "<" is escaped, so no text can end the script element it is put in. */
@@ -21,8 +22,8 @@ export const jsonLd = ({ slug, content }: PublishedPost, lang: Lang, mediaBase =
     JSON.stringify({
         "@context": "https://schema.org",
         "@type": "BlogPosting",
-        headline: content.text[lang].title,
-        description: content.text[lang].description,
+        headline: content.text[lang]!.title,
+        description: content.text[lang]!.description,
         datePublished: content.date,
         dateModified: content.updated,
         inLanguage: lang,
@@ -45,7 +46,7 @@ const page = (c: Context<LangEnv>, content: Child) => {
     return c.html(String(content))
 }
 
-const newestFirst = (posts: PublishedPost[]) => [...posts].sort((a, b) => b.content.date.localeCompare(a.content.date) || a.slug.localeCompare(b.slug))
+const newestFirst = (posts: PublishedPost[], lang: Lang) => posts.filter((p) => p.content.text[lang]).sort((a, b) => b.content.date.localeCompare(a.content.date) || a.slug.localeCompare(b.slug))
 
 export function blogPages(source: Pick<PostSource, "get">, mediaBase = BLOG_MEDIA_BASE) {
     const app = new Hono<LangEnv>()
@@ -53,7 +54,7 @@ export function blogPages(source: Pick<PostSource, "get">, mediaBase = BLOG_MEDI
     app.get("/blog", async (c) => {
         const lang = c.get("lang")
         const t = langs[lang].pages.blog
-        const newest = newestFirst(await source.get())
+        const newest = newestFirst(await source.get(), lang)
         return page(
             c,
             <Layout title={langs[lang].pageTitle(t.searchTitle)} description={t.description} path="/blog" lang={lang} feed>
@@ -72,9 +73,9 @@ export function blogPages(source: Pick<PostSource, "get">, mediaBase = BLOG_MEDI
                                 <a href={`/${lang}/blog/${slug}`} tabIndex={-1} aria-hidden="true">
                                     <img src={mediaBase + content.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />
                                 </a>
-                                <h2><a href={`/${lang}/blog/${slug}`}>{content.text[lang].title}</a></h2>
+                                <h2><a href={`/${lang}/blog/${slug}`}>{content.text[lang]!.title}</a></h2>
                                 <PostDate date={content.date} lang={lang} />
-                                <p>{content.text[lang].description}</p>
+                                <p>{content.text[lang]!.description}</p>
                             </section>
                         ))}
                     </article>
@@ -90,11 +91,14 @@ export function blogPages(source: Pick<PostSource, "get">, mediaBase = BLOG_MEDI
         const posts = await source.get()
         const post = posts.find((p) => p.slug === c.req.param("slug"))
         if (!post) return c.notFound()
-        const more = newestFirst(posts.filter((p) => p !== post)).slice(0, BLOG_MORE_POSTS)
-        const { title, description, blocks } = post.content.text[lang]
+        // Not written in this language (the language menu and a visitor's language lead here): the English one.
+        const text = post.content.text[lang]
+        if (!text) return c.redirect(`/en/blog/${post.slug}`, 302)
+        const more = newestFirst(posts.filter((p) => p !== post), lang).slice(0, BLOG_MORE_POSTS)
+        const { title, description, blocks } = text
         return page(
             c,
-            <Layout title={langs[lang].pageTitle(title)} description={description} path={`/blog/${post.slug}`} lang={lang} article={{ image: mediaBase + post.content.image }} styles={blocks.some((b) => b.type === "animation") ? ["/animation.css"] : []} feed>
+            <Layout title={langs[lang].pageTitle(title)} description={description} path={`/blog/${post.slug}`} lang={lang} article={{ image: mediaBase + post.content.image }} languages={languagesOf(post.content)} styles={blocks.some((b) => b.type === "animation") ? ["/animation.css"] : []} feed>
                 <main class="doc blog-post">
                     <article>
                         <h1>{title}</h1>
@@ -105,7 +109,7 @@ export function blogPages(source: Pick<PostSource, "get">, mediaBase = BLOG_MEDI
                                 <h2>{langs[lang].pages.blog.more}</h2>
                                 <ul>
                                     {more.map(({ slug, content }) => (
-                                        <li><a href={`/${lang}/blog/${slug}`}>{content.text[lang].title}</a></li>
+                                        <li><a href={`/${lang}/blog/${slug}`}>{content.text[lang]!.title}</a></li>
                                     ))}
                                 </ul>
                             </nav>

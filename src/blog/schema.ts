@@ -71,7 +71,9 @@ const walkthrough = named("walkthrough", z.strictObject({ title: str, slides: z.
 
 // Not strict: a language this version of the app does not know is ignored, so posts can be published with a new language
 // before the release that adds it.
-const perLanguage = <T extends z.ZodType>(value: T) => z.object(Object.fromEntries(LANGS.map((l) => [l, value])) as Record<Lang, T>)
+// English is required; a post may leave out other languages (post.json "skip"), and is then not on that language's blog.
+const perLanguage = <T extends z.ZodType>(value: T) =>
+    z.object(Object.fromEntries(LANGS.map((l) => [l, l === "en" ? value : value.optional()])) as { en: T } & Record<Exclude<Lang, "en">, z.ZodOptional<T>>)
 
 const date = z.iso.date()
 export const revisionSchema = z.strictObject({
@@ -94,16 +96,19 @@ export class BlogError extends Error {
 
 export const issues = (error: z.ZodError, where = ""): string[] => error.issues.map((i) => `${where}${i.path.join(".") || "(root)"}: ${i.message}`)
 
+/** The languages a post is written in. */
+export const languagesOf = (r: Revision): Lang[] => LANGS.filter((l) => r.text[l])
+
 /** What the schema cannot say: rows as long as their header, and walkthroughs and steps that exist in that language. */
 function crossCheck(r: Revision): string[] {
     const problems: string[] = []
-    for (const lang of LANGS) {
-        r.text[lang].blocks.forEach((b, i) => {
+    for (const lang of languagesOf(r)) {
+        r.text[lang]!.blocks.forEach((b, i) => {
             const fail = (problem: string) => problems.push(`${lang}, block ${i + 1}: ${problem}`)
             if (b.type === "table" && b.rows.some((row) => row.length !== b.head.length)) fail("a table row is not as long as the head")
             if (b.type !== "shot" && b.type !== "slideshow") return
             const w = Object.hasOwn(r.walkthroughs, b.walkthrough) ? r.walkthroughs[b.walkthrough] : undefined
-            if (!w) fail(`no walkthrough "${b.walkthrough}"`)
+            if (!w?.[lang]) fail(`no walkthrough "${b.walkthrough}"`)
             else if (b.type === "shot" && !w[lang].slides.some((s) => s.id === b.step)) fail(`the walkthrough "${b.walkthrough}" has no step "${b.step}"`)
         })
     }

@@ -56,3 +56,30 @@ test("a post's page loads the copy buttons' script", async () => {
     app.route("/", blogPages({ get: async () => [{ slug: "post", revision_id: 1, content: fixtureRevision() }] }))
     expect(await (await app.request("/blog/post")).text()).toContain('src="/copy.js?v=')
 })
+
+test("a post without a language is left out of that language's blog, and its address there leads to the English one", async () => {
+    const full = fixtureRevision({ title: "Full" })
+    const partial = fixtureRevision({ title: "Partial" })
+    delete partial.text.he
+    const posts = [{ slug: "full", revision_id: 1, content: full }, { slug: "partial", revision_id: 2, content: partial }]
+    const page = async (lang: "en" | "he", path: string) => {
+        const app = new Hono<LangEnv>()
+        app.use("*", async (c, next) => {
+            c.set("lang", lang)
+            await next()
+        })
+        app.route("/", blogPages({ get: async () => posts }))
+        return app.request(path)
+    }
+
+    for (const path of ["/blog", "/blog/feed.xml", "/blog/full"]) {
+        expect(await (await page("he", path)).text()).not.toContain("partial")
+        expect(await (await page("en", path)).text()).toContain("partial")
+    }
+    const moved = await page("he", "/blog/partial")
+    expect(moved.status).toBe(302)
+    expect(moved.headers.get("location")).toBe("/en/blog/partial")
+    const english = await (await page("en", "/blog/partial")).text()
+    expect(english).toContain('hreflang="es"')
+    expect(english).not.toContain('hreflang="he" href=')
+})

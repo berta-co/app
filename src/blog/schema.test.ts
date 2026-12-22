@@ -31,9 +31,11 @@ test("unknown blocks, extra fields, unsafe links and unknown variables are refus
         expect(problems(withBlock(block))).toStartWith("text.he.blocks.0")
 })
 
-test("every language is required, with a short description", () => {
-    const { he, ...others } = fixtureRevision().text
-    expect(problems({ ...fixtureRevision(), text: others })).toStartWith("text.he")
+test("English is required, other languages may be left out, and descriptions are short", () => {
+    const { en, ...others } = fixtureRevision().text
+    expect(problems({ ...fixtureRevision(), text: others })).toStartWith("text.en")
+    const { he, ...noHebrew } = fixtureRevision().text
+    expect(Object.keys(parseRevision({ ...fixtureRevision(), text: noHebrew }).text)).not.toContain("he")
     const long = { ...fixtureRevision().text, en: { ...fixtureRevision().text.en, description: "x".repeat(BLOG_DESCRIPTION_MAX + 1) } }
     expect(problems({ ...fixtureRevision(), text: long })).toStartWith("text.en.description")
 })
@@ -53,7 +55,7 @@ test("a shot names a walkthrough and a step that exist in that language", () => 
     expect(problems(withBlock({ type: "slideshow", walkthrough: "nope" }))).toBe('he, block 1: no walkthrough "nope"')
     expect(problems(withBlock({ type: "slideshow", walkthrough: "constructor" }))).toBe('he, block 1: no walkthrough "constructor"')
     const r = fixtureRevision({ blocks: [{ type: "shot", walkthrough: "tour", step: "first" }] })
-    r.walkthroughs.tour!.es.slides[0]!.id = "other"
+    r.walkthroughs.tour!.es!.slides[0]!.id = "other"
     expect(problems(r)).toBe('es, block 1: the walkthrough "tour" has no step "first"')
 })
 

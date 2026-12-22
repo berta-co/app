@@ -1,0 +1,322 @@
+{
+    "title": "Feliz Natal e Ano Novo nos grupos do WhatsApp: seja o primeiro",
+    "description": "Agende de graça suas mensagens de Natal e Ano Novo nos grupos do WhatsApp e chegue primeiro. Todas as opções, com seus limites.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "Para ser a primeira pessoa do grupo do WhatsApp a desejar Feliz Natal ou Feliz Ano Novo, ",
+                {
+                    "b": "agende a mensagem agora"
+                },
+                " para o minuto que quiser, como 00:00. Dá para fazer isso de graça. O próprio WhatsApp faz uma conversa por vez; o ",
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                " é a melhor escolha para cumprimentar vários grupos de uma vez e repetir no ano que vem."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Comparação rápida"
+        },
+        {
+            "type": "table",
+            "head": [
+                "Opção",
+                "Agenda em grupos",
+                "Grátis",
+                "Vale saber"
+            ],
+            "rows": [
+                [
+                    "berta.co",
+                    "Sim, vários de uma vez",
+                    [
+                        {
+                            "var": "free_credits"
+                        },
+                        " mensagens"
+                    ],
+                    "Nossos servidores enviam, repete todo ano"
+                ],
+                [
+                    "Mensagens agendadas do WhatsApp",
+                    "Sim, dentro de cada grupo",
+                    "Sim",
+                    "Até 14 dias antes"
+                ],
+                [
+                    "SKEDit",
+                    "Sim",
+                    "Até 5 mensagens na espera",
+                    "Só Android, com o celular ligado"
+                ],
+                [
+                    "Blueticks",
+                    "Sim",
+                    "Até 3 mensagens na espera",
+                    "O WhatsApp Web precisa estar aberto"
+                ],
+                [
+                    "Ficar acordado até meia-noite",
+                    "Sim",
+                    "Sim",
+                    "Você precisa estar acordado"
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O berta.co é nosso, então leia a comparação sabendo disso. O que dizemos sobre outras ferramentas vem das páginas dos fabricantes, com links abaixo, em dezembro de 2026."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "1. berta.co: todos os seus grupos de uma vez"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O ",
+                {
+                    "href": "/pt",
+                    "text": "berta.co"
+                },
+                " é um aplicativo web que envia mensagens agendadas do seu próprio número de WhatsApp. Para as festas:"
+            ]
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Vários grupos de uma vez:"
+                    },
+                    " marque os grupos, escolha a mensagem e o horário, e cada grupo recebe a sua."
+                ],
+                [
+                    {
+                        "b": "Mensagem com imagem:"
+                    },
+                    " há mensagens prontas de Natal e Ano Novo para grupos, ou escreva a sua."
+                ],
+                [
+                    {
+                        "b": "De novo no ano que vem:"
+                    },
+                    " repete todo ano, e no próximo dezembro você também chega primeiro."
+                ],
+                [
+                    {
+                        "b": "Nada precisa ficar aberto:"
+                    },
+                    " nossos servidores enviam, então o computador pode ficar desligado e você na festa."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Como agendar uma mensagem nos seus grupos"
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                [
+                    {
+                        "href": "/pt/dash",
+                        "text": "Cadastre-se com o Google"
+                    },
+                    " e, quando perguntarmos para que você vai usar o berta.co, escolha “Mensagens de boas festas”."
+                ],
+                "Conecte seu WhatsApp: escaneie o QR code no computador ou use o código de conexão no celular.",
+                "Escolha Natal ou Ano Novo e depois “Um grupo do WhatsApp”. Nesta etapa seus grupos são listados sem custo; marque os que quiser.",
+                "Escolha a mensagem e o horário e toque em “Agendar mensagem”."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Preço:"
+                },
+                " uma mensagem para um grupo custa um crédito. Uma conta nova ganha ",
+                {
+                    "var": "free_credits"
+                },
+                " créditos grátis e pode adicionar ",
+                {
+                    "var": "base_groups"
+                },
+                " grupos, o suficiente para as festas. Até a primeira compra, as mensagens terminam com “berta.co”. Já tem conta? Importe os grupos na aba Grupos (cada importação custa um crédito) e agende na aba Agendamentos. Veja os ",
+                {
+                    "href": "/pt/pricing",
+                    "text": "preços"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/pt/dash",
+            "text": "Agende suas mensagens de festas"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "2. As mensagens agendadas do WhatsApp"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O WhatsApp agora agenda mensagens, ",
+                {
+                    "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages",
+                    "text": "em conversas individuais e em grupos"
+                },
+                ", de 10 minutos a 14 dias antes. Abra o grupo, escreva a mensagem, mantenha o botão de enviar pressionado e escolha o horário. É grátis e funciona mesmo com o celular desligado. Mensagens de Natal e Ano Novo escritas no fim de dezembro cabem nesses 14 dias. Os limites: é preciso repetir em cada grupo, o anúncio não fala em repetição anual, e o lançamento foi anunciado para várias semanas, então talvez você ainda não tenha. Mais em ",
+                {
+                    "href": "/pt/blog/whatsapp-scheduled-messages-limits",
+                    "text": "o que as mensagens agendadas do WhatsApp não fazem"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "3. SKEDit: pelo celular Android"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O SKEDit ",
+                {
+                    "href": "https://skedit.io/facts/",
+                    "text": "agenda mensagens para contatos, grupos e listas de transmissão"
+                },
+                ". É um aplicativo para Android, e o celular precisa estar ligado e conectado à meia-noite. O ",
+                {
+                    "href": "https://skedit.io/plans/",
+                    "text": "plano grátis guarda até 5 mensagens na espera"
+                },
+                ", com um destinatário cada."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "4. Blueticks: pelo WhatsApp Web"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O Blueticks é uma extensão do Chrome com um ",
+                {
+                    "href": "https://blueticks.co/guides/scheduler",
+                    "text": "agendador de mensagens"
+                },
+                ". No plano grátis ",
+                {
+                    "href": "https://blueticks.co/guides/academy/free-or-pro",
+                    "text": "até 3 mensagens podem esperar ao mesmo tempo"
+                },
+                ", e elas só saem enquanto o WhatsApp Web está aberto no Chrome, então deixe o computador ligado e sem suspender."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "5. Na mão"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Escreva a mensagem antes nas suas notas e cole em cada grupo à meia-noite. Não custa nada nem precisa de ferramenta, mas com a internet lenta da virada e vários grupos pela frente, quem agendou vai chegar antes."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Como chegar primeiro de verdade"
+        },
+        {
+            "type": "list",
+            "items": [
+                "Agende para 00:00 de 25 de dezembro ou 1º de janeiro no seu fuso horário. Se o grupo mora em outro país, use a meia-noite de lá.",
+                "Agende com dias de antecedência, não na própria noite.",
+                "Confira se você pode escrever no grupo: onde só administradores enviam, você precisa ser um.",
+                "Mande uma vez por grupo. Uma mensagem é bem-vinda; cinco cópias, não."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Mensagens para copiar"
+        },
+        {
+            "type": "list",
+            "items": [
+                "🎄 Feliz Natal, pessoal! Que bom ter vocês. Um dia cheio de carinho para todos.",
+                "🎅 Ho ho ho! Feliz Natal para o melhor grupo do meu celular.",
+                "🎉 Feliz Ano Novo! Que venha um ano de boas notícias e mais tempo juntos.",
+                "🥂 Meia-noite e cheguei primeiro! Feliz Ano Novo, pessoal."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Perguntas frequentes"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Dá para agendar mensagem em grupo do WhatsApp?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Sim. As mensagens agendadas do WhatsApp funcionam em grupos, até 14 dias antes, e ferramentas como berta.co, SKEDit e Blueticks também enviam para grupos."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Posso agendar a mesma mensagem em vários grupos de uma vez?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "No berta.co você marca vários grupos e cada um recebe a sua. No recurso do WhatsApp você agenda dentro de cada grupo."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "É grátis?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O recurso do WhatsApp é grátis. berta.co, SKEDit e Blueticks têm uso grátis com os limites acima."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "O berta.co não é um produto oficial do WhatsApp nem usa a API oficial. O WhatsApp pode restringir números que considere abusivos, então envie só para grupos que conhecem você. Mais opções para outras mensagens: ",
+                {
+                    "href": "/pt/blog/best-ways-to-schedule-whatsapp-messages",
+                    "text": "6 formas de agendar mensagens no WhatsApp"
+                },
+                "."
+            ]
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 // A post as a folder (docs/blog-migration.md), edited and committed in git under blog/, read for publishing and written
 // by `pull` (recovery):
-//     <slug>/post.json    { "date", "updated"?, "image": "social.png", "walkthroughs": ["schedule"] }
+//     <slug>/post.json    { "date", "updated"?, "image": "social.png", "walkthroughs": ["schedule"], "skip"?: ["he"] }
 //     <slug>/<lang>.json  { "title", "description", "blocks" }; an image block's "src" is a file in the folder
 // A walkthrough is taken from <slug>/walkthroughs/<name>/<lang>/ (what `pull` writes) if there, else from the
 // repository's recordings (walkthrough/run.ts).
@@ -14,12 +14,12 @@ import { LANGS } from "../i18n/langs"
 import { BLOG_IMAGE_MAX_BYTES } from "../limits"
 import { mediaHash, type MediaType, type Space } from "../media"
 import { recordedSlideshow, type SlideshowData } from "../slideshow"
-import { BlogError, issues, parseRevision, slug as slugSchema, type Revision } from "./schema"
+import { BlogError, issues, languagesOf, parseRevision, slug as slugSchema, type Revision } from "./schema"
 import { liveContent, publishRevision } from "./store"
 
 const REPO = resolve(import.meta.dir, "../..")
 
-const postFile = z.strictObject({ date: z.string(), updated: z.string().optional(), image: z.string(), walkthroughs: z.array(slugSchema).optional() })
+const postFile = z.strictObject({ date: z.string(), updated: z.string().optional(), image: z.string(), walkthroughs: z.array(slugSchema).optional(), skip: z.array(z.enum(LANGS).exclude(["en"])).optional() })
 
 /** The object a stored picture name stands for. */
 export const blogKey = (name: string) => `blog/${name}`
@@ -79,8 +79,12 @@ export async function readFolder(dir: string, repo = REPO): Promise<ReadPost> {
         social = image?.src
     }
 
+    const skipped: readonly string[] = post?.skip ?? []
+    const languages = LANGS.filter((l) => !skipped.includes(l))
+    for (const lang of skipped) if (await Bun.file(`${dir}/${lang}.json`).exists()) problems.push(`${lang}.json: skipped in post.json: delete one of the two`)
+
     const text: Record<string, unknown> = {}
-    for (const lang of LANGS) {
+    for (const lang of languages) {
         const body = await json(`${dir}/${lang}.json`, `${lang}.json`)
         for (const [i, block] of (Array.isArray(body?.blocks) ? body.blocks : []).entries()) {
             if (block?.type !== "image") continue
@@ -96,7 +100,7 @@ export async function readFolder(dir: string, repo = REPO): Promise<ReadPost> {
         const script = Bun.file(`${repo}/walkthrough/scripts/${name}.yml`)
         const out = (await script.exists()) ? (Bun.YAML.parse(await script.text()) as { out?: string }).out : undefined
         walkthroughs[name] = {}
-        for (const lang of LANGS) {
+        for (const lang of languages) {
             const folder = existsSync(own) ? `${own}/${lang}` : resolve(repo, outFolder({ id: name, out }, lang))
             const where = `walkthrough ${name} (${lang})`
             sources.add(folder)
@@ -155,13 +159,15 @@ export async function pullPost(slug: string, dir: string, space: Space): Promise
         if (!body) throw new BlogError([`the picture ${blogKey(name)} is not in the bucket`])
         await Bun.write(path, body)
     }
+    const skip = LANGS.filter((l) => !r.text[l])
     const write = (path: string, value: unknown) => Bun.write(path, JSON.stringify(value, null, 4) + "\n")
     await mkdir(`${dir}/pictures`, { recursive: true })
 
     const social = `social${r.image.slice(r.image.lastIndexOf("."))}`
     await save(`${dir}/${social}`, r.image)
-    for (const lang of LANGS) {
-        const body = structuredClone(r.text[lang])
+    const languages = languagesOf(r)
+    for (const lang of languages) {
+        const body = structuredClone(r.text[lang]!)
         for (const block of body.blocks) {
             if (block.type !== "image") continue
             await save(`${dir}/pictures/${block.src}`, block.src)
@@ -170,12 +176,12 @@ export async function pullPost(slug: string, dir: string, space: Space): Promise
         await write(`${dir}/${lang}.json`, body)
     }
     for (const [name, perLang] of Object.entries(r.walkthroughs)) {
-        for (const lang of LANGS) {
+        for (const lang of languages) {
             const folder = `${dir}/walkthroughs/${name}/${lang}`
-            for (const s of perLang[lang].slides) await save(`${folder}/${s.image}`, s.image)
+            for (const s of perLang[lang]!.slides) await save(`${folder}/${s.image}`, s.image)
             await write(`${folder}/slideshow.json`, perLang[lang])
         }
     }
     // Last, so a folder with a post.json is a complete one.
-    await write(`${dir}/post.json`, { date: r.date, ...(r.updated && { updated: r.updated }), image: social, walkthroughs: Object.keys(r.walkthroughs) })
+    await write(`${dir}/post.json`, { date: r.date, ...(r.updated && { updated: r.updated }), image: social, walkthroughs: Object.keys(r.walkthroughs), ...(skip.length > 0 && { skip }) })
 }

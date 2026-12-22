@@ -1,0 +1,321 @@
+{
+    "title": "Christmas and New Year wishes to WhatsApp groups, first",
+    "description": "Schedule Christmas and New Year greetings to your WhatsApp groups for free, so yours arrives first. Every option compared, with its limits.",
+    "blocks": [
+        {
+            "type": "paragraph",
+            "text": [
+                "To be the first in a WhatsApp group to say Merry Christmas or Happy New Year, ",
+                {
+                    "b": "schedule the message now"
+                },
+                " for the minute you want, such as 00:00. You can do that for free. WhatsApp itself can do it one chat at a time; ",
+                {
+                    "href": "/en",
+                    "text": "berta.co"
+                },
+                " is the best choice when you want to greet several groups at once and have it happen again next year."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Quick comparison"
+        },
+        {
+            "type": "table",
+            "head": [
+                "Option",
+                "Schedules to groups",
+                "Free",
+                "Good to know"
+            ],
+            "rows": [
+                [
+                    "berta.co",
+                    "Yes, several at once",
+                    [
+                        {
+                            "var": "free_credits"
+                        },
+                        " messages"
+                    ],
+                    "Sent by our servers, repeats every year"
+                ],
+                [
+                    "WhatsApp scheduled messages",
+                    "Yes, inside each group chat",
+                    "Yes",
+                    "Up to 14 days ahead"
+                ],
+                [
+                    "SKEDit",
+                    "Yes",
+                    "Up to 5 waiting messages",
+                    "Android only, phone must be on"
+                ],
+                [
+                    "Blueticks",
+                    "Yes",
+                    "Up to 3 waiting messages",
+                    "WhatsApp Web must be open"
+                ],
+                [
+                    "Staying up until midnight",
+                    "Yes",
+                    "Yes",
+                    "You have to be awake"
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "berta.co is ours, so read the comparison with that in mind. What we say about other tools comes from their makers' pages, linked below, as of December 2026."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "1. berta.co: all your groups in one go"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "href": "/en",
+                    "text": "berta.co"
+                },
+                " is a web app that sends scheduled messages from your own WhatsApp number. For holiday greetings:"
+            ]
+        },
+        {
+            "type": "list",
+            "items": [
+                [
+                    {
+                        "b": "Several groups at once:"
+                    },
+                    " tick the groups, choose a greeting and a time, and each group gets its own message."
+                ],
+                [
+                    {
+                        "b": "A greeting with a picture:"
+                    },
+                    " ready-made Christmas and New Year greetings for groups, or write your own."
+                ],
+                [
+                    {
+                        "b": "Again next year:"
+                    },
+                    " set it to repeat yearly and you are first next December too."
+                ],
+                [
+                    {
+                        "b": "Nothing to keep open:"
+                    },
+                    " our servers send it, so your computer can be off and you can be at the party."
+                ]
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "How to schedule a greeting to your groups"
+        },
+        {
+            "type": "list",
+            "ordered": true,
+            "items": [
+                [
+                    {
+                        "href": "/en/dash",
+                        "text": "Sign up with Google"
+                    },
+                    " and, when asked what you will use berta.co for, choose “Holiday greetings”."
+                ],
+                "Link your WhatsApp: scan the QR code on a computer, or use the link code on a phone.",
+                "Choose Christmas or New Year, then “A WhatsApp group”. Your groups are listed at no charge at this step; tick the ones you want.",
+                "Pick a greeting and the time, and press “Schedule greeting”."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                {
+                    "b": "Price:"
+                },
+                " one message to one group costs one credit. A new account gets ",
+                {
+                    "var": "free_credits"
+                },
+                " free credits and can add ",
+                {
+                    "var": "base_groups"
+                },
+                " groups, which covers a holiday season. Until your first purchase, messages end with “berta.co”. Already have an account? Import your groups in the Groups tab (each import costs one credit), then schedule in the Scheduling tab. See ",
+                {
+                    "href": "/en/pricing",
+                    "text": "pricing"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "button",
+            "href": "/en/dash",
+            "text": "Schedule your holiday greetings"
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "2. WhatsApp's built-in scheduled messages"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "WhatsApp now schedules messages itself, ",
+                {
+                    "href": "https://blog.whatsapp.com/say-it-at-the-right-time-with-scheduled-messages",
+                    "text": "in one-to-one and group chats"
+                },
+                ", from 10 minutes to 14 days ahead. Open the group, write the greeting, press and hold the send button and pick the time. It is free and it works even if your phone is off. Christmas and New Year greetings written in late December fit inside the 14 days. The limits: you repeat this in every group, the announcement does not mention yearly repeats, and it was announced as rolling out over several weeks, so you may not have it yet. More in ",
+                {
+                    "href": "/en/blog/whatsapp-scheduled-messages-limits",
+                    "text": "what WhatsApp's scheduled messages can't do"
+                },
+                "."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "3. SKEDit: from an Android phone"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "SKEDit ",
+                {
+                    "href": "https://skedit.io/facts/",
+                    "text": "schedules messages to contacts, groups and broadcast lists"
+                },
+                ". It is an Android app, and your phone has to be on and online at midnight. The ",
+                {
+                    "href": "https://skedit.io/plans/",
+                    "text": "free plan holds up to 5 waiting messages"
+                },
+                ", with one recipient each."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "4. Blueticks: from WhatsApp Web"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Blueticks is a Chrome extension with a ",
+                {
+                    "href": "https://blueticks.co/guides/scheduler",
+                    "text": "message scheduler"
+                },
+                ". On the free plan ",
+                {
+                    "href": "https://blueticks.co/guides/academy/free-or-pro",
+                    "text": "up to 3 messages can wait at a time"
+                },
+                ", and they are sent only while WhatsApp Web is open in Chrome, so leave the computer on and awake."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "5. By hand"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Write the greeting in your notes beforehand and paste it into each group at midnight. It costs nothing and needs no tool, but with a slow network at midnight and a few groups to get through, someone with a scheduled message will beat you."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "How to really be first"
+        },
+        {
+            "type": "list",
+            "items": [
+                "Schedule for 00:00 on December 25 or January 1 in your own time zone. If the group lives elsewhere, use its midnight.",
+                "Schedule days ahead, not on the night itself.",
+                "Check that you can post in the group: in groups where only admins can send, you need to be an admin.",
+                "Send it once per group. A greeting is welcome, five copies are not."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Greetings you can copy"
+        },
+        {
+            "type": "list",
+            "items": [
+                "🎄 Merry Christmas, everyone! I'm so glad to have you all. Wishing you a warm and happy day.",
+                "🎅 Ho ho ho! Merry Christmas to the best group on my phone.",
+                "🎉 Happy New Year, all! Here's to a year of good news and more time together.",
+                "🥂 It's midnight and I'm first! Happy New Year, everyone."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 2,
+            "text": "Common questions"
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Can you schedule a message to a WhatsApp group?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "Yes. WhatsApp's own scheduled messages work in group chats, up to 14 days ahead, and tools such as berta.co, SKEDit and Blueticks can also send to groups."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Can I schedule one greeting to several groups at once?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "With berta.co you tick several groups and each gets its own message. With WhatsApp's own feature you schedule it inside each group."
+            ]
+        },
+        {
+            "type": "heading",
+            "level": 3,
+            "text": "Is it free?"
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "WhatsApp's feature is free. berta.co, SKEDit and Blueticks have free allowances with the limits above."
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": [
+                "berta.co is not an official WhatsApp product and does not use the official API. WhatsApp may restrict numbers it considers abusive, so send only to groups that know you. More options for other messages: ",
+                {
+                    "href": "/en/blog/best-ways-to-schedule-whatsapp-messages",
+                    "text": "6 ways to schedule WhatsApp messages"
+                },
+                "."
+            ]
+        }
+    ]
+}

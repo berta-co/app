@@ -222,3 +222,12 @@ test("llms.txt is served and lists only English page addresses that exist", asyn
     expect(res.status).toBe(200)
     for (const [, path] of (await res.text()).matchAll(/\]\(https:\/\/berta\.co(\/[^)]*)\)/g)) expect((await get(path!)).status).toBe(200)
 })
+
+test("the sitemap lists a post only in the languages it has", async () => {
+    const content = fixtureRevision({ title: "Partial" })
+    delete content.text.he
+    const slug = await seedPost("Partial", content)
+    const xml = await html("/sitemap.xml")
+    expect(xml).toContain(`/es/blog/${slug}<`)
+    expect(xml).not.toContain(`/he/blog/${slug}`)
+})

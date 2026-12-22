@@ -1,5 +1,7 @@
 // What crawlers fetch: robots.txt and the sitemap of the public pages.
+import type { Lang } from "./i18n"
 import { Hono } from "hono"
+import { languagesOf } from "./blog/schema"
 import { blogPosts } from "./blog/store"
 import { LANGS } from "./i18n/langs"
 import { BLOG_PAGE_MAX_AGE_S } from "./limits"
@@ -25,17 +27,17 @@ export const FEED_PATH = "/blog/feed.xml"
  * The same page in every language, for `hreflang` links in pages and in the sitemap. `x-default` is the English page, not
  * the unprefixed address: that one redirects (302), and Google then indexed it as the canonical of the English page.
  */
-export const alternates = (path: string): [hreflang: string, url: string][] => [...LANGS.map((l): [string, string] => [l, pageUrl(path, l)]), ["x-default", pageUrl(path, "en")]]
+export const alternates = (path: string, languages: readonly Lang[] = LANGS): [hreflang: string, url: string][] => [...languages.map((l): [string, string] => [l, pageUrl(path, l)]), ["x-default", pageUrl(path, "en")]]
 
 /** A page of the sitemap: its path without the language prefix, and the day it last changed, if we know it. */
-export type SitemapPage = { path: string; lastmod?: string }
+export type SitemapPage = { path: string; lastmod?: string; languages?: Lang[] }
 
 const entry = (loc: string, extra: string) => `<url><loc>${loc}</loc>${extra}</url>`
-const entries = ({ path, lastmod }: SitemapPage): string[] => {
+const entries = ({ path, lastmod, languages = [...LANGS] }: SitemapPage): string[] => {
     const modified = lastmod ? `<lastmod>${lastmod}</lastmod>` : ""
     if (isEnglishOnly(path)) return [entry(pageUrl(path, "en"), modified)]
-    const links = alternates(path).map(([h, url]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${url}"/>`).join("")
-    return LANGS.map((l) => entry(pageUrl(path, l), modified + links))
+    const links = alternates(path, languages).map(([h, url]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${url}"/>`).join("")
+    return languages.map((l) => entry(pageUrl(path, l), modified + links))
 }
 
 export const sitemapXml = (pages: SitemapPage[]): string => `<?xml version="1.0" encoding="UTF-8"?>
@@ -45,7 +47,7 @@ ${pages.flatMap(entries).join("\n")}
 `
 const postPaths = async () => (await blogPosts.get()).map((p) => `/blog/${p.slug}`)
 const sitemapPages = async (): Promise<SitemapPage[]> => {
-    const posts = (await blogPosts.get()).map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.content.updated ?? p.content.date }))
+    const posts = (await blogPosts.get()).map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.content.updated ?? p.content.date, languages: languagesOf(p.content) }))
     // The blog's list changes when a post does.
     const newest = posts.map((p) => p.lastmod).sort().at(-1)
     return [...PUBLIC_PATHS.map((path) => ({ path })), { path: "/blog", lastmod: newest }, ...posts]

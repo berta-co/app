@@ -13,11 +13,11 @@ const rfc822 = (date: string) => new Date(date).toUTCString()
 
 export function rssXml(posts: PublishedPost[], lang: Lang): string {
     const t = langs[lang].pages.blog
-    const newest = [...posts].sort((a, b) => b.content.date.localeCompare(a.content.date) || a.slug.localeCompare(b.slug))
-    const changed = posts.map((p) => p.content.updated ?? p.content.date).sort().at(-1)
+    const newest = posts.filter((p) => p.content.text[lang]).sort((a, b) => b.content.date.localeCompare(a.content.date) || a.slug.localeCompare(b.slug))
+    const changed = newest.map((p) => p.content.updated ?? p.content.date).sort().at(-1)
     const items = newest.map(({ slug, content }) => {
         const url = pageUrl(`/blog/${slug}`, lang)
-        const { title, description } = content.text[lang]
+        const { title, description } = content.text[lang]!
         return `<item><title>${escape(title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${rfc822(content.date)}</pubDate><description>${escape(description)}</description></item>`
     })
     return `<?xml version="1.0" encoding="UTF-8"?>
