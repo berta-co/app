@@ -423,6 +423,21 @@ pages.get("/privacy", staticHtml((lang) => (
                 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited
                 Use requirements. Google contacts are used only to import them into your account, and are not used for advertising or shared with others.
             </p>
+            <h2>How we protect it</h2>
+            <p>These protect your data, including sensitive data such as what we receive from Google:</p>
+            <ul>
+                <li>Encryption in transit: the site is served only over HTTPS, and our calls to Google's APIs use HTTPS.</li>
+                <li>Encryption at rest: our database and its backups are encrypted by our hosting provider.</li>
+                <li>
+                    The Google refresh token is also encrypted by us (AES-256-GCM) with a key that is not kept in the database, so a copy of the
+                    database alone gives no access to your Google contacts.
+                </li>
+                <li>
+                    Least data: Google access is read-only. We read your Google contacts only to show you the import list, do not store that list,
+                    and save only the contacts you choose.
+                </li>
+                <li>Access control: each account can reach only its own data, and access to our servers and database is limited to the people who run the service.</li>
+            </ul>
             <h2>Who else handles it</h2>
             <ul>
                 <li>WhatsApp, which receives your messages and images and delivers them to the recipients you choose.</li>
