@@ -4,6 +4,7 @@
 // runs it at once. At most one setup step applies to a user at a time; the referral one comes on top.
 import { sql, type RawBuilder } from "kysely"
 import { db } from "../db"
+import { bounceHold } from "../src/bounces"
 import { reportError } from "../src/discord"
 import { sendEmails, type EmailInput, type SendResult } from "../src/email"
 import { emailBudget } from "../src/email-limits"
@@ -133,7 +134,7 @@ async function claim(user_id: number, type: number, now: Date): Promise<boolean>
     return !!row
 }
 
-type Options = { sendMany?: (emails: EmailInput[]) => Promise<SendResult[]>; pauseMs?: number }
+type Options = { sendMany?: (emails: EmailInput[]) => Promise<SendResult[]>; pauseMs?: number; bounced?: () => Promise<Set<string>> }
 
 export async function sendReminders(now = new Date(), opts: Options = {}): Promise<{ sent: number; failed: number }> {
     // Tests inject `sendMany`; otherwise nothing is claimed or sent under `bun test`.
@@ -143,9 +144,11 @@ export async function sendReminders(now = new Date(), opts: Options = {}): Promi
     // Everything due is claimed first, then sent in Resend batches (src/email.ts) rather than one call per email.
     const claimed: { user_id: number; type: number; kind: number; token: string; email: EmailInput }[] = []
     const take = await emailBudget(now)
+    const held = await bounceHold(now, opts.bounced)
     for (const step of Object.keys(TYPES) as Reminder[]) {
         const type = TYPES[step]
         for (const user of await dueFor(step, now)) {
+            if (held(user.email)) continue
             // No room today: it stays due (a step's reminder only until its window ends).
             if (!take(KINDS[step])) break
             if (!(await claim(user.user_id, type, now))) continue

@@ -66,6 +66,8 @@ Sent by `job/reminders.ts`, once per user and step, only to users who have not u
 | Check for due reminders | every hour | `app.yml` | |
 | Highest daily email limit the admin can type | 100,000 | `EMAIL_DAILY_MAX` | The limits themselves are set on `/admin` (`email_limits`, none by default, 0 for the phone email) |
 | Emails per Resend batch call, and pause between calls | 100, 600 ms | `EMAIL_BATCH_MAX`, `EMAIL_BATCH_PAUSE_MS` | Reminders and survey invitations are sent in batches (`sendEmails`); a refused batch is retried one email at a time |
+| How long an address that bounced gets no reminder, survey or waitlist invitation | 30 days | `BOUNCE_HOLD_DAYS` | Read from Resend's list of sent emails at each run (`src/bounces.ts`); account and event emails still go |
+| Reading that list: pause between pages of 100, most pages | 600 ms, 100 | `BOUNCE_PAGE_PAUSE_MS`, `BOUNCE_MAX_PAGES` | |
 
 ## Text
 

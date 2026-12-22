@@ -1,5 +1,5 @@
 // Keeps the local secret files in the private repository, age encrypted. See docs/secrets.md.
-//   bun scripts/secrets.ts init | save | check | restore
+//   bun scripts/secrets.ts init | backup-key | save | check | restore
 import { Decrypter, Encrypter, armor, generateX25519Identity, identityToRecipient } from "age-encryption"
 import { existsSync } from "node:fs"
 import { mkdir, rm, writeFile } from "node:fs/promises"
@@ -24,6 +24,7 @@ const paths = ({ root, home }: Context) => ({
     recipient: join(root, "private/secrets/recipient.txt"),
     encrypted: (file: string) => join(root, "private/secrets", `${file}.age`),
     identity: join(home, ".config/berta/age.txt"),
+    keyFile: join(root, "private/secrets/identity.age"),
 })
 
 const read = async (path: string) => (existsSync(path) ? await Bun.file(path).bytes() : null)
@@ -111,11 +112,46 @@ export async function init(ctx: Context): Promise<Result[]> {
     return save(ctx)
 }
 
-/** Writes the local key, if it is missing, from the one `ask` returns. */
-export async function unlock(ctx: Context, ask: () => Promise<string>): Promise<void> {
+/**
+ * Saves the local key in the private repository, locked with a passphrase, so the repository
+ * alone can restore everything. Run again after choosing a new passphrase to replace it.
+ */
+export async function backupKey(ctx: Context, askPassphrase: () => Promise<string>): Promise<void> {
+    const p = paths(ctx)
+    const identity = await localIdentity(ctx)
+    if ((await Bun.file(p.recipient).text()).trim() !== (await identityToRecipient(identity)))
+        throw new Error("private/secrets/recipient.txt does not belong to your key; nothing was written")
+    const passphrase = await askPassphrase()
+    if (!passphrase) throw new Error("The passphrase is empty; nothing was written")
+    const e = new Encrypter()
+    e.setPassphrase(passphrase)
+    await Bun.write(p.keyFile, armor.encode(await e.encrypt(identity)))
+}
+
+/** The key stored by `backupKey`. The library's error repeats nothing typed, and neither do we. */
+async function storedKey(ctx: Context, passphrase: string) {
+    const d = new Decrypter()
+    d.addPassphrase(passphrase)
+    try {
+        return new TextDecoder().decode(await d.decrypt(armor.decode(await Bun.file(paths(ctx).keyFile).text()))).trim()
+    } catch {
+        throw new Error("Wrong passphrase; nothing was written")
+    }
+}
+
+/**
+ * Writes the local key, if it is missing. With a stored key and `askPassphrase`, the passphrase
+ * opens it; an empty passphrase (or no stored key) falls back to the key `ask` returns.
+ */
+export async function unlock(
+    ctx: Context,
+    ask: () => Promise<string>,
+    askPassphrase?: () => Promise<string>,
+): Promise<void> {
     const p = paths(ctx)
     if (existsSync(p.identity)) return
-    const identity = (await ask()).trim()
+    const passphrase = askPassphrase && existsSync(p.keyFile) ? await askPassphrase() : ""
+    const identity = passphrase ? await storedKey(ctx, passphrase) : (await ask()).trim()
     // The library's error repeats what was typed.
     const own = await identityToRecipient(identity).catch(() => {
         throw new Error("That is not an age private key; nothing was written")
@@ -128,7 +164,7 @@ export async function unlock(ctx: Context, ask: () => Promise<string>): Promise<
 /** Reads a line from the terminal without showing it. */
 function askHidden(prompt: string) {
     const { stdin, stdout } = process
-    if (!stdin.isTTY) throw new Error("Run this in your own terminal: it asks for the private key")
+    if (!stdin.isTTY) throw new Error("Run this in your own terminal: it asks for a secret")
     stdout.write(prompt)
     stdin.setRawMode(true)
     stdin.setEncoding("utf8")
@@ -160,13 +196,26 @@ if (import.meta.main) {
     const commands: Record<string, () => Promise<Result[]>> = {
         init: async () => {
             const results = await init(ctx)
-            console.log(`Store the key in ${paths(ctx).identity} in your password manager.\n`)
+            console.log(`Now run: bun scripts/secrets.ts backup-key (locks ${paths(ctx).identity} with a passphrase).\n`)
             return results
         },
         save: () => save(ctx),
         check: () => check(ctx),
+        "backup-key": async () => {
+            await backupKey(ctx, async () => {
+                const passphrase = await askHidden("New passphrase: ")
+                if (passphrase !== (await askHidden("Again: "))) throw new Error("The passphrases differ; nothing was written")
+                return passphrase
+            })
+            console.log("Key saved in private/secrets/identity.age. Now commit and push in private/\n")
+            return []
+        },
         restore: async () => {
-            await unlock(ctx, () => askHidden("Private key (AGE-SECRET-KEY-1…): "))
+            await unlock(
+                ctx,
+                () => askHidden("Private key (AGE-SECRET-KEY-1…): "),
+                () => askHidden("Passphrase (empty to paste the private key instead): "),
+            )
             return restore(ctx)
         },
     }

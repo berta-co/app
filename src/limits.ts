@@ -60,6 +60,11 @@ export const EMAIL_DAILY_MAX = 100_000
 export const EMAIL_BATCH_MAX = 100
 /** Between two calls to Resend when sending many emails. */
 export const EMAIL_BATCH_PAUSE_MS = 600
+/** An address that bounced gets no reminder, survey or waitlist invitation for this long. */
+export const BOUNCE_HOLD_DAYS = 30
+/** Reading bounces from Resend: pause between pages of 100 emails, and the most pages a run reads. */
+export const BOUNCE_PAGE_PAUSE_MS = 600
+export const BOUNCE_MAX_PAGES = 100
 /** A survey invitation (job/surveys.ts) is only sent this long after it became due, and a user gets at most one every `SURVEY_INVITE_GAP_DAYS`. */
 export const SURVEY_INVITE_WINDOW_DAYS = 14
 export const SURVEY_INVITE_GAP_DAYS = 14

@@ -3,6 +3,7 @@
 // Whoever confirms first gets the spot; who comes too late is invited again by a later run (src/waitlist.ts).
 import { sql } from "kysely"
 import { db } from "../db"
+import { bounceHold } from "../src/bounces"
 import { notifyDiscord, reportError } from "../src/discord"
 import { sendEmail, type EmailInput } from "../src/email"
 import { emailBudget } from "../src/email-limits"
@@ -15,17 +16,20 @@ import { freeSpotCount } from "../src/waitlist"
 
 const LOCK_KEY = 7002
 
-type Options = { send?: (e: EmailInput) => Promise<unknown>; pauseMs?: number }
+type Options = { send?: (e: EmailInput) => Promise<unknown>; pauseMs?: number; bounced?: () => Promise<Set<string>> }
 type Result = { invited: number[]; failed: number[] }
 
 /** Waiting, and not invited yet (or claimed by a run that never finished). */
 const eligible = (now: Date) => sql<boolean>`activated_at is null and (invited_at is null or (not invite_sent and invited_at < ${new Date(now.getTime() - INVITE_CLAIM_MS)}))`
 
-async function sendInvitations(now: Date, send: (e: EmailInput) => Promise<unknown>, pauseMs: number): Promise<Result> {
+async function sendInvitations(now: Date, send: (e: EmailInput) => Promise<unknown>, pauseMs: number, bounced?: Options["bounced"]): Promise<Result> {
     const result: Result = { invited: [], failed: [] }
     const spots = await freeSpotCount()
     if (spots <= 0) return result
-    const next = await db.selectFrom("users").select("user_id").where(eligible(now)).orderBy("created_at").orderBy("user_id").limit(spots).execute()
+    const held = await bounceHold(now, bounced)
+    // Held addresses don't take a spot: the next in line does.
+    const waiting = await db.selectFrom("users").select(["user_id", "email"]).where(eligible(now)).orderBy("created_at").orderBy("user_id").execute()
+    const next = waiting.filter((u) => !held(u.email)).slice(0, spots)
     const take = await emailBudget(now)
     for (const [i, { user_id }] of next.entries()) {
         if (!take(EmailKind.Invite)) break
@@ -60,7 +64,7 @@ export async function invite(now = new Date(), opts: Options = {}): Promise<Resu
         const { rows } = await sql<{ ok: boolean }>`select pg_try_advisory_lock(${LOCK_KEY}) as ok`.execute(conn)
         if (!rows[0]?.ok) return { invited: [], failed: [] }
         try {
-            return await sendInvitations(now, send, opts.pauseMs ?? INVITE_EMAIL_PAUSE_MS)
+            return await sendInvitations(now, send, opts.pauseMs ?? INVITE_EMAIL_PAUSE_MS, opts.bounced)
         } finally {
             await sql`select pg_advisory_unlock(${LOCK_KEY})`.execute(conn)
         }

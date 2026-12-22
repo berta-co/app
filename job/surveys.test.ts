@@ -149,3 +149,12 @@ test("a failed send is retried later, up to the tries, and then given up", async
     await db.updateTable("survey_invites").set({ claimed_at: ago(1) }).where("survey_id", "=", s.survey_id).where("user_id", "=", u.user_id).execute()
     expect(await run(u)).toEqual([])
 })
+
+test("no invitation to an address that bounced lately", async () => {
+    const s = await makeSurvey()
+    const u = await makeAt()
+    const sent: string[] = []
+    await sendSurveyInvites(new Date(), { sendMany: many(async (e) => void sent.push(e.to)), pauseMs: 0, bounced: async () => new Set([u.email.toLowerCase()]) })
+    expect(sent).not.toContain(u.email)
+    expect(await db.selectFrom("survey_invites").select("user_id").where("survey_id", "=", s.survey_id).where("user_id", "=", u.user_id).execute()).toEqual([])
+})

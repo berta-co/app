@@ -254,3 +254,20 @@ test("the phone email waits for a daily number, then goes once to never-paired a
     expect(await typesOf(no.user_id)).not.toContain(ReminderEmail.PhoneReady)
     await db.deleteFrom("email_limits").execute()
 })
+
+test("no reminder to an address that bounced lately; it stays unclaimed", async () => {
+    const held = await makeAt({ steps: { [OnboardingStep.Questionnaire]: 2 } })
+    const other = await makeAt({ steps: { [OnboardingStep.Questionnaire]: 2 } })
+    const sent: string[] = []
+    await sendReminders(new Date(), { sendMany: many(async (e) => void sent.push(e.to)), pauseMs: 0, bounced: async () => new Set([held.email.toLowerCase()]) })
+    expect(sent).toContain(other.email)
+    expect(sent).not.toContain(held.email)
+    expect(await db.selectFrom("emails").select("type").where("user_id", "=", held.user_id).execute()).toEqual([])
+})
+
+test("when the bounces cannot be read, reminders still go out", async () => {
+    const u = await makeAt({ steps: { [OnboardingStep.Questionnaire]: 2 } })
+    const sent: string[] = []
+    await sendReminders(new Date(), { sendMany: many(async (e) => void sent.push(e.to)), pauseMs: 0, bounced: () => Promise.reject(new Error("Resend 500")) })
+    expect(sent).toContain(u.email)
+})

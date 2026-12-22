@@ -4,6 +4,7 @@
 // (app.yml); `bun job/surveys.ts` runs it at once. They go out in Resend batches. Resend's id of each email is kept (`survey_invites.email_id`) to check what became of it.
 import { sql, type RawBuilder } from "kysely"
 import { db, type SurveyAudience } from "../db"
+import { bounceHold } from "../src/bounces"
 import { reportError } from "../src/discord"
 import { emailBudget } from "../src/email-limits"
 import { sendEmails, type EmailInput, type SendResult } from "../src/email"
@@ -68,7 +69,7 @@ async function claim(survey_id: number, user_id: number, now: Date): Promise<boo
     return !!row
 }
 
-type Options = { sendMany?: (emails: EmailInput[]) => Promise<SendResult[]>; pauseMs?: number }
+type Options = { sendMany?: (emails: EmailInput[]) => Promise<SendResult[]>; pauseMs?: number; bounced?: () => Promise<Set<string>> }
 
 export async function sendSurveyInvites(now = new Date(), opts: Options = {}): Promise<{ sent: number; failed: number }> {
     // Tests inject `sendMany`; otherwise nothing is claimed or sent under `bun test`.
@@ -78,7 +79,9 @@ export async function sendSurveyInvites(now = new Date(), opts: Options = {}): P
     // Everything due is claimed first, then sent in Resend batches (src/email.ts) rather than one call per email.
     const claimed: { survey_id: number; user_id: number; token: string; email: EmailInput }[] = []
     const take = await emailBudget(now)
+    const held = await bounceHold(now, opts.bounced)
     for (const invite of await due(now)) {
+        if (held(invite.email)) continue
         if (!take(EmailKind.Survey)) break
         if (!(await claim(invite.survey_id, invite.user_id, now))) continue
         const url = unsubscribeUrl(invite.user_id)

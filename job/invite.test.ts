@@ -131,3 +131,13 @@ test("a forged token, or a deleted account's, is refused", async () => {
     }
     expect(await isActive(a.user_id)).toBe(false)
 })
+
+test("an address that bounced lately is passed over, and the spot goes to the next in line", async () => {
+    const full = await waiting()
+    const next = await waiting()
+    await room(1)
+    const sent: string[] = []
+    const r = await invite(new Date(), { pauseMs: 0, send: async (e) => void sent.push(e.to), bounced: async () => new Set([full.email.toLowerCase()]) })
+    expect(r.invited).toEqual([next.user_id])
+    expect(sent).toEqual([next.email])
+})

@@ -3,7 +3,7 @@ import { generateX25519Identity } from "age-encryption"
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
-import { SECRETS, check, init, restore, save, unlock, type Context } from "./secrets"
+import { SECRETS, backupKey, check, init, restore, save, unlock, type Context } from "./secrets"
 
 let tmp: string
 let ctx: Context
@@ -191,6 +191,81 @@ describe("a new machine", () => {
         await unlock(ctx, async () => {
             throw new Error("asked")
         })
+    })
+})
+
+describe("key backup in the repository", () => {
+    const keyFile = () => join(ctx.root, "private/secrets/identity.age")
+    const noPaste = async () => {
+        throw new Error("asked for the key")
+    }
+    let key: string
+    beforeEach(async () => {
+        write(local("env"), "A=1\n")
+        await init(ctx)
+        key = readFileSync(identity(), "utf8").trim()
+    })
+
+    test("init does not write it, and the file holds no plain key", async () => {
+        expect(existsSync(keyFile())).toBe(false)
+        await backupKey(ctx, async () => "correct horse")
+        const stored = readFileSync(keyFile(), "utf8")
+        expect(stored).not.toContain(key)
+        expect(stored).not.toContain("AGE-SECRET-KEY")
+    })
+
+    test("a new machine restores everything from the repository and the passphrase alone", async () => {
+        await backupKey(ctx, async () => "correct horse")
+        ctx = { ...ctx, home: join(tmp, "new-home") }
+        await unlock(ctx, noPaste, async () => "correct horse")
+        const results = await restore(ctx)
+        expect(readFileSync(identity(), "utf8")).toBe(`${key}\n`)
+        expect(statSync(identity()).mode & 0o777).toBe(0o600)
+        expect(results.find((r) => r.file === "env")!.action).toBeNull() // env is still in the repo root, not missing
+        rmSync(local("env"))
+        expect((await restore(ctx)).find((r) => r.file === "env")!.action).toBe("restored")
+        expect(readFileSync(local("env"), "utf8")).toBe("A=1\n")
+    })
+
+    test("a wrong passphrase writes nothing and is not repeated", async () => {
+        await backupKey(ctx, async () => "correct horse")
+        ctx = { ...ctx, home: join(tmp, "new-home") }
+        const error = await unlock(ctx, noPaste, async () => "hunter2").catch((e: Error) => e)
+        expect((error as Error).message).toContain("Wrong passphrase")
+        expect((error as Error).message).not.toContain("hunter2")
+        expect(existsSync(identity())).toBe(false)
+    })
+
+    test("an empty passphrase falls back to pasting the key", async () => {
+        await backupKey(ctx, async () => "correct horse")
+        ctx = { ...ctx, home: join(tmp, "new-home") }
+        await unlock(ctx, async () => key, async () => "")
+        expect(readFileSync(identity(), "utf8")).toBe(`${key}\n`)
+    })
+
+    test("without a stored key it still asks for the pasted key, never for a passphrase", async () => {
+        ctx = { ...ctx, home: join(tmp, "new-home") }
+        await unlock(ctx, async () => key, async () => {
+            throw new Error("asked for a passphrase")
+        })
+        expect(readFileSync(identity(), "utf8")).toBe(`${key}\n`)
+    })
+
+    test("refuses an empty passphrase and a repository key that is not yours", async () => {
+        await expect(backupKey(ctx, async () => "")).rejects.toThrow("empty")
+        expect(existsSync(keyFile())).toBe(false)
+        writeFileSync(join(ctx.root, "private/secrets/recipient.txt"), "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p\n")
+        await expect(backupKey(ctx, async () => "correct horse")).rejects.toThrow("recipient.txt")
+        expect(existsSync(keyFile())).toBe(false)
+    })
+
+    test("a new passphrase replaces the old one", async () => {
+        await backupKey(ctx, async () => "old pass")
+        await backupKey(ctx, async () => "new pass")
+        ctx = { ...ctx, home: join(tmp, "new-home") }
+        await expect(unlock(ctx, noPaste, async () => "old pass")).rejects.toThrow("Wrong passphrase")
+        await unlock(ctx, noPaste, async () => "new pass")
+        expect(readFileSync(identity(), "utf8")).toBe(`${key}\n`)
     })
 })
 
