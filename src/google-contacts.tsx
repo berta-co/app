@@ -1,7 +1,7 @@
 import type { Context } from "hono"
 import { deleteCookie, getCookie, setCookie } from "hono/cookie"
 import { config } from "../config"
-import { GENDERS, addContactInput } from "./api"
+import { addContactInput } from "./api"
 import { db } from "../db"
 import { LANG_COOKIE, pickLang } from "./i18n/langs"
 import { getUsage } from "./quota"
@@ -32,7 +32,6 @@ export const setGoogleContactsFetch = (f: Http | null) => {
 type Person = {
     names?: { givenName?: string; familyName?: string; displayName?: string }[]
     phoneNumbers?: { value?: string; canonicalForm?: string }[]
-    genders?: { value?: string }[]
 }
 
 /** A People API person as a row for `addContacts` (validated there): null when there is no name or no phone number. */
@@ -42,12 +41,10 @@ export const toContactRow = (p: Person) => {
     const name = p.names?.[0]
     const first = (name?.givenName ?? name?.displayName ?? "").trim()
     if (!raw || !first) return null
-    const g = p.genders?.[0]?.value
     return {
         first_name: first.slice(0, CONTACT_NAME_MAX),
         last_name: (name?.givenName ? (name.familyName ?? "") : "").trim().slice(0, CONTACT_NAME_MAX),
         phone: raw,
-        gender: g === "male" ? GENDERS.male : g === "female" ? GENDERS.female : null,
     }
 }
 
@@ -55,7 +52,7 @@ const fetchPeople = async (accessToken: string): Promise<Person[]> => {
     const people: Person[] = []
     let pageToken = ""
     for (let page = 0; page < GOOGLE_IMPORT_MAX_PAGES; page++) {
-        const q = new URLSearchParams({ personFields: "names,phoneNumbers,genders", pageSize: String(GOOGLE_IMPORT_PAGE_SIZE), sortOrder: "FIRST_NAME_ASCENDING" })
+        const q = new URLSearchParams({ personFields: "names,phoneNumbers", pageSize: String(GOOGLE_IMPORT_PAGE_SIZE), sortOrder: "FIRST_NAME_ASCENDING" })
         if (pageToken) q.set("pageToken", pageToken)
         const res = await http(`https://people.googleapis.com/v1/people/me/connections?${q}`, { headers: { authorization: `Bearer ${accessToken}` } })
         if (!res.ok) throw new Error(`People API ${res.status}`)
@@ -117,7 +114,6 @@ export const startContactsImport = (c: Context, redirectUri: string) => {
 /** Is this /login callback the answer to an import (its state says so)? */
 export const isContactsImport = (c: Context) => c.req.query("state")?.startsWith(STATE_PREFIX) === true;
 
-const genderValue = (g: number | null) => (g === null ? "" : String(g));
 
 export type GrantStatus = "ok" | "denied" | "failed";
 
@@ -269,7 +265,7 @@ const PickPage = ({ lang, c }: { lang: Lang; c: Candidates }) => {
                     </div>
                     <ul id="pick-list" class="pick-list">
                         {c.rows.map((r) => (
-                            <li data-first={r.first_name} data-last={r.last_name} data-phone={r.phone} data-gender={genderValue(r.gender)}>
+                            <li data-first={r.first_name} data-last={r.last_name} data-phone={r.phone}>
                                 <label>
                                     <input type="checkbox" />
                                     <span class="pick-name">{`${r.first_name} ${r.last_name}`.trim()}</span>

@@ -389,8 +389,8 @@ pages.get("/privacy", staticHtml((lang) => (
                     name and picture. We do not store their members or messages.
                 </li>
                 <li>
-                    If you click "Import from Google" on the Contacts tab, we ask Google for read-only access to your contacts (names, phone numbers and
-                    gender). We keep an encrypted Google refresh token, so that the import page can read your contacts each time you open it. We show you
+                    If you click "Import from Google" on the Contacts tab, we ask Google for read-only access to your contacts (names and
+                    phone numbers). We keep an encrypted Google refresh token, so that the import page can read your contacts each time you open it. We show you
                     the list and save only the contacts you choose. The token stays until you withdraw the access in your Google account or delete your
                     berta.co account. We never change your Google contacts.
                 </li>

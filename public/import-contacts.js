@@ -50,7 +50,7 @@
     submit.addEventListener("click", async () => {
         const picked = chosen().map((li) => {
             const d = li.dataset;
-            return { first_name: d.first, last_name: d.last, phone: d.phone, gender: d.gender === "" ? null : +d.gender };
+            return { first_name: d.first, last_name: d.last, phone: d.phone };
         });
         submit.disabled = true;
         let created = 0;

@@ -7,14 +7,13 @@ import { cookieFor, makeSetUpUser as makeUser } from "./test-util";
 
 afterAll(() => setGoogleContactsFetch(null));
 
-test("toContactRow maps names, canonical phone and gender; skips rows without name or phone", () => {
-    expect(toContactRow({ names: [{ givenName: "Dana", familyName: "Levi" }], phoneNumbers: [{ value: "054-123 4567", canonicalForm: "+972541234567" }], genders: [{ value: "female" }] })).toEqual({
+test("toContactRow maps names and the canonical phone, never a gender; skips rows without name or phone", () => {
+    expect(toContactRow({ names: [{ givenName: "Dana", familyName: "Levi" }], phoneNumbers: [{ value: "054-123 4567", canonicalForm: "+972541234567" }], genders: [{ value: "female" }] } as never)).toEqual({
         first_name: "Dana",
         last_name: "Levi",
         phone: "+972541234567",
-        gender: 2,
     });
-    expect(toContactRow({ names: [{ displayName: "Acme Ltd" }], phoneNumbers: [{ value: "+14155550123" }] })).toEqual({ first_name: "Acme Ltd", last_name: "", phone: "+14155550123", gender: null });
+    expect(toContactRow({ names: [{ displayName: "Acme Ltd" }], phoneNumbers: [{ value: "+14155550123" }] })).toEqual({ first_name: "Acme Ltd", last_name: "", phone: "+14155550123" });
     expect(toContactRow({ names: [{ givenName: "No Phone" }] })).toBeNull();
     expect(toContactRow({ phoneNumbers: [{ value: "+14155550123" }] })).toBeNull();
 });
@@ -87,6 +86,20 @@ test("/import-contacts never redirects: a login button logged out, the allow but
     const html = await res.text();
     expect(html).toContain("data-allow");
     expect(html).toContain('href="/login?contacts=1"');
+});
+
+test("Google is asked for names and phone numbers only", async () => {
+    process.env.GOOGLE_CLIENT_SECRET ||= "secret";
+    const u = await makeUser();
+    const asked: string[] = [];
+    setGoogleContactsFetch(async (url) => {
+        if (String(url).includes("oauth2.googleapis.com")) return Response.json({ access_token: "at", refresh_token: "rt", scope: CONTACTS_SCOPE });
+        asked.push(new URL(String(url)).searchParams.get("personFields")!);
+        return Response.json({ connections: [] });
+    });
+    await app.request("/login?code=c&state=contacts.s1", { headers: { cookie: `${cookieFor(u.user_id)}; g_cstate=contacts.s1` } });
+    await app.request("/import-contacts", { headers: { cookie: cookieFor(u.user_id) } });
+    expect(asked).toEqual(["names,phoneNumbers"]);
 });
 
 test("with the permission /import-contacts reads the contacts and lists the new ones, importing nothing", async () => {
