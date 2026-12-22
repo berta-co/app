@@ -444,7 +444,7 @@ pages.get("/privacy", staticHtml((lang) => (
                     Meta (Facebook and Instagram), to measure and improve our own ads. If you reached us through a link there that carries
                     its click identifier (our ads do): that identifier (from the page address), the pages you visited, and your IP address
                     and browser type. The identifier passes through Google's sign-in so that it reaches us back. When a new account is
-                    created, and when it has first paired a device, added a contact, made a template, created a schedule, answered or skipped each setup question, took each step of scheduling a first greeting (occasion, template, recipient and time, and whether it went to a group; never which occasion, template or recipient), sent or skipped the setup test message and finished the setup: which of
+                    created, and when it has first paired a device, added a contact, made a template, created a schedule, answered or skipped each setup question, took each step of scheduling a first greeting (occasion, template, recipient and time, whether it went to a group, and whether the Google import or the group list was opened; never which occasion, template or recipient), sent or skipped the setup test message and finished the setup: which of
                     these happened and when, your browser type (and, for the signup, your IP address), a hash of our number for your
                     account, and the click identifier, or, if there is none, a hash of your email address, which Meta can match to a
                     Meta account that uses the same address. Never your name, your contacts, your messages or anything else in your

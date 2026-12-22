@@ -27,6 +27,8 @@ export const OnboardingStep = {
     GreetingScheduled: 15,
     /** The greeting went to a WhatsApp group (the funnel only). */
     GreetingGroup: 16,
+    GreetingGoogle: 17,
+    GreetingGroups: 18,
 } as const;
 
 /** `skipreason`: the user skipped pairing and is asked why; then they are back at `pair`, which can no longer be skipped. */

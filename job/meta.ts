@@ -10,7 +10,7 @@ import { META_FUNNEL_MAX_AGE_MS, META_FUNNEL_RETRY_MS, META_FUNNEL_TRIES } from 
 import { metaLive, sendFunnelEvent, type FunnelEvent } from "../src/meta"
 
 /** App-level enum stored in `meta_events.type` (smallint). Never renumber; only append. */
-export const MetaStep = { DevicePaired: 1, ContactCreated: 2, TemplateCreated: 3, ScheduleCreated: 4, OnboardingQuestionnaire: 5, OnboardingTest: 6, OnboardingDone: 7, OnboardingQuestion1: 8, OnboardingQuestion2: 9, OnboardingQuestion3: 10, OnboardingGreetingOccasion: 11, OnboardingGreetingTemplate: 12, OnboardingGreetingContact: 13, OnboardingGreetingScheduled: 14, OnboardingGreetingGroup: 15 } as const
+export const MetaStep = { DevicePaired: 1, ContactCreated: 2, TemplateCreated: 3, ScheduleCreated: 4, OnboardingQuestionnaire: 5, OnboardingTest: 6, OnboardingDone: 7, OnboardingQuestion1: 8, OnboardingQuestion2: 9, OnboardingQuestion3: 10, OnboardingGreetingOccasion: 11, OnboardingGreetingTemplate: 12, OnboardingGreetingContact: 13, OnboardingGreetingScheduled: 14, OnboardingGreetingGroup: 15, OnboardingGreetingGoogle: 16, OnboardingGreetingGroups: 17 } as const
 
 /** When the account `m` first did each step, or null. */
 const FIRST: Record<FunnelEvent, RawBuilder<unknown>> = {
@@ -19,7 +19,7 @@ const FIRST: Record<FunnelEvent, RawBuilder<unknown>> = {
     TemplateCreated: sql`(select min(t.created_at) from templates t where t.user_id = m.user_id)`,
     ScheduleCreated: sql`least((select min(s.created_at) from schedules s where s.user_id = m.user_id), (select min(g.created_at) from group_schedules g where g.user_id = m.user_id))`,
     // onboarding_steps.step: Questionnaire 1, QuestionnaireSkipped 2, TestSent 3, TestSkipped 4, Done 5, FirstQuestion 7, SecondQuestion 8, ThirdQuestion 9,
-    // GreetingOccasion 12, GreetingTemplate 13, GreetingContact 14, GreetingScheduled 15, GreetingGroup 16.
+    // GreetingOccasion 12, GreetingTemplate 13, GreetingContact 14, GreetingScheduled 15, GreetingGroup 16, GreetingGoogle 17, GreetingGroups 18.
     // A skip counts as the step. `OnboardingQuestionnaire` is the last (third) question, the same moment as `OnboardingQuestion3`.
     OnboardingQuestion1: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step in (7, 1, 2))`,
     OnboardingQuestion2: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step in (8, 1, 2))`,
@@ -30,6 +30,8 @@ const FIRST: Record<FunnelEvent, RawBuilder<unknown>> = {
     OnboardingGreetingContact: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step = 14)`,
     OnboardingGreetingScheduled: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step = 15)`,
     OnboardingGreetingGroup: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step = 16)`,
+    OnboardingGreetingGoogle: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step = 17)`,
+    OnboardingGreetingGroups: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step = 18)`,
     OnboardingTest: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step in (3, 4))`,
     OnboardingDone: sql`(select min(o.at) from onboarding_steps o where o.user_id = m.user_id and o.step = 5)`,
 }

@@ -182,10 +182,12 @@ test("Meta hears of each greeting step once, by name only", async () => {
     const u = await ready()
     await db.insertInto("meta_users").values({ user_id: u, fbc: null, user_agent: BROWSER }).execute()
     await choose(u, "christmas", "christmas_snow")
+    await call(u, "/greeting/google", {})
+    await call(u, "/greeting/groups", {})
     await call(u, "/greeting/schedule", { contact_ids: [await addContact(u)], time: "00:00" })
     await sendMetaFunnel()
     setMeta(null)
-    for (const name of ["OnboardingGreetingOccasion", "OnboardingGreetingTemplate", "OnboardingGreetingContact", "OnboardingGreetingScheduled"]) expect(sent).toContain(name)
+    for (const name of ["OnboardingGreetingOccasion", "OnboardingGreetingTemplate", "OnboardingGreetingContact", "OnboardingGreetingScheduled", "OnboardingGreetingGoogle", "OnboardingGreetingGroups"]) expect(sent).toContain(name)
 })
 
 test("the sweeper keeps the greeting pictures before anyone uses them", async () => {

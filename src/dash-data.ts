@@ -316,6 +316,7 @@ export const dashData = new Hono<Env>()
     // The user leaves for the Google import: what is added from now on is what it brought.
     .post("/onboarding/greeting/google", async (c) => {
         await leaveForGoogle(c.get("user_id"))
+        await recordStep(c.get("user_id"), OnboardingStep.GreetingGoogle)
         reportGreeting(c, "greeting_google")
         return c.json({ ok: true as const })
     })
@@ -325,6 +326,7 @@ export const dashData = new Hono<Env>()
         try {
             const { device_id } = await greetingDevice(user_id)
             const { groups } = await getGroups(user_id, { device_id }, { free: true })
+            await recordStep(user_id, OnboardingStep.GreetingGroups)
             reportGreeting(c, "greeting_groups")
             return c.json({ groups: groups.flatMap((g) => (g.token ? [{ name: g.name, group_id: g.group_id, token: g.token }] : [])) })
         } catch (e) {
