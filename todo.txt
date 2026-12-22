@@ -1,1 +1,44 @@
-do seo research market research read the feedbacks and the facebook campaigns and tell me what is our main problems bottlenecks and opportunities. 
+Happy Christmas! 🎄
+1. Create a happy Christmas / happy new year ad assets, something like, be the first to send your greetings with berta.co.
+2. In the what will you use berta.co also add happy holiday.
+
+
+Onboarding templates + scheduling:
+1. Create 2 templates for each of the following:
+   - Happy Christmas greetings
+   - New Year wishes
+   - Happy Birthday
+
+2. After a user paired their phone:
+    - suggest one of the above (Christmas, New Year, or Birthday) based on what the user has answered.
+    - after the user selected one show 2 templates in the user language, each template should also have a nice image (tell me if you need help finding images).
+    - then the user should add a contact (can import from google or add manually)
+    - then the user need to select time (in case of Christmas or New Year) or date + time (in case of Birthday) for the greeting to be sent.
+
+Notes:
+- Step 2 is non-optional but only for users who marked (birthday/happy holiday) in the onboarding flow.
+- Record each interaction to both CAPI and posthog so we can optimize in the future.
+
+
+Onboarding:
+- propose to send the first schedule to a group or individual contact (group is better for us).
+- if the user import contacts from Google set the schedule to all the imported contacts.
+- first let the user pick the target (group or individual contact) and then show the templates based on the target. The template should match the target (group or individual contact) and the occasion (Christmas, New Year, Birthday).
+
+Ads:
+- Update the ads to include "Be the first in your group"
+- Exclude Hebrew from this ad set.
+
+Onboarding:
+- for the onboarding, when a user selects a group next screen should show him all his groups (do not charge for this) and let him select one or more groups to send the greeting to.
+
+
+Facebook Campaigns:
+- cover all countries in America (North, Central, and South America).
+- Split budget 50$ English, 50$ Spanish, 50$ Portuguese.
+- Christmas campaign ends on December 25th, New Year campaign ends on January 1st.
+
+Blog:
+    Write a blog post (not in Hebrew) about how to be the first to send Christmas greeting and new year wishes for **WhatsApp Groups** for free.
+    Note that the built in scheduling doesn't work for WhatsApp groups.
+    List all the options not just berta.co, but make it clear that berta.co is the best option for scheduling and sending greetings to WhatsApp groups.
