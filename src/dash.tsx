@@ -105,7 +105,7 @@ dashPage.get("/", async (c) => {
     ])
     const { view: onboarding, newlyPaired, newlyDone } = onboardingDetail
     reportOnboarding(c, { newlyPaired, newlyDone })
-    const boot = { me, devices, apps, contacts, groups, templates, schedules, group_schedules, credits, credit_packs, limits, onboarding, env: { lang, wsUrl, firebase: config.firebase, dodoMode: dodoMode(), mcpUrl: resourceUrl(c), packs: PACKS, addons: ADDONS, addonPriceUsd: ADDON.priceUsd, lowCredits: LOW_CREDITS, detectTimezone: !timezone_set, recording: recordingFor(c), assets: { logo: asset("/logo.svg"), qrcode: asset("/qrcode.mjs"), firebaseSdk: asset("/firebase-messaging.js"), claude: asset("/icon/claude.svg"), greetings: greetingAssets() } } }
+    const boot = { me, devices, apps, contacts, groups, templates, schedules, group_schedules, credits, credit_packs, limits, onboarding, env: { lang, wsUrl, firebase: config.firebase, dodoMode: dodoMode(), mcpUrl: resourceUrl(c), packs: PACKS, addons: ADDONS, addonPriceUsd: ADDON.priceUsd, lowCredits: LOW_CREDITS, detectTimezone: !timezone_set, recording: recordingFor(c), assets: { logo: asset("/logo.svg"), qrcode: asset("/qrcode.mjs"), firebaseSdk: asset("/firebase-messaging.js"), claude: asset("/icon/claude.svg"), openai: asset("/icon/openai.svg"), gemini: asset("/icon/gemini.svg"), greetings: greetingAssets() } } }
     return c.html(
         <Layout title={t.pageTitle(t.common.dash)} path="/dash" lang={lang} app>
             <div id="root"></div>

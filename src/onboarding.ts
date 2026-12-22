@@ -35,6 +35,8 @@ export const OnboardingStep = {
     PairAsked: 20,
     PairShown: 21,
     PairFailed: 22,
+    /** Continue on the trust screen, which comes before pairing. */
+    PairContinued: 23,
 } as const;
 
 /** `skipreason`: the user skipped pairing and is asked why; then they are back at `pair`, which can no longer be skipped. */
@@ -43,7 +45,7 @@ export type OnboardingStepName = "pair" | "skipreason" | "questionnaire" | "gree
 export const PAIR_SKIP_QUESTION = "pair_skip";
 
 /** What the pair step reports, and the failures it may name (the keys of `dash.onboarding.pair.errors`, plus an expired code). */
-export const PAIR_EVENTS = { asked: OnboardingStep.PairAsked, shown: OnboardingStep.PairShown, failed: OnboardingStep.PairFailed } as const
+export const PAIR_EVENTS = { continued: OnboardingStep.PairContinued, asked: OnboardingStep.PairAsked, shown: OnboardingStep.PairShown, failed: OnboardingStep.PairFailed } as const
 export const PAIR_ERRORS = ["invalid", "rate", "busy", "full", "limit", "already_paired", "terms", "pairing_failed", "unavailable", "not_found", "duplicate", "timeout", "logged_out", "internal", "no_start", "expired"] as const
 
 /** The onboarding questionnaire of a language: the newest survey flagged `onboarding` (made with `bun scripts/survey.ts surveys/onboarding-<lang>.json`); none = the step is skipped. */

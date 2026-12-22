@@ -384,7 +384,12 @@ export interface Translation {
             dummyDoneBody: string
             dummyRestart: string
             pair: {
-                trust: string
+                trust: string[]
+                trustTitle: string
+                recurring: string
+                recurringExamples: string[]
+                worksWith: string
+                continue: string
                 title: string
                 lead: string
                 phoneLabel: string

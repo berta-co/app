@@ -72,7 +72,7 @@ function pairingFailure(e: unknown): { error: string; status: 400 | 404 | 409 | 
     return { error: "unavailable", status: 502 }
 }
 
-const pairEvent = z.object({ event: z.enum(["asked", "shown", "failed"]), mode: z.enum(["code", "qr"]), error: z.enum(PAIR_ERRORS).optional() })
+const pairEvent = z.object({ event: z.enum(["continued", "asked", "shown", "failed"]), mode: z.enum(["code", "qr"]), error: z.enum(PAIR_ERRORS).optional() })
 
 /** When each user's last onboarding test message failed (ms): only then may the step be skipped. In memory: a restart just hides the skip until the next failure. */
 const testFailures = new Map<number, number>()

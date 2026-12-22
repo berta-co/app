@@ -1,11 +1,12 @@
 // The onboarding's pair step: a link code on phones (typed into WhatsApp on the same phone), a QR code on computers, and a toggle
 // for the other one. Both end when the device is paired.
 import { useEffect, useRef, useState } from "hono/jsx/dom"
-import { KeyRound, QrCode as QrIcon } from "lucide"
+import { Check, KeyRound, Repeat, QrCode as QrIcon } from "lucide"
 import { ONBOARDING_PAIR_POLL_MS } from "../../limits"
 import { tr } from "../i18n"
 import { codeGroups, errorCode, pairMode, prefersCodePairing, type OnboardingApi, type OnboardingProps, type PairMode } from "../onboarding-api"
 import { qrSvg } from "../qr"
+import { env } from "../env"
 import { Icon } from "./Icon"
 import { QrCode, Step } from "./PairParts"
 
@@ -22,6 +23,8 @@ export function OnboardingPair({ api, state, onAdvance }: OnboardingProps) {
     const [choice, setChoice] = useState<PairMode | null>(null)
     const [deviceAttempt, setDeviceAttempt] = useState(0)
     const mode = pairMode(prefersCode, choice)
+    /** The trust screen comes first, on every visit to this step. */
+    const [trusted, setTrusted] = useState(false)
     const [skipping, setSkipping] = useState(false)
 
     // Skipping is allowed once: the next step asks why, then this one comes back without the button.
@@ -47,11 +50,38 @@ export function OnboardingPair({ api, state, onAdvance }: OnboardingProps) {
         return () => void (live = false)
     }, [deviceAttempt])
 
+    if (!trusted) {
+        const proceed = () => {
+            api.reportPair("continued", mode)
+            setTrusted(true)
+        }
+        return (
+            <section class="onb-step">
+                <h1>{t.trustTitle}</h1>
+                <p class="muted">{t.lead}</p>
+                <ul class="onb-trust">
+                    {t.trust.map((line) => <li><Icon icon={Check} size={20} /><span>{line}</span></li>)}
+                </ul>
+                <div class="onb-feature">
+                    <p><Icon icon={Repeat} size={20} />{t.recurring}</p>
+                    <ul class="onb-examples">
+                        {t.recurringExamples.map((example) => <li>{example}</li>)}
+                    </ul>
+                </div>
+                <div class="onb-feature">
+                    <p>{t.worksWith}</p>
+                    <ul class="onb-ais">
+                        {([["ChatGPT", "openai"], ["Claude", "claude"], ["Gemini", "gemini"]] as const).map(([name, logo]) => <li><img src={env().assets[logo]} alt="" width="32" height="32" /><span>{name}</span></li>)}
+                    </ul>
+                </div>
+                <button type="button" class="onb-primary" onClick={proceed}>{t.continue}</button>
+            </section>
+        )
+    }
+
     return (
         <section class="onb-step">
             <h1>{t.title}</h1>
-            <p class="muted">{t.lead}</p>
-            <p class="muted small">{t.trust}</p>
             {state.pair_skipped && <p class="onb-tip" role="note">{t.required}</p>}
             {deviceError ? (
                 <>

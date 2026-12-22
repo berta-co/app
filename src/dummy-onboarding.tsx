@@ -18,7 +18,7 @@ dummyOnboardingPage.get("/", (c) => {
     const q = (k: string) => c.req.query(k)
     const step = STEPS.includes(q("step") ?? "") ? q("step") : "questionnaire"
     const pairing = q("mobile") === "1" ? "code" : q("desktop") === "1" ? "qr" : null
-    const boot = { dummy: true, step, pairing, fail: q("fail") === "1", env: { lang, wsUrl: "", assets: { logo: asset("/logo.svg"), qrcode: asset("/qrcode.mjs"), firebaseSdk: asset("/firebase-messaging.js"), claude: asset("/icon/claude.svg"), greetings: greetingAssets() } } }
+    const boot = { dummy: true, step, pairing, fail: q("fail") === "1", env: { lang, wsUrl: "", assets: { logo: asset("/logo.svg"), qrcode: asset("/qrcode.mjs"), firebaseSdk: asset("/firebase-messaging.js"), claude: asset("/icon/claude.svg"), openai: asset("/icon/openai.svg"), gemini: asset("/icon/gemini.svg"), greetings: greetingAssets() } } }
     c.header("X-Robots-Tag", "noindex")
     c.header("Cache-Control", "no-store")
     return c.html(

@@ -34,7 +34,7 @@ export interface OnboardingApi {
     /** Skips pairing (once): the next step asks why. */
     skipPair(): Promise<void>
     /** Reports the pair step for the funnel; never fails (and the server ignores it outside that step). */
-    reportPair(event: "asked" | "shown" | "failed", mode: PairMode, error?: string): void
+    reportPair(event: "continued" | "asked" | "shown" | "failed", mode: PairMode, error?: string): void
     /** Why pairing was skipped (`PAIR_SKIP_REASONS`, free text with `other`); pairing comes back after it. */
     answerSkipReason(reason: string, other?: string): Promise<void>
     greeting(): Promise<GreetingData>

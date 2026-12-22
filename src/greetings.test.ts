@@ -299,11 +299,11 @@ test("the pair step reports the code asked, shown and failed, with the reason", 
     const { user_id } = await makeUser()
     await recordStep(user_id, OnboardingStep.Questionnaire)
     events.length = 0
-    for (const body of [{ event: "asked", mode: "code" }, { event: "shown", mode: "code" }, { event: "failed", mode: "qr", error: "timeout" }])
+    for (const body of [{ event: "continued", mode: "code" }, { event: "asked", mode: "code" }, { event: "shown", mode: "code" }, { event: "failed", mode: "qr", error: "timeout" }])
         expect((await call(user_id, "/pair/event", body)).status).toBe(200)
-    expect(events.map((e) => [e.properties.step, e.properties.mode, e.properties.error])).toEqual([["pair_asked", "code", undefined], ["pair_shown", "code", undefined], ["pair_failed", "qr", "timeout"]])
+    expect(events.map((e) => [e.properties.step, e.properties.mode, e.properties.error])).toEqual([["pair_continued", "code", undefined], ["pair_asked", "code", undefined], ["pair_shown", "code", undefined], ["pair_failed", "qr", "timeout"]])
     const steps = (await db.selectFrom("onboarding_steps").select("step").where("user_id", "=", user_id).execute()).map((r) => r.step)
-    expect(steps).toEqual(expect.arrayContaining([OnboardingStep.PairAsked, OnboardingStep.PairShown, OnboardingStep.PairFailed]))
+    expect(steps).toEqual(expect.arrayContaining([OnboardingStep.PairContinued, OnboardingStep.PairAsked, OnboardingStep.PairShown, OnboardingStep.PairFailed]))
 })
 
 test("pair events: only known values, and only on the pair step", async () => {

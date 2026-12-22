@@ -23,7 +23,7 @@ export type Env = {
     /** Record this visit (src/recording.ts): the public PostHog project and the recorder's file; null = record nothing. */
     recording: { token: string; host: string; script: string } | null
     /** Versioned URLs (src/assets.ts) of the files the dashboard loads itself, outside the bundle. */
-    assets: { logo: string; qrcode: string; firebaseSdk: string; claude: string; /** Each greeting design's picture. */ greetings: Record<string, string> }
+    assets: { logo: string; qrcode: string; firebaseSdk: string; claude: string; openai: string; gemini: string; /** Each greeting design's picture. */ greetings: Record<string, string> }
 }
 
 /** What `GET /dash` embeds: the initial value of every store, plus the page's environment. */
